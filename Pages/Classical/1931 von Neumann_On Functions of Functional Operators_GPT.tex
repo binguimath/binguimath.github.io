@@ -11,6 +11,8 @@
 \usepackage{newpxmath}
 \DeclareMathAlphabet{\mathbfsfit}{\encodingdefault}{\sfdefault}{b}{\itdefault}
 \usepackage{enumitem}
+\usepackage{longtable}
+\newlength{\propertylabelwidth}
 \usepackage{microtype}
 \usepackage{titlesec}
 \titleformat*{\section}{\normalfont\Large\bfseries\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000}
@@ -81,7 +83,14 @@
   \endgroup}
 \newtheorem{theorem}{Theorem}
 \renewcommand{\qedsymbol}{}
-\setlist[description]{font=\normalfont}
+% Keep the text of each labelled item aligned on its first and subsequent lines.
+\setlist[enumerate]{align=left,leftmargin=*,itemindent=0pt,font=\normalfont}
+\makeatletter
+\newcommand{\greek}[1]{\expandafter\@greek\csname c@#1\endcsname}
+\newcommand{\@greek}[1]{%
+  \ifcase#1\or\alpha\or\beta\or\gamma\else\@ctrerr\fi}
+\AddEnumerateCounter{\greek}{\@greek}{\gamma}
+\makeatother
 
 \begin{document}
 \normalsize
@@ -150,15 +159,14 @@ The paper is organized as follows. In \hyperref[sec:I]{Chapter I} we prove the a
 Let $\varphi(a)$ be a function defined on an interval $0\leq a\leq\alpha$ (where $\alpha$ is any number $\geq0$), monotonically nondecreasing, never negative, and everywhere right-continuous; for short, we shall call such a function an \textbf{$M$-function}.
 
 Let $f(x)$ be a measurable, never negative, bounded function defined on a measurable set $\mathfrak M$ of finite measure. We define the \textbf{measure function} $\varphi(a)$ of $f(x)$ as follows:
-\[
-  \varphi(a)=\operatorname{meas}\{x\in\mathfrak M:f(x)\leq a\}.
-\]
+
+$\varphi(a)=\operatorname{meas}\{x\in\mathfrak M:f(x)\leq a\}$.
 Evidently $\varphi(a)$ is an $M$-function; for $\alpha$ we take the supremum of the range of $f(x)$.
 
 Since every $M$-function $\varphi(a)$ itself possesses the properties of the function $f(x)$ just listed, we may in turn form its measure function, the $M$-function $\psi(b)$. The following relation between $\varphi(a)$ and $\psi(b)$ is evident (and may also be used as a definition):
-\[
-  \psi(b)=\sup\{a:0\leq a<\alpha,\ \varphi(a)\leq b\}.
-\]
+
+$\psi(b)=\sup\{a:0\leq a<\alpha,\ \varphi(a)\leq b\}$.
+
 The domain of $\psi(b)$ is $0\leq b\leq\varphi(\alpha)$. From the preceding relation one readily deduces that the measure function of $\psi(b)$ is again $\varphi(a)$; that is, the relation between $\varphi(a)$ and $\psi(b)$ is reciprocal. Furthermore, $\varphi(\psi(b))=b$ whenever $b$ lies neither at the left endpoint nor in the interior of an interval of constancy of $\psi$ (that is, at the lower endpoint or in the interior of an interval produced, at a discontinuity of $\varphi$, by its ``jump''); and likewise $\psi(\varphi(a))=a$, with the corresponding exception for $a$. Thus $\varphi(a)$ and $\psi(b)$ are inverse to one another insofar as this is possible at all.
 
 % Source PDF page 4 / journal p. 194
@@ -185,28 +193,14 @@ We shall show that it suffices to prove this for those $\mathfrak P_b$ that are 
 
 % Source PDF page 5 / journal p. 195
 It now suffices to prove, for every one of our sets $\mathfrak P_b$, that
-\[
-  \operatorname{meas}\mathfrak P_b
-  \geq \operatorname{outer\,meas}\mathfrak P_x
-\]
+$\operatorname{meas}\mathfrak P_b \geq \operatorname{outer\,meas}\mathfrak P_x$
 (without assuming that $\mathfrak P_x$ is measurable). Indeed, on applying this to the complement of $\mathfrak P_b$, and using what was just proved for the full interval $0\leq b\leq\operatorname{meas}\mathfrak M$, one obtains
-\[
-  \operatorname{meas}\mathfrak P_b
-  \leq \operatorname{inner\,meas}\mathfrak P_x;
-\]
+$\operatorname{meas}\mathfrak P_b \leq \operatorname{inner\,meas}\mathfrak P_x$;
 hence
-\[
-  \operatorname{meas}\mathfrak P_b
-  =\operatorname{outer\,meas}\mathfrak P_x
-  =\operatorname{inner\,meas}\mathfrak P_x.
-\]
+$\operatorname{meas}\mathfrak P_b =\operatorname{outer\,meas}\mathfrak P_x =\operatorname{inner\,meas}\mathfrak P_x$.
 
 Let $\mathfrak Q_b$ be the union of all $I_n$ disjoint from $\mathfrak P_b$. Then $\operatorname{meas}\mathfrak Q_b=\operatorname{meas}\mathfrak Q_x$, and it is consequently enough to prove
-\[
- \operatorname{meas}(\mathfrak Q_b+\mathfrak P_b)
- \geq
- \operatorname{outer\,meas}(\mathfrak Q_x+\mathfrak P_x).
-\]
+$\operatorname{meas}(\mathfrak Q_b+\mathfrak P_b) \geq \operatorname{outer\,meas}(\mathfrak Q_x+\mathfrak P_x)$.
 The set $\mathfrak Q_b+\mathfrak P_b$ contains every $I_n$; if we denote it again by $\mathfrak P_b$, we find that it suffices to consider the preceding relation for those $\mathfrak P_b$ which contain all the $I_n$.
 
 Now $\mathfrak P_b$ is contained in an open set $\mathfrak P'_b$ whose measure exceeds that of $\mathfrak P_b$ by at most $\varepsilon$ (and this can be done for every $\varepsilon>0$). It therefore suffices to consider open $\mathfrak P'_b$ containing all the $I_n$: if our relation holds for these, it also holds for $\mathfrak P_b$ itself. For open $\mathfrak P'_b$ (which do indeed stand in the previously required relation to every $I_n$\noteref{14}), however, we already know the relation, even with equality.
@@ -228,10 +222,7 @@ If $g(u)$ is $\Phi$-measurable and $f(x)$ is measurable, respectively $\Phi$-mea
 \end{theorem}
 
 \begin{proof} It suffices to consider measurability, since the case of $\Phi$-measurability is reduced to it by replacing $f(x)$ by $f(\Phi(a))$. We may further suppose that $g(u)$ is bounded, since otherwise we may replace it, for example, by $\tanh(g(u))$. The range of $f(x)$ may be assumed to lie in the interval $0<u<2$, for otherwise we replace $f(x)$ by $1+\tanh(f(x))$ and $g(u)$ by
-\[
- \overline g(u)=g\bigl(\operatorname{arctanh}(u-1)\bigr)
- \quad(0<u<2),
-\]
+$\overline g(u)=g\bigl(\operatorname{arctanh}(u-1)\bigr)$ ($0<u<2$),
 taking, say, $\overline g(u)=0$ otherwise. Finally, the domain of $f(x)$ may also be taken to be $0<x<2$, since otherwise we consider $f(\operatorname{arctanh}(x-1))$.
 
 Thus $g(u)$ is bounded, while $f(x)$ is nonnegative, bounded, and defined on a set of finite measure. Let $\Phi(a)$ be the measure function of the measure function of $f(x)$. Then $g(\Phi(a))$ is measurable and hence integrable. By \hyperref[thm:1]{Theorem 1}, $g(f(x))$ is therefore integrable, and hence measurable.
@@ -244,14 +235,9 @@ Let $F(u)$ be a $\Phi$-measurable function, and let $f_1(x),f_2(x),\ldots$ be ar
 \end{theorem}
 
 \begin{proof} By replacing $f_n(x)$ with $f_n(\operatorname{arctanh}x)$ (the map $x\mapsto\operatorname{arctanh}x$ maps $-1<x<1$ onto the whole real line and carries Lebesgue null sets into Lebesgue null sets), we make its domain $-1<x<1$. By then replacing it with
-\[
- f_n\!\left(\frac{2}{\beta-\alpha}
-       \left(x-\frac{\alpha+\beta}{2}\right)\right)
-\]
+$f_n\!\left(\frac{2}{\beta-\alpha} \left(x-\frac{\alpha+\beta}{2}\right)\right)$
 ($\alpha<\beta$, with both numbers otherwise arbitrary), we make $\alpha<x<\beta$ its domain. We may therefore assume from the outset that $f_n(x)$ has the domain
-\[
- \frac{1}{n+1}<x<\frac{1}{n}.
-\]
+$\frac{1}{n+1}<x<\frac{1}{n}$.
 All these functions $f_n(x)$, $n=1,2,\ldots$, can now be combined into a single
 measurable function $\overline f(x)$ defined on $0<x<1$ (at
 $x=\tfrac12,\tfrac13,\ldots$, put, say, $\overline f(x)=0$). Thus the problem is to
@@ -267,19 +253,13 @@ $\overline f(x)$ by $\psi(b)$.
 That is, it suffices to consider the case in which only a single function $f_1(x)$ occurs and this function is an $M$-function (cf. \noteref{16}). Denote it by $\varphi(x)$ (in place of $\psi(b)$).
 
 First, $F(u)$ is $\Phi$-measurable, so $F(\varphi(x))$ is measurable. By Vitali's theorem (cf. \noteref{16}), there is consequently a function $\overline G(x)$ of the second Baire class such that
-\[
- F(\varphi(x))=\overline G(x)
-\]
+$F(\varphi(x))=\overline G(x)$
 except on a Lebesgue null set. If $\overline G(x)$ had the form $G(\varphi(x))$, with $G(u)$ of the third Baire class, the proof would be complete. It is also complete if we can alter $\overline G(x)$ on a Lebesgue null set so as to obtain a function
-\[
- \overline{\overline G}(x)=G(\varphi(x)).
-\]
+$\overline{\overline G}(x)=G(\varphi(x))$.
 We shall now do this.
 
 For $\overline{\overline G}(x)$ to have the form $G(\varphi(x))$ (for some $G(u)$) means simply that it is constant on every interval of constancy of $\varphi(x)$. The function $F(\varphi(x))$ has this property and agrees with $\overline G(x)$ except on a Lebesgue null set. Thus, by making $\overline G(x)$ constant on the intervals of constancy of $\varphi(x)$, we change it only on a Lebesgue null set. This gives a function $\overline{\overline G}(x)=G(\varphi(x))$; it remains only to show that $G(u)$ is of the third Baire class. In fact, if $\psi(u)$ denotes the measure function of $\varphi(x)$, we may put
-\[
- G(u)=\overline{\overline G}(\psi(u)),
-\]
+$G(u)=\overline{\overline G}(\psi(u))$,
 because $\psi(\varphi(x))=x$ when $x$ does not belong to an interval of constancy of $\varphi(x)$, while if it does belong to one, then $\psi(\varphi(x))$ and $x$ lie in that same interval, on which $\overline{\overline G}(x)$ is constant. Hence $\overline{\overline G}(x)=G(\varphi(x))$.
 
 First, $\overline{\overline G}(x)$ is of the second Baire class: it is obtained from a function $\overline G(x)$ of that class by altering it, namely by making it constant, on finitely or countably many intervals (the intervals of constancy of $\varphi(x)$). This assertion for the second Baire class is plainly valid in general if, for finitely many intervals, it is valid for the first Baire class\noteref{17}. A function of the first Baire class is the limit of an everywhere convergent sequence of continuous functions; when it is altered in the stated manner, it is the limit of the sequence of continuous functions altered in the same way. After this alteration, however, each of these functions is still continuous everywhere except at finitely many points (the endpoints of the intervals on which the alteration was made). It is easy to see that limits of such functions can themselves be represented as limits of continuous functions\noteref{18}. Finally, since $\overline{\overline G}(x)$ belongs to the second Baire class, we must show that $G(u)=\overline{\overline G}(\psi(u))$ belongs to the third. Now $\overline{\overline G}(x)$ is obtained by two successive passages to the limit from certain continuous functions $f_{m,n}(x)$\noteref{19}; hence $G(u)=\overline{\overline G}(\psi(u))$ is obtained in the same way from the functions $f_{m,n}(\psi(u))$, which, like $\psi(u)$, are right-continuous. Since every right-continuous function belongs to the first Baire class\noteref{20}, $G(u)$ belongs to the third.
@@ -300,52 +280,52 @@ We now define the Lebesgue--Stieltjes integral $\int f(x)\,d\varphi(x)$, initial
 where the right-hand side is an ordinary Lebesgue integral. It is certainly meaningful when $f(x)$ is bounded and $\Phi$-measurable; this will therefore always be assumed of $f(x)$ in what follows.
 
 The integral so defined has the following properties:
-\begin{alignat*}{2}
- \hypertarget{prop:I.4.a}{\text{a)}}\quad
- &\int af(x)\,d\varphi(x)
- &\quad={}&a\int f(x)\,d\varphi(x)
-   \quad\text{($a$ complex)},\\
- \hypertarget{prop:I.4.b}{\text{b)}}\quad
- &\int \bigl(f(x)+g(x)\bigr)\,d\varphi(x)
- &\quad={}&\int f(x)\,d\varphi(x)+\int g(x)\,d\varphi(x),\\
- \hypertarget{prop:I.4.c}{\text{c)}}\quad
- &\int f(x)\,d\bigl(a\varphi(x)\bigr)
- &\quad={}&a\int f(x)\,d\varphi(x)\quad(a>0),\\
- \hypertarget{prop:I.4.d}{\text{d)}}\quad
- &\int f(x)\,d\bigl(\varphi(x)+\chi(x)\bigr)
- &\quad={}&\int f(x)\,d\varphi(x)+\int f(x)\,d\chi(x).
-\end{alignat*}
-\begin{description}
- \item[\textup{e)}]\phantomsection\label{prop:I.4.e}
+{%
+\settowidth{\propertylabelwidth}{h)}%
+\setlength{\LTpre}{\abovedisplayskip}%
+\setlength{\LTpost}{\belowdisplayskip}%
+\begin{longtable}[l]{@{}l@{\enspace}l@{\quad}l@{}}
+\makebox[\propertylabelwidth][l]{\hypertarget{prop:I.4.a}{a)}} &
+ $\displaystyle\int af(x)\cdot d\varphi(x)$ &
+ $\displaystyle={}a\int f(x)\cdot d\varphi(x)\quad\text{($a$ complex)},$\\
+\makebox[\propertylabelwidth][l]{\hypertarget{prop:I.4.b}{b)}} &
+ $\displaystyle\int\bigl(f(x)+g(x)\bigr)\cdot d\varphi(x)$ &
+ $\displaystyle={}\int f(x)\cdot d\varphi(x)+\int g(x)\cdot d\varphi(x),$\\
+\makebox[\propertylabelwidth][l]{\hypertarget{prop:I.4.c}{c)}} &
+ $\displaystyle\int f(x)\cdot d\,a\varphi(x)$ &
+ $\displaystyle={}a\int f(x)\cdot d\varphi(x)\quad(a>0),$\\
+\makebox[\propertylabelwidth][l]{\hypertarget{prop:I.4.d}{d)}} &
+ $\displaystyle\int f(x)\cdot d\bigl(\varphi(x)+\chi(x)\bigr)$ &
+ $\displaystyle={}\int f(x)\cdot d\varphi(x)+\int f(x)\cdot d\chi(x).$
+\end{longtable}
+}
+\begin{enumerate}[label=\alph*),start=5,widest=h]
+ \item\phantomsection\label{prop:I.4.e}
  Suppose that $f(x)\geq0$ on a set $\mathfrak M$, and that the set of $y$ for which $\psi(y)\notin\mathfrak M$ is a Lebesgue null set\noteref{21}. Then
- \[
-  \int f(x)\,d\varphi(x)\geq0.
- \]
+ $\int f(x)\cdot d\varphi(x)\geq0$.
 
- \item[\textup{f)}]\phantomsection\label{prop:I.4.f}
+ \item\phantomsection\label{prop:I.4.f}
  If $f(x)=g(x)$ on a set $\mathfrak M$ as in \hyperref[prop:I.4.e]{e)},
  then\translatorfootnote{T1}{In property f) on source p.~198, the right-hand integral
  is printed with $d\psi(x)$, whereas the left-hand integral and the definition both
  require $d\varphi(x)$.  The differential has been corrected accordingly.}
  \[
-  \int f(x)\,d\varphi(x)=\int g(x)\,d\varphi(x).
+  \int f(x)\cdot d\varphi(x)=\int g(x)\cdot d\varphi(x).
  \]
 
- \item[\textup{g)}]\phantomsection\label{prop:I.4.g}
+ \item\phantomsection\label{prop:I.4.g}
  If $f_n(x)\to f(x)$ as $n\to\infty$ on a set $\mathfrak M$ as in \hyperref[prop:I.4.e]{e)}, and if the functions $f_n(x)$ are uniformly bounded, then
  \[
-  \int f_n(x)\,d\varphi(x)\longrightarrow\int f(x)\,d\varphi(x).
+  \int f_n(x)\cdot d\varphi(x)\longrightarrow\int f(x)\cdot d\varphi(x).
  \]
-\end{description}
+\end{enumerate}
 
 Properties \hyperlink{prop:I.4.a}{a)} and \hyperlink{prop:I.4.b}{b)} follow at once from the corresponding properties of the Lebesgue integral, while \hyperref[prop:I.4.e]{e)}--\hyperref[prop:I.4.g]{g)} likewise pass immediately, by the definition, into familiar properties of that integral. Only \hyperlink{prop:I.4.c}{c)} and \hyperlink{prop:I.4.d}{d)} remain to be verified. By \hyperref[prop:I.4.f]{f)} and \hyperref[thm:3]{Theorem 3}, however, it is enough to prove them for $f(x)$ and $g(x)$ of the third Baire class, and by \hyperref[prop:I.4.g]{g)} even for those of the zeroth class, that is, for continuous $f(x)$ and $g(x)$. In that case we plainly have to do with ordinary
 % Source PDF page 9 / journal p. 199
 Riemann--Stieltjes integrals (for $\int f(\psi(y))\,dy$ is a Riemann integral, since $f(\psi(y))$ is right-continuous), and \hyperlink{prop:I.4.c}{c)} and \hyperlink{prop:I.4.d}{d)} are well known for these.
 
 We also observe the following. Suppose that a continuous, monotonically increasing, and hence one-to-one map
-\[
- \xi=\omega(x),\qquad x=\omega^{-1}(\xi),
-\]
+$\xi=\omega(x)$, with inverse $x=\omega^{-1}(\xi)$,
 maps $0\leq x\leq\alpha$ onto $0\leq\xi\leq\beta$. Then
 \phantomsection\label{eq:LS-change-finite}
 \begin{equation*}
@@ -353,14 +333,10 @@ maps $0\leq x\leq\alpha$ onto $0\leq\xi\leq\beta$. Then
  =\int f(\omega(x))\,d\varphi(\omega(x)).
 \end{equation*}
 (That $f(\omega(x))$ is $\Phi$-measurable follows immediately from the $\Phi$-measurability of $f(\xi)$.) Indeed, if $\psi(y)$ is the measure function of $\varphi(x)$, then $\omega^{-1}(\psi(y))$ is, as one sees at once, the measure function of $\varphi(\omega(x))$, and
-\[
- f\bigl(\omega[\omega^{-1}(\psi(y))]\bigr)=f(\psi(y)).
-\]
+$f\bigl(\omega[\omega^{-1}(\psi(y))]\bigr)=f(\psi(y))$.
 
 This now permits us to extend the definition of $\int f(x)\,d\varphi(x)$ to the case in which $\varphi(x)$ is defined for every real number and the integration is correspondingly from $-\infty$ to $+\infty$ (we again suppose that $f(x)$ is bounded and $\Phi$-measurable, and that $\varphi(x)$ is bounded, monotonically nondecreasing, and right-continuous). Namely, let
-\[
- \xi=\varrho(x),\qquad x=\varrho^{-1}(\xi),
-\]
+$\xi=\varrho(x)$, with inverse $x=\varrho^{-1}(\xi)$,
 be a continuous, monotonically increasing, and hence one-to-one map of $0<x<\alpha$ onto $-\infty<\xi<\infty$. We put
 \phantomsection\label{eq:LS-definition-line}
 \begin{equation*}
@@ -372,29 +348,26 @@ The right-hand side defining this expression is independent of the choice of $\v
 With the aid of $\int$, more precisely of $\int_{-\infty}^{\infty}$, we can now also define every $\int_{\overline{\mathfrak M}}$\noteref{22}. Given $f(x)$, put $f_{\overline{\mathfrak M}}(x)=f(x)$ on $\overline{\mathfrak M}$ and $f_{\overline{\mathfrak M}}(x)=0$ on its complement, and define
 \phantomsection\label{eq:LS-restricted}
 \begin{equation*}
- \int_{\overline{\mathfrak M}}f(x)\,d\varphi(x)
- =\int_{-\infty}^{\infty}f_{\overline{\mathfrak M}}(x)\,d\varphi(x).
+ \int_{\overline{\mathfrak M}}f(x)\cdot d\varphi(x)
+ =\int_{-\infty}^{\infty}f_{\overline{\mathfrak M}}(x)\cdot d\varphi(x).
 \end{equation*}
 The validity of \hyperlink{prop:I.4.a}{a)}--\hyperref[prop:I.4.g]{g)} for $\int$ immediately implies their validity for $\int_{\overline{\mathfrak M}}$. The definition of the latter, together with \hyperlink{prop:I.4.b}{b)} and \hyperref[prop:I.4.g]{g)}, also gives at once:
 
-\begin{description}
- \item[\textup{h)}]\phantomsection\label{prop:I.4.h}
+\begin{enumerate}[label=\alph*),start=8,widest=h]
+ \item\phantomsection\label{prop:I.4.h}
  Let $\overline{\mathfrak M}_1,\overline{\mathfrak M}_2,\ldots$ be pairwise disjoint $\Phi$-measurable sets (finitely or countably many), and let $\overline{\mathfrak M}=\overline{\mathfrak M}_1+\overline{\mathfrak M}_2+\cdots$. Then
-\end{description}
+\end{enumerate}
 
 % Source PDF page 10 / journal p. 200
 \phantomsection\label{eq:LS-countable-additivity}
 \begin{equation*}
- \int_{\overline{\mathfrak M}_1}f(x)\,d\varphi(x)
- +\int_{\overline{\mathfrak M}_2}f(x)\,d\varphi(x)+\cdots
- =\int_{\overline{\mathfrak M}}f(x)\,d\varphi(x).
+ \int_{\overline{\mathfrak M}_1}f(x)\cdot d\varphi(x)
+ +\int_{\overline{\mathfrak M}_2}f(x)\cdot d\varphi(x)+\cdots
+ =\int_{\overline{\mathfrak M}}f(x)\cdot d\varphi(x).
 \end{equation*}
 
 Finally, when $\overline{\mathfrak M}$ is the set $0\leq x\leq\alpha$, the integral $\int_{\overline{\mathfrak M}}$ is identical with the integral over the interval $0,\alpha$ defined at the beginning. To see this, define $f(x)=0$ outside $0\leq x\leq\alpha$, and define $\varphi(x)$ there as $\varphi(0)$ on the left and $\varphi(\alpha)$ on the right. Consider
-\[
- \int_0^{\alpha+2\varepsilon}f(x-\varepsilon)\,d\varphi(x-\varepsilon),
- \qquad \varepsilon>0.
-\]
+$\int_0^{\alpha+2\varepsilon}f(x-\varepsilon)\,d\varphi(x-\varepsilon)$, with $\varepsilon>0$.
 If $\psi(y)$ is the measure function of $\varphi(x)$ on $0,\alpha$, then the measure
 function of $\varphi(x-\varepsilon)$ on $0,\alpha+2\varepsilon$ equals
 $\psi(y)+\varepsilon$ for $0\leq y<\varphi(\alpha)$, and equals
@@ -406,25 +379,18 @@ surrounding construction and the adjacent formulas require
 $\varphi(x-\varepsilon)$ and $0\leq y\leq\varphi(\alpha)$, which have been restored.}
 It follows that
 \phantomsection\label{eq:LS-finite-line-agreement}
-\begin{equation*}
- \int_0^{\alpha+2\varepsilon}f(x-\varepsilon)\,d\varphi(x-\varepsilon)
- =\int_0^\alpha f(x)\,d\varphi(x).
-\end{equation*}
-The left-hand side is, however, equal to $\int_{-\infty}^{\infty}f(x)\,d\varphi(x)$. For this it suffices to choose the map $\varrho(x)$ from $0,\alpha+2\varepsilon$ onto $-\infty,+\infty$ so that $\varrho(x)=x-\varepsilon$ for $\varepsilon<x<\alpha+\varepsilon$, which is possible. Since $f(x)$ vanishes outside $0\leq x\leq\alpha$, this last integral is equal to $\int_{\overline{\mathfrak M}}f(x)\,d\varphi(x)$ when $\overline{\mathfrak M}$ is that set.
+$\int_0^{\alpha+2\varepsilon}f(x-\varepsilon)\cdot d\varphi(x-\varepsilon) =\int_0^\alpha f(x)\,d\varphi(x)$.
+The left-hand side is, however, equal to $\int_{-\infty}^{\infty}f(x)\,d\varphi(x)$. For this it suffices to choose the map $\varrho(x)$ from $0,\alpha+2\varepsilon$ onto $-\infty,+\infty$ so that $\varrho(x)=x-\varepsilon$ for $\varepsilon<x<\alpha+\varepsilon$, which is possible. Since $f(x)$ vanishes outside $0\leq x\leq\alpha$, this last integral is equal to $\int_{\overline{\mathfrak M}}f(x)\cdot d\varphi(x)$ when $\overline{\mathfrak M}$ is that set.
 
 It is also worth recording that, by the definition, the change-of-variable formula takes the form
 \phantomsection\label{eq:LS-change-restricted}
 \begin{equation*}
- \int_{\overline{\mathfrak M}}f(\xi)\,d\varphi(\xi)
+ \int_{\overline{\mathfrak M}}f(\xi)\cdot d\varphi(\xi)
  =\int_{\varrho^{-1}(\overline{\mathfrak M})}
- f(\varrho(x))\,d\varphi(\varrho(x)),
+ f(\varrho(x))\cdot d\varphi(\varrho(x)),
 \end{equation*}
 where $\varrho^{-1}(\overline{\mathfrak M})$ is the image of $\overline{\mathfrak M}$ under $x=\varrho^{-1}(\xi)$. Furthermore, in \hyperref[prop:I.4.e]{e)}--\hyperref[prop:I.4.g]{g)} (cf. \noteref{21}), the complement of $\mathfrak M$ may be replaced by the part of that complement lying in $\overline{\mathfrak M}$: outside $\overline{\mathfrak M}$ one has in any event
-\[
- f_{\overline{\mathfrak M}}(x)
- =g_{\overline{\mathfrak M}}(x)
- =f_{n,\overline{\mathfrak M}}(x)=0,
-\]
+$f_{\overline{\mathfrak M}}(x) =g_{\overline{\mathfrak M}}(x) =f_{n,\overline{\mathfrak M}}(x)=0$,
 so all the requirements are fulfilled there.
 
 \pdfbookmark[1]{I.5}{bookmark:I.5}
@@ -450,57 +416,46 @@ except at the finitely or countably many points $x$ at which $\varphi(x)$ is not
  -\int_{\overline{\mathfrak M}}f(x)\,d\psi_4(x)
  \right).
 \end{align*}
-This is independent of the particular choice of $\psi_1,\psi_2,\psi_3,\psi_4$. Indeed,
-\[
- \int_{\overline{\mathfrak M}}f(x)\,d\chi_1(x)
- -\int_{\overline{\mathfrak M}}f(x)\,d\chi_2(x),
-\]
-for $M$-functions $\chi_1,\chi_2$, depends only on $\chi_1(x)-\chi_2(x)$, as follows immediately from \hyperlink{prop:I.4.d}{d)}. For an $M$-function $\varphi(x)$ the new definition agrees with the old one, since one may then take $\psi_1=\varphi$ and $\psi_2=\psi_3=\psi_4=0$.
+This is independent of the particular choice of $\psi_1,\psi_2,\psi_3,\psi_4$.
+Indeed, for $M$-functions $\chi_1,\chi_2$, the difference
+$\int_{\overline{\mathfrak M}}f(x)\,d\chi_1(x)-\int_{\overline{\mathfrak M}}f(x)\,d\chi_2(x)$
+depends only on $\chi_1(x)-\chi_2(x)$, as follows immediately from
+\hyperlink{prop:I.4.d}{d)}. For an $M$-function $\varphi(x)$ the new definition agrees
+with the old one, since one may then take $\psi_1=\varphi$ and
+$\psi_2=\psi_3=\psi_4=0$.
 
 Properties \hyperlink{prop:I.4.a}{a)}--\hyperref[prop:I.4.h]{h)} carry over to this integral, as follows directly from the definition, and so does the change-of-variable formula at the end of \hyperref[sec:I.4]{subsection 4}. The following qualifications should nevertheless be added. For \hyperlink{prop:I.4.c}{c)}, the assertion now holds for every complex $a$. It is enough to prove this for $M$-functions $\varphi(x)$; for them it already holds for positive $a$, and, by \hyperlink{prop:I.4.d}{d)}, for $a=\pm1,\pm i$. These numbers are powers of $i$, so it suffices to take $a=i$, and this is immediate from the definition. For \hyperref[prop:I.4.e]{e)}--\hyperref[prop:I.4.g]{g)}, use the condition on $\mathfrak M$ formulated in \noteref{21}; it must be applied here to $\psi_1,\psi_2,\psi_3,\psi_4$, not to $\varphi$ itself. Note, however, that when the $\psi_1,\psi_2,\psi_3,\psi_4$ are chosen as in \noteref{23}, they are discontinuous only where $\varphi$ is discontinuous. For \hyperref[prop:I.4.e]{e)}, the assertions with $\geq0$ or $\leq0$ hold only for $M$-functions $\varphi(x)$, whereas the assertion with equality to zero plainly holds in general. If $f(x)$ and $\varphi(x)$ are real, the integral is plainly real as well.
 
 Finally we prove the following important relation:
-\begin{description}
- \item[\textup{i)}]\phantomsection\label{prop:I.5.i}
+\begin{enumerate}[label=\alph*),start=9,widest=i]
+ \item\phantomsection\label{prop:I.5.i}
  Let $f(x)$ and $g(x)$ be bounded and $\Phi$-measurable, and let $\varphi(x)$ be of bounded variation. Then, as a function of $x$,
- \[
-  \int^x g(y)\,d\varphi(y)
- \]
+ $\int^x g(y)\cdot d\varphi(y)$
  is also of bounded variation (here $\int^x$ denotes integration over the set of $y\leq x$), and
  \phantomsection\label{eq:LS-substitution-nested}
  \begin{equation*}
-  \int f(x)\,d\left[\int^x g(y)\,d\varphi(y)\right]
-  =\int f(x)g(x)\,d\varphi(x).
+  \int f(x)\cdot d\left[\int^x g(y)\cdot d\varphi(y)\right]
+  =\int f(x)g(x)\cdot d\varphi(x).
  \end{equation*}
-\end{description}
+\end{enumerate}
 
 Since each of $f(x)$ and $g(x)$ can be expressed additively, with the factors $\pm1,\pm i$, in terms of nonnegative (and still bounded and $\Phi$-measurable) functions, and likewise every $\varphi(x)$ in terms of nonnegative, bounded, monotonically nondecreasing functions, by \hyperlink{prop:I.4.a}{a)}--\hyperlink{prop:I.4.d}{d)}, we may restrict ourselves in advance
 % Source PDF page 12 / journal p. 202
-to such functions. Then
-\[
- \int^x g(y)\,d\varphi(y)
-\]
-is monotonically nondecreasing and bounded,
-\[
- 0\leq\int^x g(y)\,d\varphi(y)
- \leq\int g(y)\,d\varphi(y),
-\]
-by \hyperref[prop:I.4.e]{e)} and \hyperref[prop:I.4.h]{h)}, and is therefore of bounded variation. This proves the first assertion. It remains to prove the integral formula. By \hyperref[prop:I.4.f]{f)} and \hyperref[thm:3]{Theorem 3}, we need consider only $f(x)$ and $g(x)$ belonging to the third Baire class. By the ``continuity'' in $f(x)$ of both sides expressed in \hyperref[prop:I.4.g]{g)}, we may even restrict $f(x)$ to the zeroth Baire class, that is, assume it continuous. For continuous $f(x)$, however, the left-hand side
-\[
- \int f(x)\,d\eta(x),
- \qquad
- \eta(x)=\int^x g(y)\,d\varphi(y),
-\]
-is an ordinary Riemann--Stieltjes integral and is therefore ``continuous'' in $\eta(x)$. By \hyperref[prop:I.4.g]{g)}, both $\eta(x)$ and the right-hand side $\int f(x)g(x)\,d\varphi(x)$ are ``continuous'' in $g(x)$, so we may also regard $g(x)$ as belonging to the zeroth Baire class, that is, as continuous. Both sides then involve only Riemann--Stieltjes integrals and are therefore also ``continuous'' in $\varphi(x)$. Since there certainly exists a sequence of everywhere continuous and differentiable (nonnegative and monotonically nondecreasing) functions converging everywhere to $\varphi(x)$, we may suppose that $\varphi(x)$ itself has these properties. We may then write the Riemann--Stieltjes integrals as Riemann integrals:
+to such functions. Then $\int^x g(y)\cdot d\varphi(y)$ is monotonically nondecreasing and bounded
+($\geq0$, $\leq\int g(y)\cdot d\varphi(y)$ by \hyperref[prop:I.4.e]{e)} and
+\hyperref[prop:I.4.h]{h)}), and is therefore of bounded variation. This proves the
+first assertion. It remains to prove the integral formula. By \hyperref[prop:I.4.f]{f)} and \hyperref[thm:3]{Theorem 3}, we need consider only $f(x)$ and $g(x)$ belonging to the third Baire class. By the ``continuity'' in $f(x)$ of both sides expressed in \hyperref[prop:I.4.g]{g)}, we may even restrict $f(x)$ to the zeroth Baire class, that is, assume it continuous. For continuous $f(x)$, however, the left-hand side
+$\int f(x)\,d\eta(x)$ (where $\eta(x)=\int^x g(y)\cdot d\varphi(y)$)
+is an ordinary Riemann--Stieltjes integral and is therefore ``continuous'' in $\eta(x)$. By \hyperref[prop:I.4.g]{g)}, both $\eta(x)$ and the right-hand side $\int f(x)g(x)\cdot d\varphi(x)$ are ``continuous'' in $g(x)$, so we may also regard $g(x)$ as belonging to the zeroth Baire class, that is, as continuous. Both sides then involve only Riemann--Stieltjes integrals and are therefore also ``continuous'' in $\varphi(x)$. Since there certainly exists a sequence of everywhere continuous and differentiable (nonnegative and monotonically nondecreasing) functions converging everywhere to $\varphi(x)$, we may suppose that $\varphi(x)$ itself has these properties. We may then write the Riemann--Stieltjes integrals as Riemann integrals:
 \phantomsection\label{eq:nested-RS-left}\label{eq:nested-RS-right}
 \begin{align*}
- \int f(x)\,d\left[\int^x g(y)\,d\varphi(y)\right]
- &=\int f(x)\,
- \frac{d}{dx}\left[\int^x g(y)\frac{d\varphi(y)}{dy}\,dy\right]dx\\
- &=\int f(x)g(x)\frac{d\varphi(x)}{dx}\,dx,
+ \int f(x)\cdot d\left[\int^x g(y)\cdot d\varphi(y)\right]
+ &=\int f(x)\cdot
+ \frac{d}{dx}\left[\int^x g(y)\cdot\frac{d}{dy}\varphi(y)\cdot dy\right]\cdot dx\\
+ &=\int f(x)g(x)\cdot\frac{d}{dx}\varphi(x)\cdot dx,
 \\
- \int f(x)g(x)\,d\varphi(x)
- &=\int f(x)g(x)\frac{d\varphi(x)}{dx}\,dx.
+ \int f(x)g(x)\cdot d\varphi(x)
+ &=\int f(x)g(x)\cdot\frac{d}{dx}\varphi(x)\cdot dx.
 \end{align*}
 This makes the asserted relation evident.
 
@@ -560,8 +515,8 @@ In general, the following estimate holds:
  \left|\int F(\lambda)\,d(E(\lambda)f,g)\right|
  \leq
  \sqrt{
-   \left(\int |F(\lambda)|\,d|E(\lambda)f|^2\right)
-   \left(\int |F(\lambda)|\,d|E(\lambda)g|^2\right)}.
+   \int |F(\lambda)|\cdot d\bigl(|E(\lambda)f|^2\bigr)
+   \cdot\int |F(\lambda)|\cdot d\bigl(|E(\lambda)g|^2\bigr)}.
 \]
 It suffices first to prove this for functions \(F(\lambda)\) of the third
 Baire class (\hyperref[thm:3]{Theorem~3} and
@@ -574,11 +529,8 @@ limits of\translatorfootnote{T4}{On source pp.~203--204, the three paired equal 
  \bigl\{(E(\lambda_n)f,g)-(E(\lambda_{n-1})f,g)\bigr\} \\*
  &\qquad={}
  \sum_{n=1}^{N}F(\lambda_n)
- \bigl(\{E(\lambda_n)-E(\lambda_{n-1})\}f,g\bigr),
-\end{align*}
-
+ \bigl(\{E(\lambda_n)-E(\lambda_{n-1})\}f,g\bigr),\\
 % Source PDF page 14 / journal p. 204
-\begin{align*}
  &\sum_{n=1}^{N}|F(\lambda_n)|
  \bigl\{|E(\lambda_n)f|^2-|E(\lambda_{n-1})f|^2\bigr\} \\*
  &\qquad={}
@@ -601,7 +553,7 @@ Because
 \[
  \left|\bigl(\{E(\lambda_n)-E(\lambda_{n-1})\}f,g\bigr)\right|
  \leq
- \bigl|\{E(\lambda_n)-E(\lambda_{n-1})\}f\bigr|
+ \bigl|\{E(\lambda_n)-E(\lambda_{n-1})\}f\bigr|\cdot
  \bigl|\{E(\lambda_n)-E(\lambda_{n-1})\}g\bigr|,\noteref{30}
 \]
 and because of Schwarz's inequality
@@ -617,39 +569,41 @@ the product of the latter two.  This proves the assertion.
 Suppose now that, in general, \(|F(x)|\leq C\) (we know, incidentally, that
 it is enough for this to hold on \(\mathfrak S\)).  Then
 \begin{align*}
- \int |F(\lambda)|\,d|E(\lambda)f|^2
- &\leq \int C\,d|E(\lambda)f|^2
-  =C\bigl(|1f|^2-|0f|^2\bigr)=C|f|^2,\\
- \int |F(\lambda)|\,d|E(\lambda)g|^2
- &\leq \int C\,d|E(\lambda)g|^2
-  =C\bigl(|1g|^2-|0g|^2\bigr)=C|g|^2,
+ \int |F(\lambda)|\cdot d|E(\lambda)f|^2
+ &\leq \int C\cdot d|E(\lambda)f|^2
+  =C\cdot\bigl(|1f|^2-|0f|^2\bigr)=C\cdot|f|^2,\\
+ \int |F(\lambda)|\cdot d|E(\lambda)g|^2
+ &\leq \int C\cdot d|E(\lambda)g|^2
+  =C\cdot\bigl(|1g|^2-|0g|^2\bigr)=C\cdot|g|^2,
 \end{align*}
 and hence
 \[
- \left|\int F(\lambda)\,d(E(\lambda)f,g)\right|
- \leq C|f|\,|g|.
+ \left|\int F(\lambda)\cdot d(E(\lambda)f,g)\right|
+ \leq C\cdot|f|\,|g|.
 \]
+
 Keeping \(f\) fixed and viewing
-\[
- \int F(\lambda)\,d(E(\lambda)f,g)=L(g)
-\]
+\(\int F(\lambda)\cdot d(E(\lambda)f,g)=L(g)\)
 as a function of \(g\), we therefore have
 \[
+ \begin{gathered}
  L(a_1g_1+\cdots+a_ng_n)
  =\overline{a_1}L(g_1)+\cdots+\overline{a_n}L(g_n),
- \qquad |L(g)|\leq D|g|,
- \qquad D=C|f|.
+ \qquad |L(g)|\leq D\cdot|g|,\\
+ (D=C\cdot|f|).
+ \end{gathered}
 \]
+
 By a theorem of F. Riesz\noteref{31}, there is therefore one and only one
 \(f^*\) such that \((f^*,g)=L(g)\) always holds.  We call this vector
 \(A'f\) (it does, after all, depend on \(f\)); thus, by definition,
 \[
- (A'f,g)=\int F(\lambda)\,d(E(\lambda)f,g).
+ (A'f,g)=\int F(\lambda)\cdot d(E(\lambda)f,g).
 \]
 
 % Source PDF page 15 / journal p. 205
 As one sees at once, \(A'\) is a linear operator, and
-\(|(A'f,g)|\leq C|f|\,|g|\) implies \(|A'f|\leq C|f|\) (put
+\(|(A'f,g)|\leq C\cdot|f|\,|g|\) implies \(|A'f|\leq C\cdot|f|\) (put
 \(g=A'f\)); hence it is bounded as well, that is, \(A'\in \mathbfsfit B\).
 We shall now denote this operator \(A'\) by \(F(A)\).
 
@@ -657,20 +611,20 @@ We shall now denote this operator \(A'\) by \(F(A)\).
 \subsection*{2.}\phantomsection\label{sec:II.2}
 
 We list the simplest properties of \(F(A)\):
-\begin{description}
- \item[\(\mathrm{a})\)] \phantomsection\label{prop:II.2.a}For \(F(x)\equiv0\), \(F(x)\equiv1\), and
+\begin{enumerate}[label=\alph*),widest=h]
+ \item \phantomsection\label{prop:II.2.a}For \(F(x)\equiv0\), \(F(x)\equiv1\), and
  \(F(x)\equiv x\), respectively, one has \(F(A)=0\), \(F(A)=1\), and
  \(F(A)=A\), respectively.
- \item[\(\mathrm{b})\)] \phantomsection\label{prop:II.2.b}If \(F(x)\equiv\overline{G(x)}\) (complex
+ \item \phantomsection\label{prop:II.2.b}If \(F(x)\equiv\overline{G(x)}\) (complex
  conjugate), then \(F(A)=G(A)^*\).\noteref{32}
- \item[\(\mathrm{c})\)] \phantomsection\label{prop:II.2.c}If \(F(x)\equiv aG(x)\), then \(F(A)=aG(A)\).
- \item[\(\mathrm{d})\)] \phantomsection\label{prop:II.2.d}If \(F(x)\equiv G(x)+H(x)\), then
+ \item \phantomsection\label{prop:II.2.c}If \(F(x)\equiv aG(x)\), then \(F(A)=aG(A)\).
+ \item \phantomsection\label{prop:II.2.d}If \(F(x)\equiv G(x)+H(x)\), then
  \(F(A)=G(A)+H(A)\).
- \item[\(\mathrm{e})\)] \phantomsection\label{prop:II.2.e}If \(F(x)\equiv G(x)H(x)\), then
- \(F(A)=G(A)H(A)\).
- \item[\(\mathrm{f})\)] \phantomsection\label{prop:II.2.f}If \(F(x)\equiv G(H(x))\), then
+ \item \phantomsection\label{prop:II.2.e}If \(F(x)\equiv G(x)\cdot H(x)\), then
+ \(F(A)=G(A)\cdot H(A)\).
+ \item \phantomsection\label{prop:II.2.f}If \(F(x)\equiv G(H(x))\), then
  \(F(A)=G(H(A))\).\noteref{33}
- \item[\(\mathrm{g})\)] \phantomsection\label{prop:II.2.g}The equality \(F(x)=G(x)\) on a set
+ \item \phantomsection\label{prop:II.2.g}The equality \(F(x)=G(x)\) on a set
  \(\mathfrak M\) implies \(F(A)=G(A)\), provided that
  \(\mathfrak M\) has the following property.  Let
  \(\xi=\varrho(x)\), \(x=\varrho^{-1}(\xi)\), be a monotone increasing,
@@ -681,25 +635,20 @@ We list the simplest properties of \(F(A)\):
  Indeed, \(\varrho(\psi_f(y))\) is to be understood as the inverse, in the
  sense sketched at the end of \hyperref[sec:I.1]{I.1}, of
  \(|E(\xi)f|^2\).  Form
- \[
-   \Phi_f(x)=|E(\varrho(x))f|^2
- \]
+ \(\Phi_f(x)=|E(\varrho(x))f|^2\)
  and its measure function \(\psi_f(y)\), and then form
  \(\varrho(\psi_f(y))\).  For every \(f\), the set of all \(y\) for which
  \(\varrho(\psi_f(y))\notin\mathfrak M\) must be a Lebesgue null
  set.\noteref{34}
- \item[\(\mathrm{h})\)] \phantomsection\label{prop:II.2.h}Suppose \(F_n(x)\to G(x)\) as \(n\to\infty\)
+ \item \phantomsection\label{prop:II.2.h}Suppose \(F_n(x)\to G(x)\) as \(n\to\infty\)
  on a set \(\mathfrak M\) as in \hyperref[prop:II.2.g]{(g)}, and suppose further that the
  functions \(F_n(x)\) are uniformly bounded (at least on a set
  \(\mathfrak M\) of the preceding kind).  Then \(F_n(A)\to G(A)\) in
 the sense of \textbf{strong double convergence} in \(\mathbfsfit B\)\noteref{35};
  that is,
- \[
-   F_n(A)f\longrightarrow G(A)f,
-   \qquad F_n(A)^*f\longrightarrow G(A)^*f
- \]
+ \(F_n(A)f\longrightarrow G(A)f\), \(F_n(A)^*f\longrightarrow G(A)^*f\)
  strongly in the Hilbert space.
-\end{description}
+\end{enumerate}
 
 Assertions \hyperref[prop:II.2.a]{(a)}--\hyperref[prop:II.2.h]{(h)}
 say that a number of properties of the real numbers
@@ -715,9 +664,7 @@ condition imposed there on \(\mathfrak M\) has precisely the right form:
 the functions of bounded variation that follow the differential sign in
 the relevant definitions, namely \((E(\lambda)f,g)\), are to be regarded
 as linear combinations of four functions \(|E(\lambda)h|^2\), with
-\[
- h=\frac{f\pm g}{2},\qquad h=\frac{f\pm ig}{2},
-\]
+\(h=\frac{f\pm g}{2}\) or \(h=\frac{f\pm ig}{2}\),
 and with the corresponding coefficients \(\pm1,\pm i\) (cf.\
 \noteref{25}).  Moreover, because the integrals extend over the interval
 \(-\infty<\lambda<\infty\), they must then be reduced to an interval
@@ -728,9 +675,7 @@ and with the corresponding coefficients \(\pm1,\pm i\) (cf.\
 % Source PDF page 16 / journal p. 206
 One further point is worth mentioning.  Since both sides of the equality
 to be proved,
-\[
- (F(A)f,g)=(G(A)f,g),
-\]
+\((F(A)f,g)=(G(A)f,g)\),
 are continuous in \(f\), it is enough to prove it for \(f,g\) in an
 everywhere dense set; because the Hilbert space is separable\noteref{36},
 this set may be chosen countable.  The values of \(h\) that occur above
@@ -744,10 +689,7 @@ Likewise, \hyperref[prop:II.2.h]{(h)} follows immediately if the convergence
 \(F_n(A)\to F(A)\) asserted there is understood
 only in the sense of ``weak'' convergence in \(\mathbfsfit B\)
 (cf.\ \noteref{35}); that is, if one only needs to prove
-\[
- (F_n(A)f,g)\longrightarrow(F(A)f,g)
- \qquad(n\to\infty).
-\]
+\((F_n(A)f,g)\longrightarrow(F(A)f,g)\) as \(n\to\infty\).
 To carry over also the preceding supplementary observation concerning
 \hyperref[prop:II.2.g]{(g)}
 (namely, the sufficiency of considering a suitable countable set of
@@ -767,8 +709,8 @@ equality of
 and
 \begin{align*}
  (G(A)H(A)f,g)
- &=\bigl(H(A)f,G(A)^*g\bigr)\\
- &=\int H(\lambda)\,d\bigl(E(\lambda)f,G(A)^*g\bigr)\\
+ &=\bigl(H(A)f,G(A)^*g\bigr)
+ =\int H(\lambda)\,d\bigl(E(\lambda)f,G(A)^*g\bigr)\\
  &=\int H(\lambda)\,d\bigl(G(A)E(\lambda)f,g\bigr).
 \end{align*}
 Now
@@ -781,20 +723,20 @@ The expression following the differential sign is constant for
 \(\lambda'\geq\lambda\) (for then
 \(\min(\lambda',\lambda)=\lambda\); \(\lambda\) is fixed and
 \(\lambda'\) is the variable).  We may therefore replace the integral by
-\(\int_{-\infty}^{\lambda}\) (cf.\
+\(\int^{\lambda}\) (cf.\
 \hyperref[prop:I.4.e]{I.4(e)} and \noteref{21}); throughout this range of
 integration \(\lambda'\leq\lambda\), so
 \(\min(\lambda',\lambda)=\lambda'\).  Hence
 \[
  \bigl(G(A)E(\lambda)f,g\bigr)
- =\int_{-\infty}^{\lambda}G(\lambda')\,
+ =\int^{\lambda}G(\lambda')\,
    d(E(\lambda')f,g).
 \]
 It remains to prove
 \[
- \int H(\lambda)G(\lambda)\,d(E(\lambda)f,g)
- =\int H(\lambda)\,d\left[
-    \int_{-\infty}^{\lambda}G(\lambda')\,d(E(\lambda')f,g)
+ \int H(\lambda)G(\lambda)\cdot d(E(\lambda)f,g)
+ =\int H(\lambda)\cdot d\left[
+    \int^{\lambda}G(\lambda')\cdot d(E(\lambda')f,g)
   \right],
 \]
 and this is precisely the assertion of
@@ -813,14 +755,9 @@ proved.  Thus \(F_n(A)\) converges weakly in \(\mathbfsfit B\) to \(F(A)\),
 and \(F_n(A)^*F_n(A)\) likewise converges weakly to \(F(A)^*F(A)\)
 (here one uses \hyperref[prop:II.2.b]{(b)} and
 \hyperref[prop:II.2.e]{(e)}, just proved).  In other words, for all \(f,g\),
-\begin{align*}
- (F_n(A)f,g)&\longrightarrow(F(A)f,g),\\
- (F_n(A)^*F_n(A)f,g)&\longrightarrow(F(A)^*F(A)f,g),
-\end{align*}
-and hence
-\[
- (F_n(A)f,F_n(A)g)\longrightarrow(F(A)f,F(A)g).
-\]
+\((F_n(A)f,g)\longrightarrow(F(A)f,g)\),
+\((F_n(A)^*F_n(A)f,g)\longrightarrow(F(A)^*F(A)f,g)\),
+and hence \((F_n(A)f,F_n(A)g)\longrightarrow(F(A)f,F(A)g)\).
 Taking \(f=g\), the last assertion says
 \(|F_n(A)f|\to|F(A)f|\).  As is well known, it now follows that
 \(F_n(A)f\to F(A)f\) in the strong topology of the Hilbert
@@ -854,17 +791,13 @@ turn may be taken to consist of the polynomials.  Thus let \(G(x)\) be a
 polynomial.
 
 If
-\[
- F(x)=a_0(H(x))^n+a_1(H(x))^{n-1}+\cdots+a_n,
-\]
+\(F(x)=a_0(H(x))^n+a_1(H(x))^{n-1}+\cdots+a_n\),
 then, by \hyperref[prop:II.2.a]{(a)}--\hyperref[prop:II.2.e]{(e)},\translatorfootnote{T7}{On source p.~207, the reference is printed as (a)--(d). The polynomial identity also uses the multiplicativity in (e), so the range has been corrected.}
 \[
  F(A)=a_0(H(A))^n+a_1(H(A))^{n-1}+\cdots+a_n\,1.
 \]
 On the other hand, putting \(H(x)=x\), for
-\[
- G(x)=a_0x^n+a_1x^{n-1}+\cdots+a_n
-\]
+\(G(x)=a_0x^n+a_1x^{n-1}+\cdots+a_n\)
 we obtain
 \[
  G(B)=a_0B^n+a_1B^{n-1}+\cdots+a_n\,1
@@ -882,37 +815,30 @@ of sequences of operator functions.
 Let \(F_1(x),F_2(x),\ldots\) be a sequence of
 \(\Phi\)-measurable functions, and let \(A\) be a Hermitian operator.
 Then the following assertions are equivalent:
-\begin{description}
- \item[\(\alpha)\)] \phantomsection\label{thm:4.alpha}For every \(f\in\mathfrak H\), the vectors
+\begin{enumerate}[label={\(\greek*)\)}]
+ \item \phantomsection\label{thm:4.alpha}For every \(f\in\mathfrak H\), the vectors
  \(F_1(A)f,F_2(A)f,\ldots\) converge in \(\mathfrak H\) to a limit, in
  the sense of the strong topology of \(\mathfrak H\)
  (cf.\ \noteref{35}).
 
 % Source PDF page 18 / journal p. 208
- \item[\(\beta)\)] \phantomsection\label{thm:4.beta}Assertion
+ \item \phantomsection\label{thm:4.beta}Assertion
  \hyperref[thm:4.alpha]{\(\alpha\)} holds both for
  \(F_1(A)f,F_2(A)f,\ldots\) and for
  \(F_1(A)^*f,F_2(A)^*f,\ldots\).
- \item[\(\gamma)\)] \phantomsection\label{thm:4.gamma}All the functions
+ \item \phantomsection\label{thm:4.gamma}All the functions
  \(F_1(x),F_2(x),\ldots\) are uniformly bounded on a set
  \(\mathfrak M\) having the property specified in
  \hyperref[prop:II.2.g]{II.2(g)}.  If \(m_1,m_2,\ldots\) and
  \(n_1,n_2,\ldots\) are two sequences of integers tending to infinity,
  and \(f\) is an arbitrary element of \(\mathfrak H\), then the sequence
- \[
-  F_{m_1}(x)-F_{n_1}(x),\quad
-  F_{m_2}(x)-F_{n_2}(x),\quad\ldots
- \]
+ \(F_{m_1}(x)-F_{n_1}(x),\allowbreak F_{m_2}(x)-F_{n_2}(x),\allowbreak\ldots\)
  has a subsequence
- \[
-  F_{m_{p_1}}(x)-F_{n_{p_1}}(x),\quad
-  F_{m_{p_2}}(x)-F_{n_{p_2}}(x),\quad\ldots,
-  \qquad p_1<p_2<\cdots,
- \]
+ \(F_{m_{p_1}}(x)-F_{n_{p_1}}(x),\allowbreak F_{m_{p_2}}(x)-F_{n_{p_2}}(x),\allowbreak\ldots\), \(p_1<p_2<\cdots\),
  such that, for this \(f\), the set \(\mathfrak M\) of all \(x\) on
  which it converges to \(0\) has the property specified in
  \hyperref[prop:II.2.g]{II.2(g)}.
-\end{description}
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
@@ -930,22 +856,19 @@ holds.  If \hyperref[thm:4.alpha]{\(\alpha\)} were
 false, there would be an \(f\) for which the vectors \(F_n(A)f\) have no
 strong limit in \(\mathfrak H\); equivalently, by the topological
 completeness of \(\mathfrak H\), Cauchy's convergence criterion would
-fail.  Thus there is an \(\epsilon>0\) such that, for arbitrarily large
+fail.  Thus there is an \(\varepsilon>0\) such that, for arbitrarily large
 \(m\), a suitable \(n\geq m\) exists for which
 \[
  |(F_m(A)-F_n(A))f|
- =|F_m(A)f-F_n(A)f|\geq\epsilon.
+ =|F_m(A)f-F_n(A)f|\geq\varepsilon.
 \]
 We can therefore find two sequences \(m_1,m_2,\ldots\) and
 \(n_1,n_2,\ldots\), both tending to infinity, such that
-\[
- |(F_{m_v}(A)-F_{n_v}(A))f|\geq\epsilon
- \qquad(v=1,2,\ldots).
-\]
+\(|(F_{m_\nu}(A)-F_{n_\nu}(A))f|\geq\varepsilon\) for \(\nu=1,2,\ldots\).
 In particular, for the \(p_1,p_2,\ldots\) supplied by
 \hyperref[thm:4.gamma]{\(\gamma\)}, it
 cannot be the case that
-\((F_{m_{p_v}}(A)-F_{n_{p_v}}(A))f\to0\), although this should follow
+\((F_{m_{p_\nu}}(A)-F_{n_{p_\nu}}(A))f\to0\), although this should follow
 from \hyperref[prop:II.2.h]{II.2(h)}.\noteref{38}
 
 Now consider the second case, in which
@@ -956,19 +879,17 @@ converges for every
 \hyperref[ref:A]{\(\mathbfsfit A\)}, p.~382; the Banach--Saks proof sketched there for
 strongly convergent \(F_n(A)\) applies here without change).  Hence there
 is a number \(C\) such that
-\[
- |F_n(A)f|\leq C|f|
-\]
+\(|F_n(A)f|\leq C\cdot|f|\)
 for every \(f\) and \(n\).  We shall therefore have reached our goal if we
 can prove the following general assertion: if
-\(|G(A)f|\leq C|f|\) for every \(f\), then \(|G(x)|\leq C\) on a set
+\(|G(A)f|\leq C\cdot|f|\) for every \(f\), then \(|G(x)|\leq C\) on a set
 \(\mathfrak M\) having the property specified in
 \hyperref[prop:II.2.g]{II.2(g)}.  Indeed, the intersection of the sets
 \(\mathfrak M\) so obtained for \(F_1(x),F_2(x),\ldots\) clearly has that
 property again.
 
 For real \(G(x)\), and hence Hermitian \(G(A)\), known theorems of Hilbert
-imply from \(|G(A)f|\leq C|f|\) for all \(f\) that the spectrum of \(G(A)\)
+imply from \(|G(A)f|\leq C\cdot|f|\) for all \(f\) that the spectrum of \(G(A)\)
 lies entirely in the interval \(-C\leq x\leq C\).  If a function \(H(x)\)
 vanishes everywhere on this interval, then
 \(H(G(A))=0\) by \hyperref[prop:II.2.g]{II.2(g)} and \noteref{34}.
@@ -982,24 +903,17 @@ the stated kind.  Put
   1,&\text{otherwise}.
  \end{cases}
 \]
-
 % Source PDF page 19 / journal p. 209
 This proves our assertion for real \(G(x)\).  For complex \(G(x)\), we
-have \(|G(A)f|\leq C|f|\).  Put \(H(x)=\overline{G(x)}\); then
-\[
- |H(A)f|=|G(A)^*f|\leq C|f|
-\]
+have \(|G(A)f|\leq C\cdot|f|\).  Put \(H(x)=\overline{G(x)}\); then
+\(|H(A)f|=|G(A)^*f|\leq C\cdot|f|\)
 (cf.\ \hyperref[ref:E]{\(\mathbfsfit E\)}, Appendix II, p.~112).  Hence, for
-\[
- K(x)=\Re G(x)=\frac12\bigl(G(x)+H(x)\bigr),
-\]
-we have \(|K(A)f|\leq C|f|\).  It follows that
+\(K(x)=\Re G(x)=\frac12\bigl(G(x)+H(x)\bigr)\),
+we have \(|K(A)f|\leq C\cdot|f|\).  It follows that
 \(|\Re G(x)|\leq C\) on a set \(\mathfrak M\).  Replacing \(G(x)\) by
 \(\theta G(x)\), where \(\theta\) is constant and \(|\theta|=1\), gives
 in exactly the same way
-\[
- |\Re(\theta G(x))|\leq C
-\]
+\(|\Re(\theta G(x))|\leq C\)
 on a set \(\mathfrak M\).  Choose a sequence of values of \(\theta\)
 dense on \(|\theta|=1\).  The preceding inequality then holds
 simultaneously for all \(\theta\) in this sequence on the intersection of
@@ -1011,91 +925,77 @@ It remains to prove the second half of
 \hyperref[thm:4.gamma]{\(\gamma\)}.  If it were false,
 there would be two sequences \(m_1,m_2,\ldots\) and \(n_1,n_2,\ldots\),
 and an \(f\), such that no subsequence of
-\[
- F_{m_1}(x)-F_{n_1}(x),\quad
- F_{m_2}(x)-F_{n_2}(x),\quad\ldots
-\]
+\(F_{m_1}(x)-F_{n_1}(x),\allowbreak F_{m_2}(x)-F_{n_2}(x),\allowbreak\ldots\)
 converges to \(0\) on a set containing all the
 \(\varrho(\psi_f(y))\), apart from a Lebesgue null set of \(y\)'s.
 
-Suppose that for every \(\epsilon>0\) and \(\eta>0\) there is a
-\(v_0=v_0(\epsilon,\eta)\) such that, for every fixed \(v\geq v_0\), the
+Suppose that for every \(\varepsilon>0\) and \(\eta>0\) there is a
+\(\nu_0=\nu_0(\varepsilon,\eta)\) such that, for every fixed \(\nu\geq \nu_0\), the
 set\translatorfootnote{T8}{On source p.~209, the defining inequality for
-$\mathfrak M_v(\epsilon)$ is printed as $\geq\epsilon$.  The proof immediately uses
-the complement as the $\geq\epsilon$ set, so the definition has been corrected to
-$<\epsilon$.}
-\[
- \mathfrak M_v(\epsilon)
- =\bigl\{x:|F_{m_v}(x)-F_{n_v}(x)|<\epsilon\bigr\}
-\]
+$\mathfrak M_\nu(\varepsilon)$ is printed as $\geq\varepsilon$.  The proof immediately uses
+the complement as the $\geq\varepsilon$ set, so the definition has been corrected to
+$<\varepsilon$.}
+\(\mathfrak M_\nu(\varepsilon) =\bigl\{x:|F_{m_\nu}(x)-F_{n_\nu}(x)|<\varepsilon\bigr\}\)
 contains all \(\varrho(\psi_f(y))\), with the exception of a set of \(y\)'s
 of Lebesgue measure at most \(\eta\).  Choose
-\begin{align*}
- p_1&\geq v_0\left(\frac12,\frac12\right),\\
- p_2&>p_1,\quad p_2\geq v_0\left(\frac14,\frac14\right),\\
- p_3&>p_2,\quad p_3\geq v_0\left(\frac18,\frac18\right),\quad\ldots.
-\end{align*}
-For every \(x\) in the intersection
+\(p_1\geq \nu_0(\tfrac12,\tfrac12)\),
+\(p_2\geq \nu_0(\tfrac14,\tfrac14)\) with \(p_2>p_1\), and
+\(p_3\geq \nu_0(\tfrac18,\tfrac18)\) with \(p_3>p_2\), and so on.
+The inequality \(|F_{m_{p_\nu}}(x)-F_{n_{p_\nu}}(x)|<\frac1{2^\nu}\)
+holds for every \(\nu\geq\mu\) at all \(x\) in the intersection
 \[
  \mathfrak M_{p_\mu}\left(\frac1{2^\mu}\right)
- \cap\mathfrak M_{p_{\mu+1}}\left(\frac1{2^{\mu+1}}\right)
- \cap\cdots,
+ \cdot\mathfrak M_{p_{\mu+1}}\left(\frac1{2^{\mu+1}}\right)
+ \cdot\cdots,
 \]
-we then have
-\[
- |F_{m_{p_v}}(x)-F_{n_{p_v}}(x)|<\frac1{2^v}
- \qquad\text{for every }v\geq\mu.
-\]
-This intersection contains all \(\varrho(\psi_f(y))\), apart from a set of
+which contains all \(\varrho(\psi_f(y))\), apart from a set of
 \(y\)'s of Lebesgue measure at most
-\[
- \frac1{2^\mu}+\frac1{2^{\mu+1}}+\cdots=\frac1{2^{\mu-1}}.
-\]
+\(\frac1{2^\mu}+\frac1{2^{\mu+1}}+\cdots=\frac1{2^{\mu-1}}\).
 For these \(x\), the sequence
-\(F_{m_{p_v}}(x)-F_{n_{p_v}}(x)\) plainly converges to \(0\).  If
+\(F_{m_{p_\nu}}(x)-F_{n_{p_\nu}}(x)\) plainly converges to \(0\).  If
 \(\mathfrak M\) denotes the set of \(x\)'s on which it converges, all
 \(\varrho(\psi_f(y))\) belong to \(\mathfrak M\), apart from a set of
 \(y\)'s of Lebesgue measure at most \(2^{1-\mu}\).  This holds for every
 \(\mu\), so that this exceptional set has Lebesgue measure \(0\), contrary
 to what was established above.  There must therefore be
-\(\epsilon>0\) and \(\eta>0\) such that, for infinitely many \(v\), the
-set \(\mathfrak M_v(\epsilon)\) fails to contain the
+\(\varepsilon>0\) and \(\eta>0\) such that, for infinitely many \(\nu\), the
+set \(\mathfrak M_\nu(\varepsilon)\) fails to contain the
 \(\varrho(\psi_f(y))\) on a set of \(y\)'s of Lebesgue measure at least
 \(\eta\).
 
-For these \(v\), however,\translatorfootnote{T9}{On source pp.~209--210, the
+For these \(\nu\), however,\translatorfootnote{T9}{On source pp.~209--210, the
 corresponding norm identity omits the second factor after the adjoint and prints the
 scalar differences without absolute-value bars.  The translation restores the
 factors required by $|Tf|^2=(T^*Tf,f)$.}
 \begin{align*}
- &|(F_{m_v}(A)-F_{n_v}(A))f|^2\\
+ &|(F_{m_\nu}(A)-F_{n_\nu}(A))f|^2\\
  &\quad=
- \bigl((F_{m_v}(A)-F_{n_v}(A))^*
-       (F_{m_v}(A)-F_{n_v}(A))f,f\bigr)\\
+ \bigl((F_{m_\nu}(A)-F_{n_\nu}(A))^*
+       (F_{m_\nu}(A)-F_{n_\nu}(A))f,f\bigr)\\
  &\quad=\int_{-\infty}^{\infty}
-   |F_{m_v}(\xi)-F_{n_v}(\xi)|^2\,d|E(\xi)f|^2\\
+   |F_{m_\nu}(\xi)-F_{n_\nu}(\xi)|^2\,d|E(\xi)f|^2\\
 % Source PDF page 20 / journal p. 210
  &\quad=\int_0^\alpha
-   |F_{m_v}(\varrho(x))-F_{n_v}(\varrho(x))|^2\,
+   |F_{m_\nu}(\varrho(x))-F_{n_\nu}(\varrho(x))|^2\,
    d|E(\varrho(x))f|^2\\
  &\quad=\int_0^{|f|^2}
-   \left|F_{m_v}(\varrho(\psi_f(y)))
-        -F_{n_v}(\varrho(\psi_f(y)))\right|^2\,dy\\
+   \left|F_{m_\nu}(\varrho(\psi_f(y)))
+        -F_{n_\nu}(\varrho(\psi_f(y)))\right|^2\,dy\\
  &\quad\geq
  \int_{\substack{0\leq y\leq|f|^2\\
-       \varrho(\psi_f(y))\notin\mathfrak M_v(\epsilon)}}
-   \left|F_{m_v}(\varrho(\psi_f(y)))
-        -F_{n_v}(\varrho(\psi_f(y)))\right|^2\,dy\\
+       \varrho(\psi_f(y))\notin\mathfrak M_\nu(\varepsilon)}}
+   \left|F_{m_\nu}(\varrho(\psi_f(y)))
+        -F_{n_\nu}(\varrho(\psi_f(y)))\right|^2\,dy\\
  &\quad\geq
  \int_{\substack{0\leq y\leq|f|^2\\
-       \varrho(\psi_f(y))\notin\mathfrak M_v(\epsilon)}}
-   \epsilon^2\,dy
- \geq\epsilon^2\eta.
+       \varrho(\psi_f(y))\notin\mathfrak M_\nu(\varepsilon)}}
+   \varepsilon^2\cdot dy
+ \geq\varepsilon^2\eta.
 \end{align*}
 Consequently
 \[
- \limsup_{v\to\infty}|F_{m_v}(A)f-F_{n_v}(A)f|
- \geq\sqrt{\epsilon^2\eta}>0,
+ \limsup_{\nu\to\infty}|F_{m_\nu}(A)f-F_{n_\nu}(A)f|
+ \geq\sqrt{\varepsilon^2\eta}>0,
 \]
 which is incompatible with the convergence of the \(F_n(A)f\), that is,
 with \hyperref[thm:4.alpha]{\(\alpha\)}.  This proves the theorem.
@@ -1135,10 +1035,7 @@ We next prove the following.
 Let the \(F_n(x)\) and \(A\) be as in
 \hyperref[thm:4]{Theorem~4}.  If the convergence described there takes
 place, then there is an operator \(B\in \mathbfsfit B\) such that
-\[
- F_n(A)f\longrightarrow Bf,
- \qquad F_n(A)^*f\longrightarrow B^*f;
-\]
+\(F_n(A)f\longrightarrow Bf\), \(F_n(A)^*f\longrightarrow B^*f\);
 that is, \(B\) is the strong double limit of the \(F_n(A)\)
 (cf.\ \noteref{35}).  This \(B\) is again of the form \(F(A)\), where
 \(F(x)\) may be chosen bounded and \(\Phi\)-measurable.
@@ -1149,9 +1046,7 @@ the \(F_n(x)\) are uniformly bounded on a set \(\mathfrak M\) having the
 property specified in \hyperref[prop:II.2.g]{II.2(g)}.  If
 \(n_1,n_2,\ldots\) is a sequence tending to infinity and \(f\) is an
 arbitrary element of \(\mathfrak H\), then the sequence
-\[
- F_{n_1}(x),F_{n_2}(x),\ldots
-\]
+\(F_{n_1}(x),F_{n_2}(x),\ldots\)
 has a subsequence \(F_{n_{p_1}}(x),F_{n_{p_2}}(x),\ldots\),
 \(p_1<p_2<\cdots\), such that, for this \(f\), the set \(\mathfrak M\) of
 all \(x\) on which it converges to \(F(x)\) has the property specified in
@@ -1164,9 +1059,7 @@ all \(x\) on which it converges to \(F(x)\) has the property specified in
 \begin{proof}
 The second half follows at once from \hyperref[thm:4]{Theorem~4} if the
 sequence \(F_1(x),\allowbreak F_2(x),\allowbreak\ldots\) occurring there is replaced by
-\[
- F_1(x),F(x),F_2(x),F(x),\ldots.
-\]
+\(F_1(x),F(x),F_2(x),F(x),\ldots\).
 The first half follows from the second if we can exhibit a function \(F(x)\)
 having the properties named in the second half.  It should again be noted
 that it is enough to restrict attention to a complete normalized
@@ -1179,24 +1072,21 @@ properties of the \(F_n(x)\) stated in
 \hyperref[thm:4.gamma]{\(\gamma\)} of
 \hyperref[thm:4]{Theorem~4}.
 
-First let \(f\) be arbitrary but fixed, and let \(\epsilon>0\),
-\(\eta>0\).  There must be a \(v_0=v_0(\epsilon,\eta)\) such that, for
-every given pair \(m,n\geq v_0\), the set\translatorfootnote{T10}{On source p.~211,
-the defining inequality for $\mathfrak M_{m,n}(\epsilon)$ is printed as
-$\geq\epsilon$.  The following argument requires this to be the complementary set,
-so the definition has been corrected to $<\epsilon$.}
-\[
- \mathfrak M_{m,n}(\epsilon)
- =\{x:|F_m(x)-F_n(x)|<\epsilon\}
-\]
+First let \(f\) be arbitrary but fixed, and let \(\varepsilon>0\),
+\(\eta>0\).  There must be a \(\nu_0=\nu_0(\varepsilon,\eta)\) such that, for
+every given pair \(m,n\geq \nu_0\), the set\translatorfootnote{T10}{On source p.~211,
+the defining inequality for $\mathfrak M_{m,n}(\varepsilon)$ is printed as
+$\geq\varepsilon$.  The following argument requires this to be the complementary set,
+so the definition has been corrected to $<\varepsilon$.}
+\(\mathfrak M_{m,n}(\varepsilon) =\{x:|F_m(x)-F_n(x)|<\varepsilon\}\)
 contains every \(\varrho(\psi_f(y))\), with the exception of a set of
 \(y\)'s of Lebesgue measure at most \(\eta\).  Otherwise, there would be
 two sequences \(m_1,m_2,\ldots\) and \(n_1,n_2,\ldots\), both tending to
 infinity, such that, for every
-\(\mathfrak M_{m_v,n_v}(\epsilon)\), \(v=1,2,\ldots\), the set of
+\(\mathfrak M_{m_\nu,n_\nu}(\varepsilon)\), \(\nu=1,2,\ldots\), the set of
 \(y\)'s for which \(\varrho(\psi_f(y))\) does not belong to that set has
 Lebesgue measure at least \(\eta\).  From the sequence of pairs
-\((m_v,n_v)\), choose the subsequence \((m_{p_v},n_{p_v})\),
+\((m_\nu,n_\nu)\), choose the subsequence \((m_{p_\nu},n_{p_\nu})\),
 \(p_1<p_2<\cdots\), described in
 \hyperref[thm:4.gamma]{\(\gamma\)} of
 \hyperref[thm:4]{Theorem~4}.
@@ -1205,54 +1095,40 @@ All \(y\)'s under consideration lie in a
 set of finite measure--namely \(0\leq y\leq|f|^2\), the range of values of
 \(\Phi_f(x)=|E(\varrho(x))f|^2\).  The Arzel\`a--Young theorem\noteref{39}
 therefore applies: the set of \(y\)'s for which
-\(\varrho(\psi_f(y))\notin\mathfrak M_{m_{p_v},n_{p_v}}(\epsilon)\) for
-infinitely many \(v\) also has measure at least \(\eta\).  For such an
+\(\varrho(\psi_f(y))\notin\mathfrak M_{m_{p_\nu},n_{p_\nu}}(\varepsilon)\) for
+infinitely many \(\nu\) also has measure at least \(\eta\).  For such an
 \(x=\varrho(\psi_f(y))\), the inequality
-\[
- |F_{m_{p_v}}(x)-F_{n_{p_v}}(x)|\geq\epsilon
-\]
+\(|F_{m_{p_\nu}}(x)-F_{n_{p_\nu}}(x)|\geq\varepsilon\)
 holds infinitely often, so certainly
-\(F_{m_{p_v}}(x)-F_{n_{p_v}}(x)\not\to0\).  Yet by
+\(F_{m_{p_\nu}}(x)-F_{n_{p_\nu}}(x)\not\to0\).  Yet by
 \hyperref[thm:4.gamma]{\(\gamma\)} of
 \hyperref[thm:4]{Theorem~4}, the \(y\)'s whose
 \(x=\varrho(\psi_f(y))\) produces a sequence
-\(F_{m_{p_v}}(x)-F_{n_{p_v}}(x)\) not converging to \(0\) should form a
+\(F_{m_{p_\nu}}(x)-F_{n_{p_\nu}}(x)\) not converging to \(0\) should form a
 set of Lebesgue measure \(0\).  This is a contradiction.
 
-Now let \(n_1,n_2,\ldots\) be a sequence tending to infinity.  Choose
-integers \(p_1<p_2<p_3<\cdots\) so that
-\begin{align*}
- n_{p_1}&\geq v_0\left(\frac12,\frac12\right),\\
- n_{p_2}&\geq
- \max\left\{v_0\left(\frac12,\frac12\right),
-              v_0\left(\frac14,\frac14\right)\right\},\\
- n_{p_3}&\geq
- \max\left\{v_0\left(\frac14,\frac14\right),
-              v_0\left(\frac18,\frac18\right)\right\},
- \qquad\ldots.
-\end{align*}
+Now let \(n_1,n_2,\ldots\) be a sequence tending to infinity.  Choose \(p_1\) with \(n_{p_1}\geq \nu_0(\tfrac12,\tfrac12)\),
+\(p_2>p_1\) with \(n_{p_2}\geq \nu_0(\tfrac12,\tfrac12),\allowbreak \nu_0(\tfrac14,\tfrac14)\),
+and \(p_3>p_2\) with \(n_{p_3}\geq \nu_0(\tfrac14,\tfrac14),\allowbreak \nu_0(\tfrac18,\tfrac18)\), and so on.
 Then
-\[
- |F_{n_{p_v}}(x)-F_{n_{p_{v+1}}}(x)|\leq\frac1{2^v}
-\]
+\(|F_{n_{p_\nu}}(x)-F_{n_{p_{\nu+1}}}(x)|\leq\frac1{2^\nu}\)
 for every \(\varrho(\psi_f(y))\), with the exception of a set of \(y\)'s of
-Lebesgue measure at most \(2^{-v}\).  Thus, for all \(v\geq\mu\)
+Lebesgue measure at most \(2^{-\nu}\).  Thus, for all \(\nu\geq\mu\)
 simultaneously (with \(\mu\) fixed), the preceding inequalities hold
 except on a set of \(y\)'s of Lebesgue measure at most
-\[
- \frac1{2^\mu}+\frac1{2^{\mu+1}}+\cdots=\frac1{2^{\mu-1}}.
-\]
+\(\frac1{2^\mu}+\frac1{2^{\mu+1}}+\cdots=\frac1{2^{\mu-1}}\).
 For every remaining \(y\), and for its
-\(x=\varrho(\psi_f(y))\), if \(q>v\geq\mu\), then
+\(x=\varrho(\psi_f(y))\), if \(\varrho>\nu\geq\mu\), then
 
 % Source PDF page 22 / journal p. 212
 \[
- |F_{n_{p_v}}(x)-F_{n_{p_q}}(x)|
- \leq\frac1{2^v}+\frac1{2^{v+1}}+\cdots+\frac1{2^{q-1}}
- <\frac1{2^{v-1}}.
+ |F_{n_{p_\nu}}(x)-F_{n_{p_\varrho}}(x)|
+ \leq\frac1{2^\nu}+\frac1{2^{\nu+1}}+\cdots+\frac1{2^{\varrho-1}}
+ <\frac1{2^{\nu-1}}.
 \]
-The \(F_{n_{p_v}}(x)\) therefore satisfy Cauchy's convergence criterion;
-that is, the sequence \(F_{n_{p_v}}(x)\), \(v=1,2,\ldots\), converges.
+
+The \(F_{n_{p_\nu}}(x)\) therefore satisfy Cauchy's convergence criterion;
+that is, the sequence \(F_{n_{p_\nu}}(x)\), \(\nu=1,2,\ldots\), converges.
 The set of \(y\)'s for whose \(x=\varrho(\psi_f(y))\) it diverges thus has
 measure at most \(2^{1-\mu}\), and, since this is true for every \(\mu\),
 that measure is \(0\).
@@ -1269,21 +1145,12 @@ From \(F_{s_2}(x),F_{s_3}(x),\ldots\), choose a subsequence
 \(F_{t_1}(x),F_{t_2}(x),\ldots\) that converges for every
 \(\varrho(\psi_{f_3}(y))\), except for a set of \(y\)'s of measure \(0\),
 and continue in this fashion.
-
 The diagonal sequence
-\[
- F_{r_1}(x),F_{s_1}(x),F_{t_1}(x),\ldots
-\]
+\(F_{r_1}(x),F_{s_1}(x),F_{t_1}(x),\ldots\)
 is a subsequence of \(F_{n_1}(x),F_{n_2}(x),\ldots\), and, after finitely
 many of its terms have been removed, it is a subsequence of each of the
 sequences
-\[
- \begin{gathered}
- F_{r_1}(x),F_{r_2}(x),\ldots,\qquad
- F_{s_1}(x),F_{s_2}(x),\ldots,\\
- F_{t_1}(x),F_{t_2}(x),\ldots,\quad\ldots.
- \end{gathered}
-\]
+\(F_{r_1}(x),F_{r_2}(x),\ldots\), \(F_{s_1}(x),F_{s_2}(x),\ldots\), \(F_{t_1}(x),F_{t_2}(x),\ldots\), and so on.
 Let \(\mathfrak M\) be the set of all \(x\)'s for which the diagonal
 sequence converges.  By the last observation, \(\mathfrak M\) contains
 every \(\varrho(\psi_{f_n}(y))\), except for a set of \(y\)'s of measure
@@ -1292,7 +1159,7 @@ every \(\varrho(\psi_{f_n}(y))\), except for a set of \(y\)'s of measure
 \(F_{n_{p_1}}(x),F_{n_{p_2}}(x),\ldots\), \(p_1<p_2<\cdots\), and call
 its limit function \(F(x)\).  For the moment, \(F\) is defined only on
 \(\mathfrak M\); outside \(\mathfrak M\), set it equal, say, to \(0\).
-Because the \(F_{n_{p_v}}(x)\) are uniformly bounded, so is \(F(x)\).
+Because the \(F_{n_{p_\nu}}(x)\) are uniformly bounded, so is \(F(x)\).
 Because they are \(\Phi\)-measurable, so are \(\mathfrak M\) and \(F(x)\)
 (this is seen exactly as for ordinary measurability).
 
@@ -1301,20 +1168,13 @@ Our construction still appears to make \(F(x)\) depend on the sequence
 two such sequences, and let \(m_{p_1},m_{p_2},\ldots\) and
 \(n_{q_1},n_{q_2},\ldots\), respectively, be the subsequences constructed
 above, so that
-\[
- F_{m_{p_v}}(x)\longrightarrow F'(x),
- \qquad
- F_{n_{q_v}}(x)\longrightarrow F''(x)
- \qquad(v\to\infty),
-\]
+\(F_{m_{p_\nu}}(x)\longrightarrow F'(x)\) and \(F_{n_{q_\nu}}(x)\longrightarrow F''(x)\) as \(\nu\to\infty\),
 both for every \(x=\varrho(\psi_{f_l}(y))\), except for a set of \(y\)'s of
 measure \(0\), and for every \(l\).  By
 \hyperref[thm:4.gamma]{\(\gamma\)} of
 \hyperref[thm:4]{Theorem~4}, if \(l\) is fixed for the moment, there is a
 sequence \(u_1<u_2<\cdots\), depending on \(l\), such that
-\[
- F_{m_{p_{u_v}}}(x)-F_{n_{q_{u_v}}}(x)\longrightarrow0
-\]
+\(F_{m_{p_{u_\nu}}}(x)-F_{n_{q_{u_\nu}}}(x)\longrightarrow0\)
 for every \(\varrho(\psi_{f_l}(y))\), with the exception of a set of \(y\)'s
 of measure \(0\).  Hence \(F'(x)=F''(x)\) for every such\translatorfootnote{T11}{On
 source p.~212, this conclusion is printed as applying to
@@ -1326,7 +1186,6 @@ for every \(l\).  Thus \(F(x)\) is essentially independent of the sequence
 \(n_1,n_2,\ldots\): once chosen and fixed for one such sequence, it has
 the properties set out in the second half of the theorem for every other
 sequence as well.
-
 % Source PDF page 23 / journal p. 213
 This supplies everything that was still required to prove the first half
 of the theorem.
@@ -1344,16 +1203,10 @@ must hold at every \(\varrho(\psi_f(y))\), with the exception of a set of
 \hyperref[prop:II.2.g]{II.2(g)} is also necessary.  As in
 \hyperref[thm:5]{Theorem~5}, it is enough to require this only for a
 complete normalized orthogonal system rather than for all \(f\).
-
 Finally, the following point deserves emphasis.  In the second halves of
 \hyperref[thm:4.gamma]{\(\gamma\)} in \hyperref[thm:4]{Theorem~4} and of
 \hyperref[thm:5]{Theorem~5}, the subsequence occurring there,
-\[
- F_{m_{p_v}}(x)-F_{n_{p_v}}(x)
- \quad\text{or}\quad
- F_{n_{p_v}}(x)-F(x),
- \qquad v=1,2,\ldots,
-\]
+\(F_{m_{p_\nu}}(x)-F_{n_{p_\nu}}(x)\) or \(F_{n_{p_\nu}}(x)-F(x)\), \(\nu=1,2,\ldots\),
 is chosen in dependence on \(f\), and its set \(\mathfrak M\) has the
 property of \hyperref[prop:II.2.g]{II.2(g)} only for this \(f\).  At both
 places we may equally well require that the subsequence be chosen
@@ -1402,9 +1255,7 @@ to the ring of \(A\), for example from \hyperref[ref:A]{\(\mathbfsfit A\)}, p.~4
 For the converse, recall that, by the observation at the same place,
 every operator of \(\mathbfsfit R(A)\) is the limit of a strongly doubly
 convergent sequence
-\[
- p_1(A),p_2(A),\ldots,
-\]
+\(p_1(A),p_2(A),\ldots\),
 where every \(p_n(x)\) is a polynomial and \(p_n(0)=0\).  It follows from
 \hyperref[thm:5]{Theorem~5} that the operator is of the form \(F(A)\); the
 characterization of \(F(x)\) given there shows that \(F\) is bounded and
@@ -1420,27 +1271,19 @@ not change \(F(A)\).  This means that, for every \(f\), the equality
 \(0\) is not the value of this function on an interval of constancy.
 Equivalently, \(\varrho^{-1}(0)\) is not a constancy-interval value of
 \(\psi_f(y)\), or \(\varrho^{-1}(0)\) is not a discontinuity point of
-\[
- \Phi_f(x)=|E(\varrho(x))f|^2,
-\]
+\(\Phi_f(x)=|E(\varrho(x))f|^2\),
 or \(0\) is not a discontinuity point of \(|E(\xi)f|^2\).  Thus this is
 the case precisely when \(0\) does not belong to the point spectrum
 \(\mathfrak P\) of \(A\), or, equivalently, when
-\[
- Af=0\quad\Longrightarrow\quad f=0.
-\]
+\(Af=0\) implies \(f=0\).
 
 The Hermitian operators in the ring \(\mathbfsfit R(A)\) are obtained by
 restricting \(F(x)\) to real-valued functions.  It is clear that \(F(A)\)
 is Hermitian when \(F(x)\) is real.  Conversely, if \(F(A)\) is Hermitian,
 then \(F(A)=F(A)^*\), and hence
-\[
- F(A)=\frac{F(A)+F(A)^*}{2}=G(A),
-\]
+\(F(A)=\frac{F(A)+F(A)^*}{2}=G(A)\),
 where \(G(x)\) is the real function
-\[
- G(x)=\frac{F(x)+\overline{F(x)}}{2}.
-\]
+\(G(x)=\frac{F(x)+\overline{F(x)}}{2}\).
 
 An Abelian set \(\mathbfsfit M\) of operators in \(\mathbfsfit B\)--that is, a
 set such that, for any two of its elements \(A,B\), the operator \(A\)
@@ -1459,15 +1302,11 @@ and consider those operators \(B\in \mathbfsfit B\) that commute with every
 operator commuting with \(A\).  It was proved in \hyperref[ref:A]{\(\mathbfsfit A\)},
 p.~404, that all these \(B\) are normal; indeed, they are precisely the
 operators
-\[
- a\,1+B',
-\]
+\(a\,1+B'\),
 where \(a\) ranges over all complex numbers and \(B'\) over all elements
 % Source PDF page 25 / journal p. 215
 of $\mathbfsfit R(A)$.  By \hyperref[thm:6]{Theorem~6}, they are therefore precisely all
-\[
-  a\,1+F'(A)=F(A), \qquad F(x)=a+F'(x),
-\]
+\(a\,1+F'(A)=F(A), \; F(x)=a+F'(x),\)
 where $a$ ranges over all complex numbers and $F'(x)$ over all functions satisfying
 $F'(0)=0$---that is, $F(x)$ ranges over all functions.  If we assume $B$ to be
 Hermitian, it again suffices to consider real-valued $F(x)$.
@@ -1478,16 +1317,12 @@ Hermitian, it again suffices to consider real-valued $F(x)$.
 Let $\mathbfsfit R$ be an Abelian ring.  It can then always be written as
 $\mathbfsfit R(A)$ (cf.\ \hyperref[ref:A]{\(\mathbfsfit A\)}, p.~401, Theorem~10), with $A$ Hermitian; as is easily
 seen, however, this by no means determines $A$.  Suppose, then, that
-\[
-  \mathbfsfit R=\mathbfsfit R(A)=\mathbfsfit R(B).
-\]
+\(\mathbfsfit R=\mathbfsfit R(A)=\mathbfsfit R(B).\)
 What relation must hold between $A$ and $B$ (both assumed Hermitian)?
 
 Since each belongs to the ring of the other, each is a function---indeed, a real
 function---of the other:
-\[
-  B=F(A), \qquad A=G(B), \qquad F(0)=G(0)=0.
-\]
+\(B=F(A), \; A=G(B), \; F(0)=0,\; G(0)=0.\)
 Conversely, this is plainly also sufficient for $A$ to belong to the ring of $B$ and
 $B$ to the ring of $A$, that is, for $\mathbfsfit R(A)=\mathbfsfit R(B)$.  We now
 regard the function $F(x)$ (which is, of course, bounded in every finite interval and
@@ -1545,9 +1380,7 @@ define
 \]
 Indeed, since the $\Phi$-measurability of $F_n$ and $F$ means the ordinary
 measurability of
-\[
- F_n(f_1(u),f_2(u),\ldots), \qquad F(f_1(u),f_2(u),\ldots)
-\]
+\(F_n(f_1(u),f_2(u),\ldots), \; F(f_1(u),f_2(u),\ldots)\)
 for every choice of $f_1(u),f_2(u),\ldots$, it is enough to prove the assertion above
 for functions of one real variable $u$ and ordinary measurability; there, however, it
 is well known to be true.  Thus all functions of all Baire classes are again
@@ -1561,9 +1394,7 @@ If $F(x_1,x_2,\ldots)$ is $\Phi$-measurable and
 $G_1(y_1,y_2,\ldots),G_2(y_1,y_2,\ldots),\ldots$ are measurable, respectively
 $\Phi$-measurable (all the functions being complex-valued and having complex
 arguments), then
-\[
- F\bigl(G_1(y_1,y_2,\ldots),G_2(y_1,y_2,\ldots),\ldots\bigr)
-\]
+\(F\bigl(G_1(y_1,y_2,\ldots),G_2(y_1,y_2,\ldots),\ldots\bigr)\)
 is measurable, respectively $\Phi$-measurable.  (Observe that the first
 assertion, which concerns ordinary measurability, has meaning only for finitely many
 variables, since ordinary measurability, unlike $\Phi$-measurability, is defined only
@@ -1578,28 +1409,19 @@ $f_1(u),f_2(u),\ldots$ right-continuous, the function
          G_2(f_1(u),f_2(u),\ldots),\ldots\bigr)
 \]
 is measurable.  But since
-\[
- G_1(f_1(u),f_2(u),\ldots),
- \quad G_2(f_1(u),f_2(u),\ldots),\quad\ldots
-\]
+\(G_1(f_1(u),f_2(u),\ldots), \; G_2(f_1(u),f_2(u),\ldots),\;\ldots\)
 are measurable, this is precisely the first assertion for one real variable.  The
 first assertion for finitely many complex variables $y_1,\ldots,y_n$ (its general
 form) amounts to the same thing as for twice as many real variables
-\[
-  \Re y_1,\Im y_1,\ldots,\Re y_n,\Im y_n;
-\]
+\(\Re y_1,\Im y_1,\ldots,\Re y_n,\Im y_n;\)
 hence only the first assertion for finitely many real variables remains to be proved.
 We again denote these real variables by $y_1,y_2,\ldots$.  Next, by replacing the
 variables $x_1,x_2,\ldots$ of $F$ by
-\[
-  \Re x_1,\Im x_1,\Re x_2,\Im x_2,\ldots
-\]
+\(\Re x_1,\Im x_1,\Re x_2,\Im x_2,\ldots\)
 and correspondingly replacing
 % Source PDF page 27 / journal p. 217
 $G_1,G_2,\ldots$ by
-\[
- \Re(G_1),\Im(G_1),\Re(G_2),\Im(G_2),\ldots,
-\]
+\(\Re(G_1),\Im(G_1),\Re(G_2),\Im(G_2),\ldots,\)
 we arrange that $F$ too has real arguments; we again call these arguments
 $x_1,x_2,\ldots$, and again call the functions to be substituted
 $G_1,G_2,\ldots$.  Finally, by the same device used at the beginning of the proof of
@@ -1607,101 +1429,66 @@ $G_1,G_2,\ldots$.  Finally, by the same device used at the beginning of the proo
 $y_1,\ldots,y_n$ to finite intervals.  In place of the interval $0<\xi<2$ used there,
 we now choose $0<\xi<1$, which may of course be extended to $0\leq\xi<1$.  Thus
 $F(x_1,x_2,\ldots)$ is defined for
-\[
- 0\leq x_1<1,\quad 0\leq x_2<1,\quad\ldots;
-\]
+\(0\leq x_1<1,\; 0\leq x_2<1,\;\ldots;\)
 the functions $G_1(y_1,\ldots,y_n),G_2(y_1,\ldots,y_n),\ldots$ are defined for
-\[
- 0\leq y_1<1,\quad\ldots,\quad 0\leq y_n<1,
-\]
+\(0\leq y_1<1,\;\ldots,\; 0\leq y_n<1,\)
 and the values of $G_1,G_2,\ldots$ (since they are substituted into $F$) always satisfy
 $0\leq G_i<1$.
 
 Suppose now that the proof has been carried out for $n=1$.  The general case with
 $y_1,\ldots,y_n$ is reduced to the case of a single $y$ as follows.  Let
-\[
- y=\alpha(y_1,\ldots,y_n),
- \qquad y_1=\beta_1(y),\ldots,y_n=\beta_n(y)
-\]
+\(y=\alpha(y_1,\ldots,y_n), \; y_1=\beta_1(y),\ldots,y_n=\beta_n(y)\)
 be a one-to-one mapping of the interval $0\leq y<1$ onto the cube
-\[
- 0\leq y_1<1,\quad\ldots,\quad 0\leq y_n<1
-\]
+\(0\leq y_1<1,\;\ldots,\; 0\leq y_n<1\)
 (a one-dimensional, respectively $n$-dimensional, Lebesgue null set may be omitted
 from either side) that preserves measure, in the following sense: a $y$-preimage and
 its $\{y_1,\ldots,y_n\}$-image are either both measurable or both nonmeasurable, and
 in the former case have the same measure (in the one-dimensional and
 $n$-dimensional senses, respectively).\noteref{43}  Then, together with the measurable
 functions $G_1(y_1,\ldots,y_n),G_2(y_1,\ldots,y_n),\ldots$, the functions
-\[
- G_1(\beta_1(y),\ldots,\beta_n(y)),
- \quad G_2(\beta_1(y),\ldots,\beta_n(y)),\quad\ldots
-\]
+\(G_1(\beta_1(y),\ldots,\beta_n(y)), \; G_2(\beta_1(y),\ldots,\beta_n(y)),\;\ldots\)
 are measurable.  Consequently, once the theorem is established for one variable,
-\[
- F\bigl(G_1(\beta_1(y),\ldots,\beta_n(y)),
-         G_2(\beta_1(y),\ldots,\beta_n(y)),\ldots\bigr)
-\]
+\(F\bigl(G_1(\beta_1(y),\ldots,\beta_n(y)),\allowbreak G_2(\beta_1(y),\ldots,\beta_n(y)),\ldots\bigr)\)
 is measurable as well.  It remains measurable when $y$ in it is replaced by
 $\alpha(y_1,\ldots,y_n)$; that is,\translatorfootnote{T12}{On source p.~217, the two
 occurrences following the initial definitions of $\alpha$ and the $\beta_i$
 interchange those symbols.  The translation uses the consistent convention stated
 in the definitions: substitute the $\beta_i(y)$, then replace $y$ by
 $\alpha(y_1,\ldots,y_n)$.}
-\[
- F\bigl(G_1(y_1,\ldots,y_n),G_2(y_1,\ldots,y_n),\ldots\bigr)
-\]
+\(F\bigl(G_1(y_1,\ldots,y_n),G_2(y_1,\ldots,y_n),\ldots\bigr)\)
 is measurable.  We therefore pass to the case of a single real variable $y$.
 
 Let $f_1(u),f_2(u),\ldots$ be right-continuous, and let $\varphi(y)$ be
 monotone nondecreasing and right-continuous.  Then all of
 $f_1(\varphi(y)),f_2(\varphi(y)),\ldots$ are right-continuous, so
-\[
- F\bigl(f_1(\varphi(y)),f_2(\varphi(y)),\ldots\bigr)
-\]
+\(F\bigl(f_1(\varphi(y)),f_2(\varphi(y)),\ldots\bigr)\)
 is measurable.  Since this holds for every such $\varphi(y)$,
 $F(f_1(u),f_2(u),\ldots)$ is $\Phi$-measurable; hence, by
 \hyperref[thm:2]{Theorem~2}, for every measurable $G(y)$ the function
-\[
- F\bigl(f_1(G(y)),f_2(G(y)),\ldots\bigr)
-\]
+\(F\bigl(f_1(G(y)),f_2(G(y)),\ldots\bigr)\)
 is measurable.  If, for every system of measurable functions
 $G_1(y),G_2(y),\ldots$, one can now find a measurable function $G(y)$ and functions
 $f_1(u),f_2(u),\ldots$ right-continuous such that
-\[
- G_1(y)=f_1(G(y)),\qquad G_2(y)=f_2(G(y)),\quad\ldots,
-\]
+\(G_1(y)=f_1(G(y)),\; G_2(y)=f_2(G(y)),\;\ldots,\)
 then the proof is complete.
 
 We carry out this construction as follows.  Let
-\[
- x=\alpha(x_1,x_2,\ldots),
- \qquad x_1=\beta_1(x),\quad x_2=\beta_2(x),\quad\ldots
-\]
+\(x=\alpha(x_1,x_2,\ldots), \; x_1=\beta_1(x),\; x_2=\beta_2(x),\;\ldots\)
 be a one-to-one mapping of a subset of the interval $0\leq x<1$ onto the entire cube
 $0\leq x_1<1$, $0\leq x_2<1$, \ldots.  Let all the functions
 $\beta_1(x),\beta_2(x),\ldots$ be right-continuous, and let them have the
 following property: when $x$ runs through the part of the image set lying in an
 interval
-\[
- \frac{p}{2^q}\leq x<\frac{p+1}{2^q}
- \qquad(q=0,1,\ldots;\;p=0,1,\ldots,2^q-1),
-\]
+\(\frac{p}{2^q}\leq x<\frac{p+1}{2^q} \;(q=0,1,\ldots;\;p=0,1,\ldots,2^q-1),\)
 the point $x_1=\beta_1(x),x_2=\beta_2(x),\ldots$ runs through
 % Source PDF page 28 / journal p. 218
 a cube (that is, a set $a_1\leq x_1<b_1$, $a_2\leq x_2<b_2$, \ldots).\noteref{44}
 Now put
-\[
- G(y)=\alpha(G_1(y),G_2(y),\ldots).
-\]
+\(G(y)=\alpha(G_1(y),G_2(y),\ldots).\)
 The condition
-\[
- \frac{p}{2^q}\leq G(y)<\frac{p+1}{2^q}
-\]
+\(\frac{p}{2^q}\leq G(y)<\frac{p+1}{2^q}\)
 is equivalent to
-\[
- a_1\leq G_1(y)<b_1,\qquad a_2\leq G_2(y)<b_2,\qquad\ldots;
-\]
+\(a_1\leq G_1(y)<b_1,\; a_2\leq G_2(y)<b_2,\;\ldots;\)
 hence it holds on a $y$-set that is the intersection of countably many measurable
 sets (since $G_1(y),G_2(y),\ldots$ are measurable), and is therefore itself
 measurable.  The $y$-set on which $G(y)<a$, for arbitrary $a$, can be formed as a
@@ -1713,10 +1500,7 @@ It follows at once from \hyperref[thm:7]{Theorem~7} that, if the number of varia
 $x_1,x_2,\ldots$ is finite, then every $\Phi$-measurable
 $F(x_1,x_2,\ldots)$ is measurable: it is enough to identify
 $y_1,y_2,\ldots$ with $x_1,x_2,\ldots$ and to put
-\[
- G_1(y_1,y_2,\ldots)=y_1,\qquad
- G_2(y_1,y_2,\ldots)=y_2,\quad\ldots.
-\]
+\(G_1(y_1,y_2,\ldots)=y_1,\; G_2(y_1,y_2,\ldots)=y_2,\;\ldots.\)
 Even for a single variable $x$, the new notion of $\Phi$-measurability cannot be
 compared directly with the old one (\hyperref[sec:I.3]{I, 3}), because $x$ is now
 complex whereas before it was real.  If, however, $F(x)$ depends only on $\Re x$, the
@@ -1728,9 +1512,7 @@ If $F(x_1,x_2,\ldots)$ is $\Phi$-measurable in the new sense and
 $G_1(x),G_2(x),\ldots$ are $\Phi$-measurable in the old sense (with $x$ real), then,
 by what has just been said, $G_1(\Re x),G_2(\Re x),\ldots$ (with $x$ complex) are
 $\Phi$-measurable in the new sense.  By \hyperref[thm:7]{Theorem~7}, therefore,
-\[
- F\bigl(G_1(\Re x),G_2(\Re x),\ldots\bigr)
-\]
+\(F\bigl(G_1(\Re x),G_2(\Re x),\ldots\bigr)\)
 is $\Phi$-measurable in the new sense; for real $x$ this is again
 $F(G_1(x),G_2(x),\ldots)$ in the old sense.
 
@@ -1749,14 +1531,10 @@ are operators $A_1,A_2,\ldots$.
 According to one of the remarks in \hyperref[sec:III.1]{III, 1}, there exist bounded
 Hermitian operators of which all $A_1,A_2,\ldots$ are functions.  Let $A$ be one such
 operator, so that
-\[
- A_1=G_1(A),\qquad A_2=G_2(A),\quad\ldots,
-\]
+\(A_1=G_1(A),\; A_2=G_2(A),\;\ldots,\)
 where $G_1(x),G_2(x),\ldots$ are all $\Phi$-measurable (and $x$ is real).  The
 function
-\[
- H(x)=F(G_1(x),G_2(x),\ldots)
-\]
+\(H(x)=F(G_1(x),G_2(x),\ldots)\)
 is consequently also $\Phi$-measurable.  If it is bounded on a set $\mathfrak{M}$
 having the properties specified in \hyperref[prop:II.2.g]{II, 2, g)} (for the operator
 $A$), then we can form $H(A)$; this is a bounded linear normal operator.  We shall
@@ -1775,44 +1553,30 @@ exactly as this $B$ does and leads to the same result.  This will establish ever
 required.
 
 We have
-\[
- G_1(A)=A_1,\quad G_2(A)=A_2,\quad\ldots,
- \qquad
- G'_1(B)=A_1,\quad G'_2(B)=A_2,\quad\ldots.
-\]
+\(G_1(A)=A_1,\; G_2(A)=A_2,\;\ldots, \; G'_1(B)=A_1,\; G'_2(B)=A_2,\;\ldots.\)
 The ring $\mathbfsfit R(A)$ contains all functions of $A$, hence also
 $A_1,A_2,\ldots$; it therefore contains
 $\mathbfsfit R(A_1,A_2,\ldots)=\mathbfsfit R(B)$, and so contains $B$.  Consequently
 $B=K(A)$.  It follows that\translatorfootnote{T13}{On source p.~219, the second
-left-hand member in the following display is printed simply as $G_2$.  The missing
+left-hand member in the corresponding identity is printed simply as $G_2$.  The missing
 argument $A$ has been restored, in agreement with the preceding identities and the
 parallel formula for $G_1$.}
-\[
- G_1(A)=G'_1(K(A)),\qquad G_2(A)=G'_2(K(A)),\quad\ldots.
-\]
-By \hyperref[sec:II.2]{II, 2, f)} and the concluding remark of
+\(G_1(A)=G'_1(K(A)),\; G_2(A)=G'_2(K(A)),\;\ldots.\)
+By \hyperref[prop:II.2.f]{II, 2, f)} and the concluding remark of
 \hyperref[sec:II.3]{II, 3}, therefore,
-\[
- G_1(x)=G'_1(K(x))
-\]
+\(G_1(x)=G'_1(K(x))\)
 on a set $\mathfrak{M}$ having the properties of \hyperref[prop:II.2.g]{II, 2, g)} for
 $A$, and likewise $G_2(x)=G'_2(K(x))$ on such a set, and so on.  All these equalities
 hold simultaneously on the intersection of this sequence of sets, which is again a
 set $\mathfrak{M}$ of the kind specified in \hyperref[prop:II.2.g]{II, 2, g)}.  Under our
 definition we now have, for $A$, to form
-\[
- H(x)=F(G_1(x),G_2(x),\ldots),
-\]
+\(H(x)=F(G_1(x),G_2(x),\ldots),\)
 and, for $B$, to form
-\[
- H'(x)=F(G'_1(x),G'_2(x),\ldots).
-\]
+\(H'(x)=F(G'_1(x),G'_2(x),\ldots).\)
 By the preceding result, $H(x)=H'(K(x))$ on a set $\mathfrak{M}$ of the kind
 specified in \hyperref[prop:II.2.g]{II, 2, g)}.  It follows at once from
-\hyperref[sec:II.2]{II, 2, f)} that
-\[
- H'(B)=H'(K(A))=H(A).
-\]
+\hyperref[prop:II.2.f]{II, 2, f)} that
+\(H'(B)=H'(K(A))=H(A).\)
 Thus the two routes to the definition give the same result, provided that $H(x)$ for
 $A$ and $H'(x)$ for $B$ have the desired boundedness properties.  It remains to prove
 that these properties are equivalent.  We shall in fact prove the stronger assertion
@@ -1847,19 +1611,13 @@ $H'$, the intended condition $|H'(x)|\leq D$ has been restored.}
 Since $H_D$ and $H'_D$ are always bounded, $H_D(A)$ and $H'_D(B)$ can certainly be
 formed, and they are equal.  The stated boundedness property of $H(x)$, respectively
 $H'(x)$, now says that
-\[
- H_C(x)=H_{C+1}(x)
-\]
+\(H_C(x)=H_{C+1}(x)\)
 on a set $\mathfrak{M}$ of the kind specified in \hyperref[prop:II.2.g]{II, 2, g)} for
 $A$, respectively that $H'_C(x)=H'_{C+1}(x)$
 % Source PDF page 30 / journal p. 220
 on a set $\mathfrak{M}$ of that kind for $B$.  By the concluding remark of
 \hyperref[sec:II.3]{II, 3}, this is equivalent to
-\[
- H_C(A)=H_{C+1}(A),
- \qquad\text{respectively}\qquad
- H'_C(B)=H'_{C+1}(B).
-\]
+\(H_C(A)=H_{C+1}(A), \;\text{respectively}\; H'_C(B)=H'_{C+1}(B).\)
 But the two left-hand sides are equal to one another, and so are the two right-hand
 sides; hence the two conditions are equivalent, as asserted.
 
@@ -1874,47 +1632,31 @@ the conditions under which the expressions are meaningful) are identical as well
 \subsection*{3.}
 \phantomsection\label{sec:IV.3}
 We verify the fundamental properties of the new function concept.
-\begin{enumerate}[label=\alph*)]
-\item \phantomsection\label{prop:IV.3.a}If
-\[
- F(x_1,x_2,\ldots)=\overline{G(\overline{x}_1,\overline{x}_2,\ldots)},
-\]
+\begin{enumerate}[label=\alph*),before=\raggedright]
+\item \phantomsection\label{prop:IV.3.a}If\translatorfootnote{T15}{On source p.~220, the scalar definition is printed as $F(x_1,x_2,\ldots)=\overline{G(x_1,x_2,\ldots)}$, while the operator identity uses $G(A_1^*,A_2^*,\ldots)^*$. The conjugates of the scalar arguments have been inserted so that these two formulas agree.}
+\(F(x_1,x_2,\ldots)=\overline{G(\overline{x}_1,\overline{x}_2,\ldots)},\)
 then
-\[
- F(A_1,A_2,\ldots)=G(A_1^*,A_2^*,\ldots)^*.
-\]
+\(F(A_1,A_2,\ldots)=\allowbreak G(A_1^*,A_2^*,\ldots)^*.\)
 
 \item \phantomsection\label{prop:IV.3.b}If $F(x_1,x_2,\ldots)=aG(x_1,x_2,\ldots)$, then
-\[
- F(A_1,A_2,\ldots)=aG(A_1,A_2,\ldots).
-\]
+\(F(A_1,A_2,\ldots)=aG(A_1,A_2,\ldots).\)
 
 \item \phantomsection\label{prop:IV.3.c}If
-$F(x_1,x_2,\ldots)=G(x_1,x_2,\ldots)+H(x_1,x_2,\ldots)$, then
-\[
- F(A_1,A_2,\ldots)=G(A_1,A_2,\ldots)+H(A_1,A_2,\ldots).
-\]
+$F(x_1,x_2,\ldots)=\allowbreak G(x_1,x_2,\ldots)+\allowbreak H(x_1,x_2,\ldots)$, then
+\(F(A_1,A_2,\ldots)=\allowbreak G(A_1,A_2,\ldots)+\allowbreak H(A_1,A_2,\ldots).\)
 
 \item \phantomsection\label{prop:IV.3.d}If
-$F(x_1,x_2,\ldots)=G(x_1,x_2,\ldots)\cdot H(x_1,x_2,\ldots)$, then
-\[
- F(A_1,A_2,\ldots)=G(A_1,A_2,\ldots)\cdot H(A_1,A_2,\ldots).
-\]
+$F(x_1,x_2,\ldots)=\allowbreak G(x_1,x_2,\ldots)\cdot\allowbreak H(x_1,x_2,\ldots)$, then
+\(F(A_1,A_2,\ldots)=\allowbreak G(A_1,A_2,\ldots)\cdot\allowbreak H(A_1,A_2,\ldots).\)
 \end{enumerate}
 (In \hyperref[prop:IV.3.a]{a)}--\hyperref[prop:IV.3.d]{d)}, meaningfulness is to be understood as follows: whenever the right-hand
 side is meaningful, the left-hand side is meaningful as well.)
 
-\begin{enumerate}[label=\alph*),start=5]
+\begin{enumerate}[label=\alph*),start=5,before=\raggedright]
 \item \phantomsection\label{prop:IV.3.e}If
-\[
- F(x_1,x_2,\ldots)
- =G\bigl(H_1(x_1,x_2,\ldots),H_2(x_1,x_2,\ldots),\ldots\bigr),
-\]
+\(F(x_1,x_2,\ldots) =G\bigl(H_1(x_1,x_2,\ldots),H_2(x_1,x_2,\ldots),\ldots\bigr),\)
 then
-\[
- F(A_1,A_2,\ldots)
- =G\bigl(H_1(A_1,A_2,\ldots),H_2(A_1,A_2,\ldots),\ldots\bigr).
-\]
+\(F(A_1,A_2,\ldots) =G\bigl(H_1(A_1,A_2,\ldots),H_2(A_1,A_2,\ldots),\ldots\bigr).\)
 \end{enumerate}
 Indeed, by \hyperref[prop:IV.3.a]{a)} and \hyperref[prop:IV.3.d]{d)}, all the operators
 $H_1(A_1,A_2,\ldots),H_2(A_1,A_2,\ldots),\ldots$, whenever they are meaningful at
@@ -1931,18 +1673,14 @@ of \hyperref[sec:II.3]{II, 3} and in \hyperref[thm:4]{Theorems~4} and
 the old by its definition.  Nevertheless, we record the following, crudest form of
 the convergence theorem.
 
-\begin{enumerate}[label=\alph*),start=6]
+\begin{enumerate}[label=\alph*),start=6,before=\raggedright]
 \item \phantomsection\label{prop:IV.3.f}Suppose that everywhere
-\[
- F_n(x_1,x_2,\ldots)\longrightarrow F(x_1,x_2,\ldots),
-\]
+\(F_n(x_1,x_2,\ldots)\longrightarrow F(x_1,x_2,\ldots),\)
 and that the $F_n(x_1,x_2,\ldots)$ are uniformly bounded.  (Then
 $F(x_1,x_2,\ldots)$ is also bounded, so all of
 $F_n(A_1,A_2,\ldots)$ and $F(A_1,A_2,\ldots)$ are meaningful.)  Then, in the sense
 of strong double convergence in $\mathbfsfit B$,
-\[
- F_n(A_1,A_2,\ldots)\longrightarrow F(A_1,A_2,\ldots).
-\]
+\(F_n(A_1,A_2,\ldots)\longrightarrow F(A_1,A_2,\ldots).\)
 \end{enumerate}
 This is evident, since the old function concept had this property as well.
 
@@ -1959,21 +1697,14 @@ its elements are bounded linear operators and, for any two of them, $A,B$, the
 operator $A$ commutes with $B$ and with $B^*$; in particular, all of them are normal).
 Then there exists an operator $R$ such that, on the one hand, every $A\in \mathbfsfit M$
 is a function of $R$,
-\[
- A=F_A(R),
-\]
+\(A=F_A(R),\)
 and, on the other hand, there exists a finite or countably infinite subset
 $A_1,A_2,\ldots$ of $\mathbfsfit M$ such that $R$ is a function of
 $A_1,A_2,\ldots$,
-\[
- R=G(A_1,A_2,\ldots).
-\]
+\(R=G(A_1,A_2,\ldots).\)
 Moreover, $R$ may be chosen Hermitian, and all the functions may be chosen to
 vanish at zero:
-\[
- F_A(0)=0\quad(A\in \mathbfsfit M),
- \qquad G(0,0,\ldots)=0.
-\]
+\(F_A(0)=0\;(A\in \mathbfsfit M), \; G(0,0,\ldots)=0.\)
 \end{theorem}
 
 \begin{proof}
@@ -1985,37 +1716,26 @@ $\mathbfsfit R(\mathbfsfit M)=\mathbfsfit R(R)$, it is, by
 $R$ belongs to $\mathbfsfit R(R)=\mathbfsfit R(\mathbfsfit M)$ and hence, by \hyperref[ref:A]{\(\mathbfsfit A\)}, p.~398,
 Theorem~9, is the limit of a strongly doubly convergent sequence of expressions, each
 of which is obtained from elements of $\mathbfsfit M$ by finitely many operations
-\[
- A^*,\qquad aA,\qquad A+B,\qquad AB.
-\]
+\(A^*,\; aA,\; A+B,\; AB.\)
 Only finitely many elements of $\mathbfsfit M$ can enter each of these expressions, so
 only finitely or countably infinitely many occur in the whole sequence.  Denote them
 by $A_1,A_2,\ldots$.  Each term of the sequence is therefore a polynomial, with no
 constant term, in finitely many of
-\[
- A_1,A_2,\ldots,A_1^*,A_2^*,\ldots.
-\]
+\(A_1,A_2,\ldots,A_1^*,A_2^*,\ldots.\)
 If we replace $A_1,A_2,\ldots$ by the variables $x_1,x_2,\ldots$ and
 $A_1^*,A_2^*,\ldots$ by their complex conjugates
 $\overline{x}_1,\overline{x}_2,\ldots$, call the $n$th such polynomial
 $p_n(x_1,x_2,\ldots)$.  By Note~\noteref{42}, $p_n(x_1,x_2,\ldots)$ is
 $\Phi$-measurable; and, since there is no constant term,
-$p_n(0,0,\ldots)=0$.  By \hyperref[sec:II.2]{II, 2, a)} and
-\hyperref[prop:IV.3.a]{IV, 3, a)}--\hyperref[prop:IV.3.d]{d)},\translatorfootnote{T15}{On source p.~221, this reference is printed as IV.2(a)--(d). These properties are stated in IV.3; the section number and hyperlink have been corrected.} the $n$th term of our operator sequence is then
+$p_n(0,0,\ldots)=0$.  By \hyperref[prop:II.2.a]{II, 2, a)} and
+\hyperref[prop:IV.3.a]{IV, 3, a)}--\hyperref[prop:IV.3.d]{d)},\translatorfootnote{T16}{On source p.~221, this reference is printed as IV.2(a)--(d). These properties are stated in IV.3; the section number and hyperlink have been corrected.} the $n$th term of our operator sequence is then
 $p_n(A_1,A_2,\ldots)$, and consequently
-\[
- p_n(A_1,A_2,\ldots)\longrightarrow R.
-\]
+\(p_n(A_1,A_2,\ldots)\longrightarrow R.\)
 It follows that
-\[
- p_n\bigl(F_{A_1}(R),F_{A_2}(R),\ldots\bigr)\longrightarrow R.
-\]
+\(p_n\bigl(F_{A_1}(R),F_{A_2}(R),\ldots\bigr)\longrightarrow R.\)
 By \hyperref[thm:5]{Theorem~5}, therefore, there is a subsequence
 $n_1<n_2<\cdots$ of $1,2,\ldots$ such that
-\[
- p_{n_\nu}\bigl(F_{A_1}(x),F_{A_2}(x),\ldots\bigr)\longrightarrow x
- \qquad(\nu\to\infty)
-\]
+\(p_{n_\nu}\bigl(F_{A_1}(x),F_{A_2}(x),\ldots\bigr)\longrightarrow x \;(\nu\to\infty)\)
 on an $x$-set $\mathfrak M$ of the kind specified in
 \hyperref[prop:II.2.g]{II, 2, g)} for $R$.
 
@@ -2030,14 +1750,10 @@ Now put
 \]
 By Note~\noteref{42}, this $G(x_1,x_2,\ldots)$ is $\Phi$-measurable, and by what has
 just been observed,
-\[
- G\bigl(F_{A_1}(x),F_{A_2}(x),\ldots\bigr)=x
-\]
+\(G\bigl(F_{A_1}(x),F_{A_2}(x),\ldots\bigr)=x\)
 on a set $\mathfrak M$ of the kind specified in
 \hyperref[prop:II.2.g]{II, 2, g)} for $R$.  Hence, by definition,
-\[
- G(A_1,A_2,\ldots)=R.
-\]
+\(G(A_1,A_2,\ldots)=R.\)
 Since $p_{n_\nu}(0,0,\ldots)=0$, it follows that $G(0,0,\ldots)=0$.
 \end{proof}
 
@@ -2047,9 +1763,7 @@ Furthermore:
 Let $\mathbfsfit M$ be as in \hyperref[thm:8]{Theorem~8}.  Then
 $\mathbfsfit R(\mathbfsfit M)$ is the set of all $F(A_1,A_2,\ldots)$, where
 $F(x_1,x_2,\ldots)$ ranges over all $\Phi$-measurable functions satisfying
-\[
- F(0,0,\ldots)=0,
-\]
+\(F(0,0,\ldots)=0,\)
 and $A_1,A_2,\ldots$ may be any finite or countably infinite
 % Source PDF page 32 / journal p. 222
 subset of $\mathbfsfit M$.  The result remains true if only one such set
@@ -2060,29 +1774,17 @@ $A_1,A_2,\ldots$ is admitted, provided it is chosen suitably (as is always possi
 Let $R,F_A(x),A_1,A_2,\ldots,G(x_1,x_2,\ldots)$ be as in the proof of
 \hyperref[thm:8]{Theorem~8}.  If $B_1,B_2,\ldots$ are any finitely or countably
 infinitely many elements of $\mathbfsfit M$, then, since
-\[
- B_1=F_{B_1}(R),\qquad B_2=F_{B_2}(R),\quad\ldots,
-\]
+\(B_1=F_{B_1}(R),\; B_2=F_{B_2}(R),\;\ldots,\)
 every $F(B_1,B_2,\ldots)$ equals
-\[
- F\bigl(F_{B_1}(R),F_{B_2}(R),\ldots\bigr)=H(R),
-\]
+\(F\bigl(F_{B_1}(R),F_{B_2}(R),\ldots\bigr)=H(R),\)
 where
-\[
- H(x)=F\bigl(F_{B_1}(x),F_{B_2}(x),\ldots\bigr),
- \qquad H(0)=F(0,0,\ldots)=0.
-\]
+\(H(x)=F\bigl(F_{B_1}(x),F_{B_2}(x),\ldots\bigr), \; H(0)=F(0,0,\ldots)=0.\)
 Thus it belongs to $\mathbfsfit R(R)=\mathbfsfit R(\mathbfsfit M)$.  Conversely, every
 element of $\mathbfsfit R(\mathbfsfit M)$ is an element of $\mathbfsfit R(R)$, and is
 therefore equal to $J(R)$ for some $J$ with $J(0)=0$.  It is consequently equal to
-\[
- J\bigl(G(A_1,A_2,\ldots)\bigr)=K(A_1,A_2,\ldots),
-\]
+\(J\bigl(G(A_1,A_2,\ldots)\bigr)=K(A_1,A_2,\ldots),\)
 where
-\[
- K(x_1,x_2,\ldots)=J\bigl(G(x_1,x_2,\ldots)\bigr),
- \qquad K(0)=J(0)=0.
-\]
+\(K(x_1,x_2,\ldots)=J\bigl(G(x_1,x_2,\ldots)\bigr), \; K(0)=J(0)=0.\)
 It therefore has the desired form, even for this one special choice of
 $B_1,B_2,\ldots$, namely $B_1=A_1,B_2=A_2,\ldots$.
 \end{proof}
@@ -2095,7 +1797,7 @@ from polynomials $p(x_1,x_2,\ldots)$ in finitely many variables and their comple
 conjugates.  In the sense of Note~\noteref{42}, therefore, they are of the first Baire
 class, even if the zeroth class is restricted to the stated polynomials
 $p(x_1,x_2,\ldots)$.  If instead the Baire classes are defined by sequences of
-functions converging everywhere (cf. \hyperref[prop:IV.3.f]{IV, 3, f)}\translatorfootnote{T16}{On source p.~222, this reference is printed as IV.2(f). Property (f) is stated in IV.3; the section number and hyperlink have been corrected.}), three
+functions converging everywhere (cf. \hyperref[prop:IV.3.f]{IV, 3, f)}\translatorfootnote{T17}{On source p.~222, this reference is printed as IV.2(f). Property (f) is stated in IV.3; the section number and hyperlink have been corrected.}), three
 successive limiting processes are required to obtain these functions, as is easily
 seen.  In this customary sense, therefore, all functions up to the third Baire class
 are required.  Since every function may thus be replaced by one of this kind, the
@@ -2105,9 +1807,7 @@ Finally, we make an observation corresponding to the concluding remark of
 \hyperref[sec:III.1]{III, 1}.  If the condition $F(0,0,\ldots)=0$ is omitted from the
 statement of \hyperref[thm:9]{Theorem~9}, then in general we obtain not
 $\mathbfsfit R(\mathbfsfit M)$, but the totality of all
-\[
- a\,1+B,
-\]
+\(a\cdot1+B,\)
 where $a$ is a complex number and $B\in \mathbfsfit R(\mathbfsfit M)$.  By \hyperref[ref:A]{\(\mathbfsfit A\)}, p.~397,
 Theorem~7, this is the set $\mathbfsfit M''$, namely the set of all $A$ that commute
 with every $C$ which commutes with $B$ and $B^*$ for every $B\in \mathbfsfit M$.  Thus
@@ -2212,16 +1912,9 @@ containing exactly one such point, one sees that it is enough to deal with a sin
 such point.  A trivial change of variable further permits the interval of definition
 to be normalized to $-1<x<1$ and the point in question to $x=0$.  Let the sequence of
 functions in question now be $f_1(x),f_2(x),\ldots$.  Define
-\[
- \overline{f}_n(x)=f_n(x)
- \quad\text{for } |x|\geq\frac1n \text{ and for }x=0,
-\]
+\(\overline{f}_n(x)=f_n(x) \;\text{for } |x|\geq\frac1n \text{ and for }x=0,\)
 and define $\overline{f}_n(x)$ linearly on each of
-\[
- -\frac1n\leq x\leq0,
- \qquad
- 0\leq x\leq\frac1n.
-\]
+\(-\frac1n\leq x\leq0, \; 0\leq x\leq\frac1n.\)
 Then $\overline{f}_1(x),\overline{f}_2(x),\ldots$ are continuous and have the same
 limits as $f_1(x),f_2(x),\ldots$.
 
@@ -2229,9 +1922,7 @@ limits as $f_1(x),f_2(x),\ldots$.
 $g_m(x)\to\overline{\overline{G}}(x)$ as $m\to\infty$.
 
 \originalnote{20}If $f(x)$ is right-continuous, then all the functions
-\[
- \overline{f}_n(y)=n\int_y^{y+1/n}f(x)\,dx
-\]
+\(\overline{f}_n(y)=n{\displaystyle\int\limits_y^{y+1/n}}f(x)\,dx\)
 are continuous, and $\overline{f}_n(x)\to f(x)$.
 
 \originalnote{21}This condition is fulfilled if $\mathfrak{M}$ contains all numbers
@@ -2241,12 +1932,7 @@ easy to see that the $y$ for which $\psi(y)$ does not belong to $\mathfrak{M}$ a
 following.  For every $x$ lying outside $\mathfrak{M}$ (but in the interval of
 definition of $\varphi(x)$), take the number $y=\varphi(x)$ when $x$ is a point of
 continuity of $\varphi(x)$, and take the whole ``jump interval''
-\[
- \lim_{\substack{x'\to x\\x'<x}}\varphi(x')
- \leq y\leq
- \varphi(x)
- =\lim_{\substack{x'\to x\\x'>x}}\varphi(x')
-\]
+\(\lim\limits_{\substack{x'\to x\\x'<x}}\varphi(x') \leq y\leq \varphi(x) =\lim\limits_{\substack{x'\to x\\x'>x}}\varphi(x')\)
 when $x$ is a point of discontinuity.  Thus the complement of $\mathfrak{M}$ within
 the interval of definition must satisfy the following requirements: it must contain
 no point of discontinuity, and its image under $y=\varphi(x)$ must be a Lebesgue null
@@ -2260,20 +1946,10 @@ $\varphi(x)\in\overline{\mathfrak{M}}$ is to be Lebesgue measurable.
 
 \originalnote{23}As is well known, one may form the upper and lower bounds of the real
 parts and of the imaginary parts of all expressions
-\[
- \varphi(x_1)-\varphi(x'_1)+\cdots+
- \varphi(x_n)-\varphi(x'_n),
- \qquad
- x_1<x'_1<\cdots<x_n<x'_n<x,
-\]
+\(\varphi(x_1)-\varphi(x'_1)+\cdots+ \varphi(x_n)-\varphi(x'_n), \; x_1<x'_1<\cdots<x_n<x'_n<x,\)
 where $x$ is fixed and everything else is variable, and set them, respectively, equal
 to
-\[
- \psi_1(x)-\Re\varphi(-\infty),
- \qquad -\psi_2(x),
- \qquad \psi_3(x)-\Im\varphi(-\infty),
- \qquad -\psi_4(x).
-\]
+\(\psi_1(x)-\Re\varphi(-\infty), \; -\psi_2(x), \; \psi_3(x)-\Im\varphi(-\infty), \; -\psi_4(x).\)
 These are then the desired functions.
 
 \originalnote{24}Hilbert, \emph{G\"ottinger Nachrichten}, 1906, especially
@@ -2293,26 +1969,21 @@ $(E(\lambda)f,g)$ is of bounded variation.  The latter follows from
 with an analogous expression for $\Im(E(\lambda)f,g)$ obtained by using $ig$ in
 place of $g$.  Thus $(E(\lambda)f,g)$ is a linear combination of four terms
 $(E(\lambda)h,h)$ with coefficients $\pm1,\pm i$; and
-\[
- (E(\lambda)h,h)=| E(\lambda)h|^2
-\]
+\((E(\lambda)h,h)=| E(\lambda)h|^2\)
 is monotone nondecreasing in $\lambda$ and bounded (cf.\ \hyperref[ref:E]{\(\mathbfsfit E\)}, p.~114).
 
 \originalnote{26}Cf.\ \hyperref[ref:A]{\(\mathbfsfit A\)}, p.~418, Appendix~I.
 
 \originalnote{27}Cf.\ \hyperref[ref:E]{\(\mathbfsfit E\)}, p.~91, Definition~17.  $E\leq F$ means
 $| Ef|\leq| Ff|$ for every $f$; $E_n\to E$ means
-$E_nf\to Ef$ for every $f$ (in the sense of ``strong'' convergence).\translatorfootnote{T17}{On source p.~225, this notation is printed as $E_n\to F$, although the defining relation immediately following is $E_nf\to Ef$. The left-hand side has been corrected to $E_n\to E$.}
+$E_nf\to Ef$ for every $f$ (in the sense of ``strong'' convergence).\translatorfootnote{T18}{On source p.~225, this notation is printed as $E_n\to F$, although the defining relation immediately following is $E_nf\to Ef$. The left-hand side has been corrected to $E_n\to E$.}
 
 \originalnote{28}Since $\mathfrak{S}$ is always bounded, this is certainly the case
 if $F(x)$ is bounded in every finite interval.  For example, $F(x)=x$ has this
 property.
 
-\originalnote{29}For $E\leq F$ one has in general\translatorfootnote{T18}{The displayed identity on source p.~225 lacks the minus sign on the right. Since its left-hand side is nonpositive for $E\leq F$, the missing sign has been restored.}
-\[
- | Ef|^2-| Ff|^2
- =-|(E-F)f|^2;
-\]
+\originalnote{29}For $E\leq F$ one has in general\translatorfootnote{T19}{The identity on source p.~225 lacks the minus sign on the right. Since its left-hand side is nonpositive for $E\leq F$, the missing sign has been restored.}
+\(| Ef|^2-| Ff|^2 =-|(E-F)f|^2;\)
 cf.\ \hyperref[ref:E]{\(\mathbfsfit E\)}, p.~78.
 
 \originalnote{30}$E(\lambda_n)-E(\lambda_{n-1})=E$ is a projection operator, and
@@ -2340,9 +2011,7 @@ contain no point of discontinuity of $\Phi_f(x)$; hence the complement itself ma
 contain no point of discontinuity of $| E(\xi)f|^2$ (which is true for every
 $f$ if it is disjoint from the point spectrum $\mathfrak{P}$ of $A$).  Furthermore,
 its image under $x=\varrho^{-1}(\xi)$ and $y=\Phi_f(x)$---that is, its image under
-\[
- y=| E(\xi)f|^2
-\]
+\(y=| E(\xi)f|^2\)
 ---must be a Lebesgue null set.  Since this function is always constant in the
 complementary intervals of the spectrum, only those parts of the complement of
 $\mathfrak{M}$ that lie in the spectrum $\mathfrak{S}$ of $A$ need be taken into
@@ -2411,29 +2080,18 @@ will belong to the first class.
 \originalnote{43}This is a kind of Peano curve, used for such purposes by Steinhaus
 (\emph{Studia Mathematica}, vol.~II, pp.~24--27, 1930).  It is based on the dyadic
 expansion
-\[
- z=0.\xi_1\xi_2\cdots
-   =\sum_{\nu=1}^{\infty}\frac{\xi_\nu}{2^\nu},
- \qquad \xi_\nu\in\{0,1\},
-\]
+\(z=0.\xi_1\xi_2\cdots ={\displaystyle\sum_{\nu=1}^{\infty}}\frac{\xi_\nu}{2^\nu}, \; \xi_\nu=0,1,\)
 with infinitely many zeros, which is uniquely possible for every $0\leq z<1$, and is
 defined by
 \[
- \begin{gathered}
- y_1=0.\eta^{(1)}_1\eta^{(1)}_2\cdots,
- \quad\ldots,\quad
- y_n=0.\eta^{(n)}_1\eta^{(n)}_2\cdots,\\
- y=0.\eta^{(1)}_1\cdots\eta^{(n)}_1
-       \eta^{(1)}_2\cdots\eta^{(n)}_2\cdots.
- \end{gathered}
+ y_1=0.\eta^{(1)}_1\eta^{(1)}_2\cdots,\quad\ldots,\quad
+ y_n=0.\eta^{(n)}_1\eta^{(n)}_2\cdots,\quad
+ y=0.\eta^{(1)}_1\cdots\eta^{(n)}_1\eta^{(1)}_2\cdots\eta^{(n)}_2\cdots.
 \]
 It maps the whole cube
 $0\leq y_1<1,\ldots,0\leq y_n<1$ one-to-one onto all points
 $y=0.\xi_1\xi_2\cdots$ of the interval $0\leq y<1$ for which each of the sequences
-\[
- \xi_k,\xi_{k+n},\xi_{k+2n},\ldots
- \qquad(k=1,\ldots,n)
-\]
+\(\xi_k,\xi_{k+n},\xi_{k+2n},\ldots \;(k=1,\ldots,n)\)
 contains infinitely many zeros---that is, onto all points except for a Lebesgue null
 set.  That this mapping has the stated measure-preserving property is readily proved
 by an argument analogous to Steinhaus's at the place cited.
@@ -2441,24 +2099,15 @@ by an argument analogous to Steinhaus's at the place cited.
 \originalnote{44}This mapping too is most simply described by means of dyadic
 expansions.  If the number of variables $x_1,x_2,\ldots$ is finite, say $m$, put
 \[
- \begin{gathered}
- x_1=0.\xi^{(1)}_1\xi^{(1)}_2\cdots,
- \quad\ldots,\quad
- x_m=0.\xi^{(m)}_1\xi^{(m)}_2\cdots,\\
- x=0.\xi^{(1)}_1\cdots\xi^{(m)}_1
-      \xi^{(1)}_2\cdots\xi^{(m)}_2\cdots;
- \end{gathered}
+ x_1=0.\xi^{(1)}_1\xi^{(1)}_2\cdots,\quad\ldots,\quad
+ x_m=0.\xi^{(m)}_1\xi^{(m)}_2\cdots,\quad
+ x=0.\xi^{(1)}_1\cdots\xi^{(m)}_1\xi^{(1)}_2\cdots\xi^{(m)}_2\cdots;
 \]
 if their number is infinite, put
 \[
- \begin{gathered}
- x_1=0.\xi^{(1)}_1\xi^{(1)}_2\cdots,
- \qquad
- x_2=0.\xi^{(2)}_1\xi^{(2)}_2\cdots,
- \qquad\ldots,\\
- x=0.\xi^{(1)}_1\xi^{(2)}_1\xi^{(1)}_2
-      \xi^{(3)}_1\xi^{(2)}_2\xi^{(1)}_3\cdots.
- \end{gathered}
+ x_1=0.\xi^{(1)}_1\xi^{(1)}_2\cdots,\quad
+ x_2=0.\xi^{(2)}_1\xi^{(2)}_2\cdots,\quad\ldots,\quad
+ x=0.\xi^{(1)}_1\xi^{(2)}_1\xi^{(1)}_2\xi^{(3)}_1\xi^{(2)}_2\xi^{(1)}_3\cdots.
 \]
 All the properties stated in the text are readily verified.
 
