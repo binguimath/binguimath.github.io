@@ -217,7 +217,7 @@ Von Neumann 关于量子力学的数学理解的系统诠释。注意本书和 1
 
 21) 11/30 $M_x$ 的谱（更一般的 $M_f$ 的谱请大家自己看讲义），$\chi_{\{\lambda\}}$ 是到 $\mathrm{Ker}(\lambda-T)$ 的投影，Sp(T) 与 $(\lambda-T)^{-1}\in\mathfrak L(\mathcal H)$ 的关系，$T^n=x^n(T)$，$T^{-1}=x^{-1}(T)$，正算子和下有界算子，正自伴算子的等价条件，$\sqrt T\cdot \sqrt T=T$，$T^\star T$ 是正自伴算子，Dirichlet Laplacian与Neumann Laplacian
 
-讲义章节：6.10.1（Exercise 6.10.3），6.10.3，7.1.1，7.1.2（讲完定理 7.1.7，证明部分除了 $\mathscr D(T^\star T$ 是 $T$ 的core之外已讲完），7.1.4
+讲义章节：6.10.1（Exercise 6.10.3），6.10.3，7.1.1，7.1.2（讲完定理 7.1.7，证明部分除了 $\mathscr D(T^\star T)$ 是 $T$ 的core之外已讲完），7.1.4
 
 22) 12/2
 
