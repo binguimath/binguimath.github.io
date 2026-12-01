@@ -26,12 +26,20 @@
 ]{geometry}
 \usepackage{microtype}
 \usepackage{xcolor}
+\usepackage{enumitem}
 \usepackage[singlespacing=true]{scrlayer-scrpage}
 
 \clearpairofpagestyles
 \ohead*{\pagemark}
 \setkomafont{pageheadfoot}{\normalfont}
-\deffootnote[1.8em]{1.8em}{1em}{\textsuperscript{\thefootnotemark}\enskip}
+% First-line indent for paragraphs indented in the source.
+% Source-flush continuations and run-in numbering are preserved in the body.
+\newcommand*{\FirstLineIndent}{1.2em}
+\newcommand*{\FootnoteLabelWithSpace}{\textsuperscript{\thefootnotemark}\enskip}
+\newlength{\FootnoteLabelWidth}
+% The label starts at the paragraph indent; subsequent lines use full width.
+\deffootnote[\FirstLineIndent+\FootnoteLabelWidth]
+  {0pt}{\FirstLineIndent}{\FootnoteLabelWithSpace}
 \pagestyle{scrheadings}
 \raggedbottom
 
@@ -58,16 +66,23 @@
   beforeskip=.6\baselineskip,
   afterskip=.5em,
   runin=true,
-  afterindent=false
+  afterindent=false,
+  indent=\FirstLineIndent
 ]{paragraph}
 \setkomafont{paragraph}{\rmfamily\bfseries\normalsize}
 \renewcommand{\thesection}{\Roman{section}}
-\RedeclareSectionCommand[tocnumwidth=2.8em]{section}
+% With explicit afterindent, KOMA uses the literal sign of beforeskip.
+% Use the positive form of its standard font-relative section spacing.
+\RedeclareSectionCommand[
+  tocnumwidth=2.8em,
+  afterindent=true,
+  beforeskip=3.5ex plus 1ex minus .2ex
+]{section}
 \setcounter{secnumdepth}{1}
 \setcounter{tocdepth}{1}
 
 \linespread{1.1}
-\setlength{\parindent}{1.2em}
+\setlength{\parindent}{\FirstLineIndent}
 \setlength{\parskip}{0pt}
 \setlength{\emergencystretch}{3em}
 \interfootnotelinepenalty=0
@@ -81,6 +96,8 @@
   #1=\glueexpr#1+0pt minus -\glueshrink#1\relax}
 \AddtoDoHook{footnote/text/begin}{%
   \global\floatingpenalty=0\relax
+  \settowidth{\FootnoteLabelWidth}{%
+    \usekomafont{footnote}\usekomafont{footnotelabel}\FootnoteLabelWithSpace}%
   \FootnoteNonshrinkingDisplaySkip\abovedisplayskip
   \FootnoteNonshrinkingDisplaySkip\belowdisplayskip
   \FootnoteNonshrinkingDisplaySkip\abovedisplayshortskip
@@ -88,7 +105,14 @@
 \allowdisplaybreaks
 \urlstyle{same}
 
-\theoremstyle{definition}
+% Use the same first-line indentation for theorem and definition heads.
+\newtheoremstyle{indenteddefinition}
+  {\topsep}{\topsep}{\normalfont}{\parindent}
+  {\bfseries}{.}{.5em}{}
+\theoremstyle{indenteddefinition}
+% Retain the standard amsthm proof environment and indent its first item.
+\AddToHook{env/proof/begin}{%
+  \AddToHookNext{cmd/trivlist/after}{\setlength{\itemindent}{\parindent}}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{definition}{Definition}
 \newcommand{\DefinitionAnchorSeries}{1}
@@ -174,7 +198,7 @@
 \addcontentsline{toc}{section}{Introduction}
 
 \phantomsection
-\noindent\textbf{1.}\label{intro:1}
+\textbf{1.}\label{intro:1}
 This paper consists of two essentially independent parts. The first
 (\S\S~\ref{sec:topologies}--\ref{sec:iii}) studies bounded linear
 operators (that is, matrices) on Hilbert space $\mathfrak H$ by examining
@@ -206,7 +230,7 @@ which $\iint |f(P)|^2\,d\sigma$ is finite
 sphere); and so forth. Cf., for example, the paper cited in \NoteRef{7},
 especially \ErefText{Chapter~I, Appendix~I, and the Introduction}; for the theorem of
 Fischer and F.~Riesz, see, for instance, F.~Riesz, \emph{G\"ottinger
-Nachrichten} (1907), pp.~210--273.\TranslatorNoteMark}
+Nachrichten} (1907), pp.~210--273.\TranslatorNoteMark}%
 \TranslatorNoteText{The page range given in the source appears to be in
 error. Riesz's paper on this theorem, \emph{\"Uber orthogonale
 Funktionensysteme}, appeared in the
@@ -244,7 +268,6 @@ topologisch-lineare R\"aume,'' in \href{https://archive.org/details/grundzgederm
 1st ed., Leipzig and Berlin, 1914.} in which geometrical and topological
 terms such as linear manifold, accumulation point, continuity, and so
 forth may be used without further explanation.
-
 For a systematic account of $\mathfrak H$ in these terms, see,
 for example, an earlier paper by the author.\footnote{\label{fn:7}\label{fn:E-paper}%
 \ErefText{``Zur allgemeinen Eigenwerttheorie Hermitescher
@@ -320,7 +343,6 @@ $\{\overline{a_{\nu\mu}}\}$. Cf.\ \Eref, \ErefText{Appendix~II}.}
 \[
   (Af,g)=(f,A^*g),\qquad (f,Ag)=(A^*f,g).
 \]
-
 % [Source p. 373 / PDF 4]
 The following rules are easily verified:
 \[
@@ -357,7 +379,7 @@ special case $R=R^*$.
 
 \medskip
 \phantomsection
-\noindent\textbf{2.}\label{intro:2}
+\textbf{2.}\label{intro:2}
 We begin by explaining our approach to $\mathcal B$.
 We regard this ring as a hypercomplex number system. Indeed, it is
 probably the simplest such system with infinitely many basis elements
@@ -424,7 +446,7 @@ $\mathcal B$.
 
 \medskip
 \phantomsection
-\noindent\textbf{3.}\label{intro:3}
+\textbf{3.}\label{intro:3}
 An operator $A$ is called \textbf{normal} if $A$ and $A^*$ commute (cf.\ \Eref, \ErefText{Appendix~I}). A ring $\mathcal M$ is called \textbf{Abelian} if all its elements
 commute with one another. One readily shows that a ring $\mathcal M$ is
 Abelian if and only if all its elements are normal, and that the ring
@@ -493,7 +515,7 @@ This completes our account of the first half of the paper.
 
 \medskip
 \phantomsection
-\noindent\textbf{4.}\label{intro:4}
+\textbf{4.}\label{intro:4}
 In the second half (\S\S~\ref{sec:iv-normal-operators}--\ref{sec:v-spectral-form}),
 we return to the conjugate operator pairs mentioned at the end of
 \hyperref[intro:1]{paragraph 1}, without assuming boundedness.
@@ -506,7 +528,6 @@ of commutation for $R$ and $S$. Suppose, for example, that $Rf$ is not defined
 everywhere. The same is then true of $0Rf$, whereas $R0f$ is defined
 everywhere; hence $0R\neq R0$, i.e.\ $R$ would fail to commute with $0$,
 which must be excluded by any reasonable definition of commutation.
-
 More generally, even forming $AB$ or $A\pm B$ is problematic when
 $A,B$ are not defined everywhere. There are, for example,
 hypermaximal H.\ operators $A,B$ for which $Af$ and $Bf$ are never
@@ -556,7 +577,6 @@ exists exactly for normal operators and that, whenever it exists, it is
 unique.\footnote{\label{fn:25}\label{fn:normal-spectral-form}For a precise
 formulation of this concept, which generalizes the usual (real) Hilbert
 spectral form, cf.\ \Eref, \ErefText{Appendix~II}.
-
 The concept of normality for finite-dimensional matrices is due to
 Frobenius [\href{https://doi.org/10.1515/crelle-1878-18788403}{\emph{Journal f\"ur die reine und angewandte Mathematik}
 \textbf{84} (1877), pp.~51--54}]; he proved that precisely these matrices can
@@ -591,7 +611,7 @@ hypermaximal.
 
 \medskip
 \phantomsection
-\noindent\textbf{5.}\label{intro:5}
+\textbf{5.}\label{intro:5}
 The organization of this paper is as follows. In
 \hyperref[sec:topologies]{Section~I} we present and
 discuss the different ways of topologizing \(\mathcal B\). In
@@ -641,13 +661,12 @@ once that the four Hausdorff neighborhood axioms (which are postulated in
 every topology) are satisfied, namely:\footnote{\label{fn:28}Cf.\ Hausdorff,
 \href{https://archive.org/details/grundzgedermen00hausuoft}{\emph{Grundz\"uge der Mengenlehre}}, 1st ed., Leipzig and Berlin, 1914; the
 entire topology is developed there from this concept of neighborhood.
-
 We recall how accumulation points and limits are to be defined. A point is
 an accumulation point of a set if each of its neighborhoods contains points
 of the set; it is the limit of a sequence if each of its neighborhoods
 contains all but finitely many terms of that sequence. It is easy to see that a point is the limit of a sequence exactly
 when it is an accumulation point of every infinite subsequence.}
-\begin{enumerate}
+\begin{enumerate}[wide=\FirstLineIndent]
   \item[$\alpha)$] A point belongs to each of its neighborhoods.
   \item[$\beta)$] The intersection of two neighborhoods of a point contains
   a neighborhood of that point.
@@ -724,7 +743,6 @@ This also follows from a general
 theorem of St.~Banach, \href{https://doi.org/10.4064/fm-3-1-133-181}%
 {\emph{Fundamenta Mathematicae} \textbf{3} (1922), p.~157}. For completeness we reproduce his elegant proof, specialized to
 the present case.
-
 Suppose, then, that the sequence $f_1,f_2,\ldots$ converges weakly to $f$. We must
 show that $|f_n|\leq c$ for a fixed $c$. It is enough to show that
 $|(f_n,\varphi)|\leq c|\varphi|$ for every $\varphi$, since setting
@@ -733,7 +751,6 @@ $\varphi$ if it holds for those with $|\varphi|=\epsilon$, for any fixed
 $\epsilon>0$; that is, if $|(f_n,\varphi)|$ is bounded uniformly for all
 $n$ and all such $\varphi$. It is therefore enough to have the bound for
 $|\varphi|\leq\epsilon$, throughout a ball about $0$.
-
 If the $|(f_n,\varphi)|$ are bounded uniformly as $\varphi$ varies in a
 fixed ball $\mathfrak{K}$ given by $|\varphi-g_0|<\delta$, then
 they are also bounded in a ball about $0$, namely for
@@ -746,7 +763,7 @@ $\varphi_0\in\mathfrak{K}$ and an $n_0$ with
 $|(f_{n_0},\varphi_0)|>c$. By continuity, the same strict inequality would hold on a sufficiently
 small ball about $\varphi_0$ contained in $\mathfrak{K}$.
 
-Now take any ball $\mathfrak{K}$. Choose a closed ball $\mathfrak{K}'$ in it,\TranslatorNoteMark
+Now take any ball $\mathfrak{K}$. Choose a closed ball $\mathfrak{K}'$ in it,\TranslatorNoteMark{}
 of radius less than $1$, throughout which
 $|(f_{n'},\varphi)|>1$ for a fixed $n'$. Choose a closed ball
 $\mathfrak{K}''$ in $\mathfrak{K}'$, of radius less than $\frac12$,
@@ -769,12 +786,11 @@ $\varphi$ for which $\lim_{n\to\infty}(f_n,\varphi)=(f,\varphi)$ contains
 $\varphi_1,\varphi_2,\ldots$ and is clearly a linear manifold. Since
 the $|f_n|$ are bounded, the functions $(f_n,\varphi)$ are
 equicontinuous in $\varphi$, so this manifold is strongly closed.
-It therefore contains all of $\mathfrak H$, proving the assertion.}
+It therefore contains all of $\mathfrak H$, proving the assertion.}%
 \TranslatorNoteText{For the completeness argument, the nested smaller
 balls are chosen closed, with radii tending to zero. Continuity permits
 this choice within the preceding ball while retaining each strict
 inequality.}
-
 For our counterexample, realize $\mathfrak H$ as the sequence space
 of the $\{x_1,x_2,\ldots\}$. Let $\mathfrak A$ consist of all such
 sequences with just two nonzero coordinates, $x_m=1$ and $x_n=m$,
@@ -1023,7 +1039,6 @@ Every strong neighborhood
 $\mathcal U_3(A_0;\varphi_1,\ldots,\varphi_s,\epsilon)$ contains a
 sufficiently small uniform neighborhood $\mathcal U_5(A_0;\eta)$.%
 \TranslatorNote{The source reverses the inclusion.}
-
 Consequently every uniform accumulation point or limit is also one in the
 strong (and hence, a fortiori, in the weak) sense.\footnote{\label{fn:37}Uniform
 convergence also implies strong double convergence, because $*$ is
@@ -1436,7 +1451,7 @@ with resolution of the identity \(E(\lambda)\).\footnote{\label{fn:42}In
 \Eref\ (\ErefText{Definition~17}), a resolution of the identity was
 defined as a family of projection operators \(E(\lambda)\),
 \(-\infty<\lambda<\infty\), with the following properties.
-\begin{enumerate}
+\begin{enumerate}[wide=\FirstLineIndent]
   \item[\(\alpha)\)] If \(\lambda\leq\mu\), then \(E(\lambda)\) is a
   subprojection of \(E(\mu)\).
   \item[\(\beta)\)] As \(\lambda\) approaches \(\lambda_0\) with
@@ -1452,13 +1467,12 @@ In our present terminology, \(\beta)\) says that
 Condition \(\gamma)\) says that in the same topology \(E(\lambda)\)
 extends continuously to \(\lambda=+\infty\) and \(\lambda=-\infty\),
 with values \(1\) and \(0\), respectively.]
-
 The resolution of the identity \(E(\lambda)\) belongs to a Hermitian
 operator \(A\), which need not be bounded, if the following condition
 also holds (cf.\ \Eref, \ErefText{Theorem~36}).
 
 \medskip
-\noindent\textbf{Spectral form.}
+\textbf{Spectral form.}
 \(Af\) is defined if and only if the integral
 \[
   \int_{-\infty}^{\infty}
@@ -1475,7 +1489,7 @@ In that case, for every \(g\),
 \]
 the integral being absolutely convergent.
 
-In \Eref\ we showed that precisely the so-called hypermaximal Hermitian
+\noindent In \Eref\ we showed that precisely the so-called hypermaximal Hermitian
 operators have such resolutions of the identity, and that these operators
 and all resolutions of the identity correspond one-to-one. This extends
 Hilbert's spectral form to the unbounded case (cf.\ \Eref,
@@ -1531,7 +1545,6 @@ also belongs to \(\mathcal M\), and
    \bigl((E(\lambda_\nu)f,g)
         -(E(\lambda_{\nu-1})f,g)\bigr).
 \]
-
 % [Source p. 391 / PDF 22]
 For every \(f,g\), this tends to
 \(\int_{-c}^{c}\lambda\,d(E(\lambda)f,g)=(Af,g)\) as \(\epsilon\to0\).
@@ -1601,7 +1614,6 @@ One can readily make this choice. For every \(f,g\) we have
     +\int_{\lambda_0}^{\lambda_0+\epsilon}p_\epsilon(\lambda)\,d(E(\lambda)f,g)\\
   \qquad{}+\int_{\lambda_0+\epsilon}^{c}p_\epsilon(\lambda)\,d(E(\lambda)f,g).
 \end{gather*}
-
 In the three integrals the integrands are bounded in absolute value
 by \(\epsilon\), \(1+\epsilon\), and \(\epsilon\), respectively.\TranslatorNote{The
 source prints \(-c\) as the upper limit of the third integral. The
@@ -1642,7 +1654,7 @@ decomposition of the interval calls for \(c\).} The estimate used in
   \sqrt{(a_1+\cdots+a_p)(b_1+\cdots+b_p)},
 \]
 as in the proof of \ErefText{Theorem~36} in \Eref{}
-(cf.\ \NoteRef{43} above).}
+(cf.\ \NoteRef{43} above).}%
 Since this holds for every \(g\), we obtain\footnote{\label{fn:46}Set
 \(g=p_\epsilon(A)f-E(\lambda_0)f\).}
 \[
@@ -1736,9 +1748,8 @@ Let \(\mathcal M\) be any subset of \(\mathcal B\). We call \(E_0\),
 the projection just constructed, the \textbf{principal unit} of
 \(\mathcal M\). It is characterized by the fact that \(E_0f=0\) exactly when both
 \(Af=0\) and \(A^*f=0\) for every \(A\in\mathcal M\).
-\end{definition}
-
 We first prove the following.
+\end{definition}
 
 \begin{theorem}\label{thm:3}
 Every \(A\in\mathcal M\), and indeed every
@@ -3249,6 +3260,7 @@ is defined, the corresponding identity holds for every \(g\).
   (\widetilde S_2f,g)
   =\iint\Im z\cdot d(\Delta(z)f,g).
 \]
+
 (These integrals converge absolutely, by
 \hyperref[thm:17:epsilon]{\(\varepsilon\))} and \NoteRef{67}.)
 \end{theorem}
@@ -3693,7 +3705,6 @@ are taken with respect to the primed variables, so
   \int_{-\infty}^{a}\!\!\int_{-\infty}^{b}
   (a'-ib')\,d\lvert\Delta(a'+ib')f\rvert^{2}.
 \end{align*}
-
 It follows that\footnote{\label{fn:69}For this transformation of the
 integral, see \ErefText{\emph{E.}, note~55}.}
 \begin{align*}
@@ -3715,6 +3726,7 @@ integral, see \ErefText{\emph{E.}, note~55}.}
   \int_{-\infty}^{\infty}\!\!\int_{-\infty}^{\infty}
   (a^{2}+b^{2})\,d\lvert\Delta(a+ib)f\rvert^{2}.
 \end{align*}
+
 In the same way,
 \[
   \lvert R^{*}f\rvert^{2}
@@ -3758,6 +3770,7 @@ of \(R\) is equivalent to the existence of a fixed \(c\) such that
   =
   \int_{-\infty}^{\infty}\lambda\,d\lvert E(\lambda)f\rvert^{2}.
 \]
+
 If
 \[
   E(\lambda)=
@@ -4311,8 +4324,7 @@ Indeed, the closed linear manifolds \(\mathfrak E,\mathfrak F\)
   (T\pm i1)\xi_n=(\alpha_n\pm i)\xi_n,
 \]
 and hence every \(\xi_n\). Both manifolds are therefore equal to
-\(\mathfrak H\).}
-
+\(\mathfrak H\).}%
 \TranslatorNoteText{The source omits the Hermitian hypothesis in
 \NoteRef{74}. It ensures that each \(\alpha_n\) is real, so both
 \(\alpha_n\pm i\) are nonzero, as required by the argument.}
@@ -4391,7 +4403,6 @@ combinations of the \(\omega_j\), with \(f_n\to f\) and
 \(Rf_n\to Rf\). Where \(Sf\) is defined, we likewise require such a
 sequence with \(Sf_n\to Sf\). If both \(Rf\) and \(Sf\) are defined,
 these two sequences may differ.
-
 Suppose we apply E.~Schmidt's orthogonalization
 procedure\footnote{\label{fn:75}See E.~Schmidt in the work cited in
 \NoteRef{52}, and \ErefText{\emph{E.}, \S\,I, Theorem~8}.} to a dense
@@ -4466,7 +4477,6 @@ where\TranslatorNote{In the even-\(p\) case, the source prints
       &p\ \text{even}.
   \end{cases}
 \]
-
 We will choose \(x_{rp}\) and \(\rho(rp)\) for \(r<p\) later.
 First consider the series
 \(\xi_p=\sum_{q,\mu=1}^{\infty}
@@ -4612,7 +4622,6 @@ the strict inequality on \(\rho(pq)\) required above.}
   \end{aligned}
   \right].
 \]
-
 % [Source p. 427 / PDF 58]
 This determines \(x_{pq}\) from the earlier \(x_{rp}\) and \(v_{rp}\)
 for \(r=1,\ldots,p-1\), hence from the \(x_{rp}\) and \(\rho(rp)\),
