@@ -15,7 +15,7 @@
   includehead,
   ignorefoot,
   headheight=1.4\baselineskip,
-  headsep=.3\baselineskip
+  headsep=.6\baselineskip
 ]{geometry}
 
 
@@ -64,18 +64,29 @@
 
 % Standard amsthm environments with the source's paragraph indentation.
 % The indentation follows the current paragraph setting at any font size.
-\newtheoremstyle{sourceplain}{\topsep}{\topsep}
+\newtheoremstyle{sourceplain}{}{}
   {\itshape}{\parindent}{\bfseries}{.}{.5em}{}
-\newtheoremstyle{sourcedefinition}{0pt}{0pt}
+\newtheoremstyle{sourcedefinition}{}{}
   {\normalfont}{\parindent}{\bfseries}{}{0pt}{\relax}
-\newtheoremstyle{sourceremark}{\topsep}{\topsep}
+\newtheoremstyle{sourceremark}{}{}
   {\normalfont}{\parindent}{\bfseries}{.}{.5em}{}
+
+% The unnumbered source statement has no printed "Theorem" heading.
+\newtheoremstyle{sourcestatement}{}{}
+  {\normalfont}{\parindent}{\bfseries}{}{0pt}{\relax}
 
 \theoremstyle{sourceplain}
 \newtheorem{theorem}{Theorem}
 \renewcommand{\thetheorem}{\Roman{theorem}}
+% Hilbert's lemma bodies are upright; his numbered theorem bodies are italic.
+\newtheoremstyle{sourcelemma}{}{}
+  {\normalfont}{\parindent}{\bfseries}{.}{.5em}{}
+\theoremstyle{sourcelemma}
 \newtheorem{lemma}{Lemma}
+\theoremstyle{sourceplain}
+\theoremstyle{sourcestatement}
 \newtheorem*{unnumberedtheorem}{Theorem}
+\theoremstyle{sourceplain}
 \newtheorem*{theoremVIIIstar}{Theorem VIII*}
 \theoremstyle{sourcedefinition}
 \newtheorem*{definition}{Definition}
@@ -113,6 +124,25 @@
 % destination moves with that line when a page break precedes it.
 \newcommand{\paragraphanchor}[1]{%
   \leavevmode\phantomsection\label{#1}\ignorespaces
+}
+
+% A source subdivision, scaled to the available line width.
+\newcommand{\sourcedivider}{%
+  \begin{center}\rule{0.22\linewidth}{0.4pt}\end{center}%
+}
+
+% Standard AMS aligned spacing for fraction systems.  The continuation
+% dots follow the alignment's natural width, so the construction adapts
+% automatically to another font or text size.
+\newsavebox{\sourcealignmentbox}
+\newcommand{\alignedwithdots}[1]{%
+  \begingroup
+  \sbox{\sourcealignmentbox}{$\displaystyle\begin{aligned}#1\end{aligned}$}%
+  \begin{gathered}
+    \usebox{\sourcealignmentbox}\\
+    \makebox[\wd\sourcealignmentbox]{\dotfill}
+  \end{gathered}%
+  \endgroup
 }
 
 \newcommand{\originalpage}[1]{\phantomsection\label{origpage:#1}}
@@ -182,19 +212,19 @@ Let real constants
 be given arbitrarily, with each of the two indices $p,q$ running through the
 sequence of all positive integers $1,2,\ldots$. Then
 \[
-  K(x)=\sum_{p,q=1,2,\ldots} k_{pq}x_p x_q
+  K(x)=\sum_{(p,q=1,2,\ldots)} k_{pq}x_p x_q
 \]
 represents a \textbf{quadratic form} in the infinitely many variables
 $x_1,x_2,\ldots$; the constants $k_{pq}$ are called the coefficients of this
 quadratic form.  An expression
 \[
-  A(x,y)=\sum_{p,q=1,2,\ldots} a_{pq}x_p y_q
+  A(x,y)=\sum_{(p,q=1,2,\ldots)} a_{pq}x_p y_q
 \]
 with arbitrary coefficients $a_{pq}$ is called a \textbf{bilinear expression}
 or a \textbf{bilinear form} in the infinitely many variables
 $x_1,x_2,\ldots,y_1,y_2,\ldots$.  The expression
 \[
-  K(x,y)=\sum_{p,q=1,2,\ldots} k_{pq}x_p y_q
+  K(x,y)=\sum_{(p,q=1,2,\ldots)} k_{pq}x_p y_q
 \]
 is called the bilinear form belonging to $K(x)$.  It is a form in the
 infinitely many variables $x_1,x_2,\ldots$ and $y_1,y_2,\ldots$.
@@ -204,8 +234,8 @@ where $n$ denotes a finite number, there arise\originalpage{159} the forms
 with the finite number $n$ of variables as follows:
 \[
 \begin{aligned}
-  K_n(x)&=\sum_{p,q=1,\ldots,n}k_{pq}x_p x_q,\\
-  K_n(x,y)&=\sum_{p,q=1,\ldots,n}k_{pq}x_p y_q.
+  K_n(x)&=\sum_{(p,q=1,\ldots,n)}k_{pq}x_p x_q,\\
+  K_n(x,y)&=\sum_{(p,q=1,\ldots,n)}k_{pq}x_p y_q.
 \end{aligned}
 \]
 These forms $K_n(x)$ and $K_n(x,y)$ shall be called the \textbf{truncations} of
@@ -214,7 +244,7 @@ $[K]$, sometimes without explicitly appending the index $n$.
 
 If any bilinear expression with a finite number of variables,
 \[
-  A_n(x,y)=\sum_{p,q=1,\ldots,n}a_{pq}x_p y_q,
+  A_n(x,y)=\sum_{(p,q=1,\ldots,n)}a_{pq}x_p y_q,
 \]
 is given, the sum of all the coefficients of the terms $x_p y_p$ shall be
 called the \textbf{convolution} of the expression $A_n(x,y)$ and shall be
@@ -223,7 +253,7 @@ from $A_n(\mathord{\cdot},\mathord{\cdot})$; it has been supplied here in
 accordance with the preceding definition.}
 \[
   A_n(\mathord{\cdot},\mathord{\cdot})
-  =\sum_{p=1,\ldots,n}a_{pp},
+  =\sum_{(p=1,\ldots,n)}a_{pp},
 \]
 and in particular
 \[
@@ -256,10 +286,10 @@ that is, the determinant
 \tag{1}\label{eq:1}
   D_n(\lambda)=
   \begin{vmatrix}
-    1-\lambda k_{11} & \cdots & -\lambda k_{1n}\\
-    -\lambda k_{21} & \cdots & -\lambda k_{2n}\\
-    \hdotsfor{3}\\
-    -\lambda k_{n1} & \cdots & 1-\lambda k_{nn}
+    1-\lambda k_{11} & -\lambda k_{12} & \cdots & -\lambda k_{1n}\\
+    -\lambda k_{21} & 1-\lambda k_{22} & \cdots & -\lambda k_{2n}\\
+    \hdotsfor{4}\\
+    -\lambda k_{n1} & -\lambda k_{n2} & \cdots & 1-\lambda k_{nn}
   \end{vmatrix},
 \end{equation}
 is, as is well known, a polynomial of degree $n$ in $\lambda$, all of whose
@@ -292,7 +322,7 @@ The quotient
 \]
 is called the \textbf{resolvent of the quadratic form} $K_n$; for $y=x$ we write
 \[
-  \mathsf K_n(\lambda;x)=\mathsf K_n(\lambda;x,x).
+  \mathsf K_n(\lambda,x)=\mathsf K_n(\lambda,x,x).
 \]
 If
 $\lambda$ is not an eigenvalue, the coefficients of $x_1,\ldots,x_n$ in
@@ -305,7 +335,7 @@ we express this by the identity
 \[
   \mathsf K_n(\lambda;x,y)
   -\lambda K_n(x,\mathord{\cdot})\mathsf K_n(\lambda;\mathord{\cdot},y)
-  =(x,y)_n.
+  =(x,y).
 \]
 
 It is evident that
@@ -322,19 +352,19 @@ by repeated convolutions,
 \begin{align*}
   K_nK_n(x,y)
     &=K_n(x,\mathord{\cdot})K_n(\mathord{\cdot},y)
-      =\sum_{p,q,r=1,\ldots,n}k_{pr}k_{rq}x_p y_q,\\
+      =\sum_{(p,q,r=1,\ldots,n)}k_{pr}k_{rq}x_p y_q,\\
   K_nK_nK_n(x,y)
     &=K_n(x,\mathord{\cdot})K_nK_n(\mathord{\cdot},y)
-      =\sum_{p,q,r,s=1,\ldots,n}k_{pr}k_{rs}k_{sq}x_p y_q,
+      =\sum_{(p,q,r,s=1,\ldots,n)}k_{pr}k_{rs}k_{sq}x_p y_q,
 \end{align*}
 and so on.  For the resolvent $\mathsf K_n$ the partial-fraction representation
 \originalpage{161}%
 \begin{equation}
 \tag{3}\label{eq:3}
   \mathsf K_n(\lambda;x,y)
-  =\frac{L_1^{(n)}(x)L_1^{(n)}(y)}{1-\lambda/\lambda_1^{(n)}}
+  =\frac{L_1^{(n)}(x)L_1^{(n)}(y)}{1-\dfrac{\lambda}{\lambda_1^{(n)}}}
    +\cdots+
-   \frac{L_n^{(n)}(x)L_n^{(n)}(y)}{1-\lambda/\lambda_n^{(n)}}
+   \frac{L_n^{(n)}(x)L_n^{(n)}(y)}{1-\dfrac{\lambda}{\lambda_n^{(n)}}}
 \end{equation}
 holds, where $L_1^{(n)},\ldots,L_n^{(n)}$ denote certain linear forms in
 the variables with real coefficients.  In particular, therefore, the
@@ -381,31 +411,31 @@ $L_1^{(n)},\ldots,L_n^{(n)}$,
   L_p^{(n)}(\mathord{\cdot})L_p^{(n)}(\mathord{\cdot})=1,
 \end{gathered}
 \]
-where $L_p^{(n)}(\mathord{\cdot})L_q^{(n)}(\mathord{\cdot})$ denotes the
+where $L_p(\mathord{\cdot})L_q(\mathord{\cdot})$ denotes the
 convolution of the bilinear form $L_p^{(n)}(x)L_q^{(n)}(y)$; and then,
 again by convolution, one obtains
 \begin{equation}
 \tag{6}\label{eq:6}
 \begin{array}{>{\displaystyle}r c >{\displaystyle}r c >{\displaystyle}l}
   K_n(\mathord{\cdot},\mathord{\cdot})
-    &=&\sum_{p=1,\ldots,n}k_{pp}
+    &=&\sum_{(p=1,\ldots,n)}k_{pp}
       &=&\frac1{\lambda_1^{(n)}}+\cdots+\frac1{\lambda_n^{(n)}},\\
   K_nK_n(\mathord{\cdot},\mathord{\cdot})
-    &=&\sum_{p,r=1,\ldots,n}k_{pr}k_{rp}
+    &=&\sum_{(p,r=1,\ldots,n)}k_{pr}k_{rp}
       &=&\frac1{(\lambda_1^{(n)})^2}+\cdots
        +\frac1{(\lambda_n^{(n)})^2},\\
   K_nK_nK_n(\mathord{\cdot},\mathord{\cdot})
-    &=&\sum_{p,r,s=1,\ldots,n}k_{pr}k_{rs}k_{sp}
+    &=&\sum_{(p,r,s=1,\ldots,n)}k_{pr}k_{rs}k_{sp}
       &=&\frac1{(\lambda_1^{(n)})^3}+\cdots
        +\frac1{(\lambda_n^{(n)})^3},\\
   \hdotsfor{5}
 \end{array}
 \end{equation}
 
-Our first important task is to transfer the concept of the resolvent of the
+\emph{Our first important task is to transfer the concept of the resolvent of the
 form $K_n$ to the form $K$, and to seek, for the form $K$ in infinitely many
 variables, the analogue of the partial-fraction representation
-\eqref{eq:3}.
+\eqref{eq:3}.}
 
 For this purpose we use a general lemma concerning continuous
 (uniform) convergence,\originalpage{162} which I have already applied in a more special form in
@@ -524,10 +554,10 @@ converges to a finite limiting value; that is, the sequence of functions
 the lemma completely.
 \end{proof}
 
-We return to the theory of quadratic forms, and in what follows we first
+We return to the theory of quadratic forms, and \emph{in what follows we first
 assume that $\lambda=\infty$ is not a condensation value of $K$; that is,
 $K$ is to be a form such that all eigenvalues of $K_n$, for every $n$, lie in
-the finite interval $J$.  We then define certain functions of the variable
+the finite interval $J$.}  We then define certain functions of the variable
 $\lambda$ associated with $K_n$ as follows: in general let
 \begin{equation}
 \tag{11}\label{eq:11}
@@ -610,7 +640,7 @@ $x_1,\ldots,x_n$, the expression $\varkappa^{(n)}$ is a quadratic form.
 Now let infinitely many variables $x_1,x_2,\ldots$ be given.  We consider
 those special systems of values which arise when any one of these variables
 is set equal to $1$ and all the others equal to $0$, or when any two of these
-variables are set equal to $1/\sqrt2$ and all the others equal to $0$.  We
+variables are set equal to $\frac1{\sqrt2}$ and all the others equal to $0$.  We
 imagine all these special systems of values of the infinitely many variables
 $x_1,x_2,\ldots$ arranged in a definite sequence, and call them, in this
 order, the first, second, third, and so on, special system of values of the
@@ -639,9 +669,9 @@ remaining hypothesis of our lemma is also fulfilled.  By that lemma, an
 infinite sequence of forms
 \begin{equation}
 \tag{15}\label{eq:15}
-  \varkappa^{(1^*)}(\lambda),\quad
-  \varkappa^{(2^*)}(\lambda),\quad
-  \varkappa^{(3^*)}(\lambda),\quad\ldots
+  \varkappa^{(1*)}(\lambda),\quad
+  \varkappa^{(2*)}(\lambda),\quad
+  \varkappa^{(3*)}(\lambda),\quad\ldots
 \end{equation}
 can therefore certainly be selected from \eqref{eq:14} such that, when the
 first special system of values is substituted therein for the variables
@@ -654,18 +684,18 @@ the lemma, there can certainly be selected from that sequence an infinite
 sequence
 \begin{equation}
 \tag{16}\label{eq:16}
-  \varkappa^{(1^{**})}(\lambda),\quad
-  \varkappa^{(2^{**})}(\lambda),\quad
-  \varkappa^{(3^{**})}(\lambda),\quad\ldots
+  \varkappa^{(1**)}(\lambda),\quad
+  \varkappa^{(2**)}(\lambda),\quad
+  \varkappa^{(3**)}(\lambda),\quad\ldots
 \end{equation}
 which, when the second special system of values is substituted therein for
 the variables $x_1,x_2,\ldots$, converges uniformly to a certain continuous
 function of $\lambda$.  Applying our lemma further to the sequence of
 functions \eqref{eq:16}, we arrive by selection at a sequence of functions
 \[
-  \varkappa^{(1^{***})}(\lambda),\quad
-  \varkappa^{(2^{***})}(\lambda),\quad
-  \varkappa^{(3^{***})}(\lambda),\quad\ldots,
+  \varkappa^{(1***)}(\lambda),\quad
+  \varkappa^{(2***)}(\lambda),\quad
+  \varkappa^{(3***)}(\lambda),\quad\ldots,
 \]
 which, after substitution of the third special system of values, converges
 uniformly to a certain continuous function of $\lambda$.
@@ -674,20 +704,18 @@ Finally, imagining the procedure continued without limit, we consider the
 sequence of forms
 \begin{equation}
 \tag{17}\label{eq:17}
-  \varkappa^{(1^*)}(\lambda),\quad
-  \varkappa^{(2^{**})}(\lambda),\quad
-  \varkappa^{(3^{***})}(\lambda),\quad\ldots;
+  \varkappa^{(1*)}(\lambda),\quad
+  \varkappa^{(2**)}(\lambda),\quad
+  \varkappa^{(3***)}(\lambda),\quad\ldots;
 \end{equation}
 it converges uniformly in $\lambda$ when the first, the second, the third,
 and so on, special system of values is substituted therein for the variables
 $x_1,x_2,\ldots$.  But the coefficient of $x_p x_q$ in a quadratic form can
 in general be expressed as a linear combination of the values that the
 quadratic form assumes for
-\[
-  x_p,x_q=1,0;\qquad 0,1;\qquad
-  \frac1{\sqrt2},\frac1{\sqrt2},
-\]
-respectively, all other variables being set equal to zero.  It follows that,
+$x_p,x_q=1,0$, or $0,1$, or
+$\frac1{\sqrt2},\frac1{\sqrt2}$,
+all other variables being set equal to zero.  It follows that,
 in general, the coefficient of $x_p x_q$ in the sequence of forms
 \eqref{eq:17} also converges to a certain function
 $\varkappa_{pq}(\lambda)$ continuous in $\lambda$.  We put
@@ -712,7 +740,8 @@ every form in \eqref{eq:17}---the resulting sequence of truncations likewise
 converges uniformly, and indeed to the value assumed by the corresponding
 truncation of $\varkappa(\lambda)$.  If we also put
 \[
-  1^*=m_1,\qquad 2^{**}=m_2,\qquad 3^{***}=m_3,\quad\ldots,
+  1\mathord{*}=m_1,\qquad 2\mathord{*}\mathord{*}=m_2,\qquad
+  3\mathord{*}\mathord{*}\mathord{*}=m_3,\quad\ldots,
 \]
 then the equation
 \[
@@ -721,8 +750,8 @@ then the equation
 \]
 holds.
 
-For brevity and clarity, in what follows we shall omit square brackets in an
-equation or inequality.  Thus, according to this convention, an equation or
+For brevity and clarity, \emph{in what follows we shall omit square brackets in an
+equation or inequality.}  Thus, according to this convention, an equation or
 inequality between forms in infinitely many variables is always to be
 understood as holding identically for all the variables when the same
 truncations of the forms are taken on both sides of the formula.  The last
@@ -939,7 +968,8 @@ side it is equal to $\sum_{(p)}[E_p]$.
 
 $[e(\lambda)]$ is continuous at every point that is not an eigenvalue; at the
 eigenvalue $\lambda_p$ it has a finite jump, and for positive $\tau$
-decreasing to zero one has
+decreasing to zero one has\translatornote{In the second limit formula below, the original edition omits
+the closing parenthesis after $\lambda_p+\tau$; it has been supplied here.}
 \[
 \begin{gathered}
   \mathop{L}\limits_{\tau=0}e(\lambda_p-\tau)=e(\lambda_p),
@@ -1183,13 +1213,13 @@ From \eqref{eq:38} and \eqref{eq:39} it follows that
 \originalpage{175}and hence, with regard to \eqref{eq:34},
 \[
   \mathsf K(\lambda,x)
-  =\sum_{(p)}\frac{E_p}{1-\lambda/\lambda_p}
-  +\int_{(s)}\frac{d\sigma(\mu)}{1-\lambda/\mu}.
+  =\sum_{(p)}\frac{E_p}{1-\dfrac{\lambda}{\lambda_p}}
+  +\int_{(s)}\frac{d\sigma(\mu)}{1-\dfrac{\lambda}{\mu}}.
 \]
 
-This formula is the sought analogue of the partial-fraction representation
+\emph{This formula is the sought analogue of the partial-fraction representation
 \eqref{eq:3} of the resolvent $\mathsf K_n(\lambda,x)$ of the form $K_n$ with the
-finite number $n$ of variables.
+finite number $n$ of variables.}
 
 We summarize the results obtained as follows.
 
@@ -1215,8 +1245,8 @@ The resolvent $\mathsf K$ admits the following representation (for every truncat
 \begin{equation}
 \tag{42}\label{eq:42}
   \mathsf K(\lambda,x)
-  =\sum_{(p)}\frac{E_p}{1-\lambda/\lambda_p}
-  +\int_{(s)}\frac{d\sigma(\mu)}{1-\lambda/\mu}.
+  =\sum_{(p)}\frac{E_p}{1-\dfrac{\lambda}{\lambda_p}}
+  +\int_{(s)}\frac{d\sigma(\mu)}{1-\dfrac{\lambda}{\mu}}.
 \end{equation}
 Here the sum is to be extended over the entire point spectrum of $K$, that
 is, over all eigenvalues of $K$; $E_p$ denotes in general the quadratic
@@ -1263,7 +1293,7 @@ $\mathsf K(\lambda,x)$ is a bounded form; indeed, the sum component and the inte
 component of $\mathsf K(\lambda,x)$ are separately bounded forms.
 
 The concepts ``truncation'' and ``bounded'' can evidently be applied in the
-same sense also to linear forms in infinitely many variables.  A linear form
+same sense also to \emph{linear forms} in infinitely many variables.  A linear form
 \[
   L(x)=l_1x_1+l_2x_2+\cdots
 \]
@@ -1294,9 +1324,9 @@ then always
 \]
 
 \originalpage{177}%
-From now on, we consider only systems of values of the infinitely many
+\emph{From now on, we consider only systems of values of the infinitely many
 variables $x_1,x_2,\ldots,y_1,y_2,\ldots$, and so on, that satisfy condition
-\eqref{eq:44}.  If $a_1,a_2,\ldots$ is such a system of
+\eqref{eq:44}.}  If $a_1,a_2,\ldots$ is such a system of
 values, then, when $L(x)$ is a bounded linear form, the limit of its $n$th
 truncation $[L(a)]_n$ certainly exists as $n\to\infty$; we put
 \[
@@ -1373,7 +1403,7 @@ In particular, we conclude that a bounded quadratic form in infinitely many
 variables $x_1,x_2,\ldots$ always represents a continuous function of them.
 
 From the statements just proved we further infer the following fact.  If on
-both sides of a formula there stand a finite number of bounded quadratic or
+both sides of a formula there stand a \emph{finite number} of bounded quadratic or
 bilinear forms in infinitely many variables, and the equation or inequality
 represented by the formula is valid for all truncations of both sides, then
 it is valid in general for all systems of values of the infinitely many
@@ -1502,15 +1532,15 @@ Let
 be an arbitrary doubly indexed family of constants satisfying the relations
 \[
 \begin{aligned}
-  \sum_{q=1,2,\ldots}o_{pq}^{\,2}&=1,\\
-  \sum_{r=1,2,\ldots}o_{pr}o_{qr}&=0\quad(p\ne q),
+  \sum_{(q=1,2,\ldots)}o_{pq}^{\,2}&=1,\\
+  \sum_{(r=1,2,\ldots)}o_{pr}o_{qr}&=0\quad(p\ne q),
 \end{aligned}
 \]
 and
 \[
 \begin{aligned}
-  \sum_{p=1,2,\ldots}o_{pq}^{\,2}&=1,\\
-  \sum_{r=1,2,\ldots}o_{rp}o_{rq}&=0\quad(p\ne q).
+  \sum_{(p=1,2,\ldots)}o_{pq}^{\,2}&=1,\\
+  \sum_{(r=1,2,\ldots)}o_{rp}o_{rq}&=0\quad(p\ne q).
 \end{aligned}
 \]
 Then the formulas
@@ -1533,11 +1563,12 @@ and
 each define an orthogonal transformation; the latter transformation is the
 inverse of the former.  The expressions on the right are bounded linear forms
 in the infinitely many variables $x'_1,x'_2,\ldots$ and
-$x_1,x_2,\ldots$, respectively.
+$x_1,x_2,\ldots$, respectively.\translatornote{In the first sequence of variables, the original edition repeats
+$x'_1$ as its second term; this has been corrected to $x'_2$.}
 
 The bilinear form
 \[
-  O(x,x')=\sum_{p,q=1,2,\ldots}o_{pq}x_p x'_q
+  O(x,x')=\sum o_{pq}x_p x'_q
 \]
 shall be called the bilinear form belonging to the orthogonal transformation
 \eqref{eq:45}; as one readily sees from 
@@ -1550,9 +1581,9 @@ it is certainly a bounded form.  By \hyperref[lem:3]{Lemma 3} one has
 in particular,
 \[
 \begin{aligned}
-  \sum_{p=1,2,\ldots}
+  \sum_{(p)}
   \bigl(o_{p1}x'_1+o_{p2}x'_2+\cdots\bigr)^2&=(x',x'),\\
-  \sum_{p=1,2,\ldots}
+  \sum_{(p)}
   \bigl(o_{1p}x_1+o_{2p}x_2+\cdots\bigr)^2&=(x,x).
 \end{aligned}
 \]
@@ -1622,31 +1653,31 @@ We mention here the following fact, which is likewise easy to prove.
 \begin{lemma}\label{lem:5}
 If
 \[
-  Q(x)=\sum_{p,q=1,2,\ldots}c_{pq}x_p x_q
+  Q(x)=\sum_{(p,q=1,2,\ldots)}c_{pq}x_p x_q
 \]
 is a quadratic form such that
 \[
   Q(\mathord{\cdot},\mathord{\cdot})
   Q(\mathord{\cdot},\mathord{\cdot})
-  =\sum_{p,q=1,2,\ldots}c_{pq}^{\,2}
+  =\sum_{(p,q=1,2,\ldots)}c_{pq}^{\,2}
 \]
 converges to a finite limit, then this limit is an invariant under an
 orthogonal transformation of $Q(x)$; i.e. that limit agrees with
 \[
   Q'(\mathord{\cdot},\mathord{\cdot})
   Q'(\mathord{\cdot},\mathord{\cdot})
-  =\sum_{p,q=1,2,\ldots}{c'_{pq}}^{\,2},
+  =\sum_{(p,q=1,2,\ldots)}{c'_{pq}}^{\,2},
 \]
 where
 \[
-  Q'(x')=\sum_{p,q=1,2,\ldots}c'_{pq}x'_p x'_q
+  Q'(x')=\sum_{(p,q=1,2,\ldots)}c'_{pq}x'_p x'_q
 \]
 denotes the quadratic form obtained from $Q(x)$ by orthogonal
 transformation.
 \end{lemma}
 
 We now return to the theory developed above for the quadratic form $K(x)$,
-and assume that this quadratic form $K(x)$ is a bounded form.
+and assume that \emph{this quadratic form $K(x)$ is a bounded form}.
 
 If, as before,
 \[
@@ -1654,7 +1685,7 @@ If, as before,
 \]
 denotes the $n$th truncation of $K(x)$, then the maximum absolute value of
 $K_n(x)$ is equal to
-$1/\lvert\lambda_1^{(n)}\rvert$, where $\lambda_1^{(n)}$ denotes the
+$\frac{1}{\lvert\lambda_1^{(n)}\rvert}$, where $\lambda_1^{(n)}$ denotes the
 eigenvalue of smallest absolute value among the $n$ eigenvalues of $K_n(x)$.  Since $K(x)$ is to
 be a bounded form, there is a positive constant $M$ such that, for all $n$
 and every system of values of the variables,
@@ -1674,10 +1705,10 @@ positive quantity different from zero, and thus $\lambda=0$ certainly does
 not belong to the spectrum of $K(x)$.  Conversely, take a quadratic form
 $K(x)$\originalpage{183} and suppose that $\lambda=0$ does not belong to its
 spectrum.  Then, from some $n$ onward, all eigenvalues
-$\lambda_p^{(n)}$ of its truncations $K_n(x)$ must remain, in absolute
+$\lambda_h^{(n)}$ of its truncations $K_n(x)$ must remain, in absolute
 value, above a positive bound $m$ different from zero.  It follows in turn
-that the maxima $1/\lvert\lambda_1^{(n)}\rvert$ of the absolute values of the
-truncations $K_n(x)$ must remain below the bound $1/m$; i.e. the form $K(x)$
+that the maxima $\frac{1}{\lvert\lambda_1^{(n)}\rvert}$ of the absolute values of the
+truncations $K_n(x)$ must remain below the bound $\frac{1}{m}$; i.e. the form $K(x)$
 is necessarily bounded.
 
 Thus the assumption just made, and retained throughout what follows, that
@@ -1706,7 +1737,7 @@ immediately gives
 \begin{equation}
 \tag{48}\label{eq:48}
   \mathsf K_n(\lambda;x,y)
-  =\frac{1}{1-\lambda/\alpha}
+  =\frac{1}{1-\frac{\lambda}{\alpha}}
    \mathsf K_n^*\!\left(\frac{\lambda}{\lambda-\alpha};x,y\right).
 \end{equation}
 
@@ -1723,9 +1754,9 @@ there results the equation, valid for every truncation,
 \begin{equation}
 \tag{49}\label{eq:49}
   \mathop{L}\limits_{h=\infty}
-  \mathsf K_{m_h}^*(\lambda^*;x)
-  =\sum_{(p)}\frac{E_p^*}{1-\lambda^*/\lambda_p^*}
-   +\int_{(s^*)}\frac{d\sigma^*(\mu^*)}{1-\lambda^*/\mu^*},
+  \mathsf K_{m_h}^*(\lambda^*,x)
+  =\sum_{(p)}\frac{E_p^*}{1-\frac{\lambda^*}{\lambda_p^*}}
+   +\int_{(s^*)}\frac{d\sigma^*(\mu^*)}{1-\frac{\lambda^*}{\mu^*}},
 \end{equation}
 \originalpage{184}and likewise
 \[
@@ -1743,19 +1774,19 @@ In \eqref{eq:49} put
 where
 \[
 \begin{aligned}
-  \frac{1}{1-\lambda^*/\lambda_p^*}
-  &=\frac{1-\lambda/\alpha}{1-\lambda/\lambda_p},\\
-  \frac{1}{1-\lambda^*/\mu^*}
-  &=\frac{1-\lambda/\alpha}{1-\lambda/\mu}.
+  \frac{1}{1-\frac{\lambda^*}{\lambda_p^*}}
+  &=\frac{1-\frac{\lambda}{\alpha}}{1-\frac{\lambda}{\lambda_p}},\\
+  \frac{1}{1-\frac{\lambda^*}{\mu^*}}
+  &=\frac{1-\frac{\lambda}{\alpha}}{1-\frac{\lambda}{\mu}}.
 \end{aligned}
 \]
 If $s$ denotes the set of points $\mu$ corresponding to the set $s^*$ of
 points $\mu^*$, then, in view of \eqref{eq:48}, we obtain the equation valid
 for every truncation
 \[
-  \mathop{L}\limits_{h=\infty}\mathsf K_{m_h}(\lambda;x)
-  =\sum_{(p,\infty)}\frac{E_p}{1-\lambda/\lambda_p}
-   +\int_{(s)}\frac{d\sigma(\mu)}{1-\lambda/\mu}.
+  \mathop{L}\limits_{h=\infty}\mathsf K_{m_h}(\lambda,x)
+  =\sum_{(p,\infty)}\frac{E_p}{1-\frac{\lambda}{\lambda_p}}
+   +\int_{(s)}\frac{d\sigma(\mu)}{1-\frac{\lambda}{\mu}}.
 \]
 Here the $\lambda_p$ are to be called the eigenvalues,
 $E_p=E_p^*$ the corresponding eigenforms, $s$ the interval spectrum, and
@@ -1773,6 +1804,7 @@ $K(x)$ does not have $\lambda=\infty$ as a condensation value.  Indeed, it
 then follows from the definition of $K^*(x)$ that $\lambda^*=1$ is not a
 condensation value, and therefore also not an eigenvalue, of $K^*$; hence
 $\lambda=\infty$ is certainly not an eigenvalue of $K(x)$.
+
 If $K(x,y)$ remains in absolute value below the finite bound $M$ for all
 variables $x$, then from \eqref{eq:2} and \hyperref[lem:2]{Lemma 2} we infer
 that, for every $m$,
@@ -1831,7 +1863,7 @@ From \eqref{eq:51} we conclude that the difference
 \mathsf K(\lambda;x,y)-\bigl\{(x,y)+\lambda K(x,y)+\lambda^2KK(x,y)+\cdots
   {}+\lambda^nKK\cdots K(x,y)\bigr\}
 \end{equation}
-is a form for which, when $\lvert\lambda\rvert<1/M$, the absolute value of
+is a form for which, when $\lvert\lambda\rvert<\frac{1}{M}$, the absolute value of
 every truncation remains below
 \[
   \frac{\lvert\lambda M\rvert^{n+1}}{1-\lvert\lambda M\rvert}.
@@ -1847,7 +1879,7 @@ If we convolve expression \eqref{eq:52} with $K(x,y)$,
 \end{aligned}
 \end{equation}
 \originalpage{186}%
-remains in absolute value, in the same sense, below
+does not exceed, in absolute value and in the same sense,
 \[
   M\frac{\lvert\lambda M\rvert^{n+1}}
           {1-\lvert\lambda M\rvert}.
@@ -1863,7 +1895,6 @@ and this expression therefore remains in absolute value below
   \frac{2\lvert\lambda M\rvert^{n+2}}
        {1-\lvert\lambda M\rvert}.
 \]
-
 Since this quantity tends to zero as $n\to\infty$, we have thereby proved
 the validity of the equation
 \begin{equation}
@@ -1872,7 +1903,7 @@ the validity of the equation
   -\lambda K(x,\mathord{\cdot})\mathsf K(\lambda;\mathord{\cdot},y)
   =(x,y)
 \end{equation}
-for $\lvert\lambda\rvert<1/M$ and for every truncation, and consequently,
+for $\lvert\lambda\rvert<\frac{1}{M}$ and for every truncation, and consequently,
 by a remark made above (\hyperref[origpage:178]{p.~178}), also for arbitrary
 values of the infinitely many variables.
 
@@ -1883,8 +1914,8 @@ We arrived above at the equation
   =(x,y)+\lambda K(x,y)+\lambda^2KK(x,y)+\cdots
 \end{equation}
 and recognized its validity for every truncation and for
-$\lvert\lambda\rvert<1/M$.  From this circumstance in turn we conclude that,
-for arbitrary values of the variables and $\lvert\lambda\rvert<1/M$, every
+$\lvert\lambda\rvert<\frac{1}{M}$.  From this circumstance in turn we conclude that,
+for arbitrary values of the variables and $\lvert\lambda\rvert<\frac{1}{M}$, every
 truncation of
 \begin{equation}
 \tag{56}\label{eq:56}
@@ -1903,14 +1934,14 @@ variables, remain in absolute value less than or equal to the quantity
 \eqref{eq:57}.  Letting $n$ increase without limit, we conclude that equation
 \eqref{eq:55} is valid for arbitrary values of the infinitely many variables
 $x_1,x_2,\ldots$ and $y_1,y_2,\ldots$, and for
-$\lvert\lambda\rvert<1/M$.
+$\lvert\lambda\rvert<\frac{1}{M}$.
 
 \originalpage{187}%
 The equation
 \[
   \mathsf K(\lambda,x)
-  =\sum_{(p,\infty)}\frac{E_p}{1-\lambda/\lambda_p}
-   +\int_{(s)}\frac{d\sigma(\mu)}{1-\lambda/\mu}
+  =\sum_{(p,\infty)}\frac{E_p}{1-\frac{\lambda}{\lambda_p}}
+   +\int_{(s)}\frac{d\sigma(\mu)}{1-\frac{\lambda}{\mu}}
 \]
 was recognized above---as was \eqref{eq:50}---only as being valid in the
 sense that the same truncations are understood to be taken on both sides.
@@ -1935,18 +1966,18 @@ lies below a finite bound independent of $n$ and $P$.  We put
 where $\varepsilon(n,P)$ is a quantity which, for fixed $n$, tends to zero as
 $P\to\infty$.  Since, for fixed $\lambda$, the quantities
 \[
-  \left\lvert\frac{1}{1-\lambda/\lambda_p}\right\rvert
+  \left\lvert\frac{1}{1-\frac{\lambda}{\lambda_p}}\right\rvert
 \]
 all possess a finite upper bound $G$, the quantity $\eta(n,P)$ defined by
 \[
   \sum_{(p=P+1,P+2,\ldots)}
-  \frac{[E_p(a)]_n}{1-\lambda/\lambda_p}=\eta(n,P)
+  \frac{[E_p(a)]_n}{1-\frac{\lambda}{\lambda_p}}=\eta(n,P)
 \]
 likewise tends to zero as $P\to\infty$ for fixed $n$.
 
 On the other hand,
 \[
-  \sum_{(p=1,\ldots,P)}\frac{E_p}{1-\lambda/\lambda_p}
+  \sum_{(p=1,\ldots,P)}\frac{E_p}{1-\frac{\lambda}{\lambda_p}}
 \]
 is a bounded form, and indeed one for which the absolute values of all its
 values remain below a bound $G'$ independent of $P$.  It follows from our
@@ -1955,9 +1986,9 @@ earlier considerations\originalpage{188}
 \[
 \begin{gathered}
   \sum_{(p=1,\ldots,P)}
-    \frac{[E_p(a)]_m}{1-\lambda/\lambda_p}
+    \frac{[E_p(a)]_m}{1-\frac{\lambda}{\lambda_p}}
   -\sum_{(p=1,\ldots,P)}
-    \frac{[E_p(a)]_n}{1-\lambda/\lambda_p}
+    \frac{[E_p(a)]_n}{1-\frac{\lambda}{\lambda_p}}
     =(G)\sqrt{a_{n+1}^2+a_{n+2}^2+\cdots+a_m^2},\\
     (m>n),
 \end{gathered}
@@ -1969,9 +2000,9 @@ From the last two equations we obtain
 \[
 \begin{aligned}
   \sum_{(p=1,\ldots,P)}
-    \frac{[E_p(a)]_m}{1-\lambda/\lambda_p}
+    \frac{[E_p(a)]_m}{1-\frac{\lambda}{\lambda_p}}
   ={}&\sum_{(p=1,2,\ldots)}
-    \frac{[E_p(a)]_n}{1-\lambda/\lambda_p}
+    \frac{[E_p(a)]_n}{1-\frac{\lambda}{\lambda_p}}
     +(G)\sqrt{a_{n+1}^2+a_{n+2}^2+\cdots+a_m^2}\\
   &\quad+\eta(n,P).
 \end{aligned}
@@ -1979,17 +2010,17 @@ From the last two equations we obtain
 If here we first let $m\to\infty$, then $P\to\infty$, and finally
 $n\to\infty$, we obtain
 \[
-  \sum_{(p=1,2,\ldots)}\frac{E_p(a)}{1-\lambda/\lambda_p}
+  \sum_{(p=1,2,\ldots)}\frac{E_p(a)}{1-\frac{\lambda}{\lambda_p}}
   =\mathop{L}\limits_{n=\infty}
    \sum_{(p=1,2,\ldots)}
-   \frac{[E_p(a)]_n}{1-\lambda/\lambda_p}.
+   \frac{[E_p(a)]_n}{1-\frac{\lambda}{\lambda_p}}.
 \]
 
-On the other hand, we apply to the bilinear form $\sigma(\mu;x,y)$ the same
+On the other hand, we apply to the bilinear form $\sigma(\lambda;x,y)$ the same
 argument given above (\hyperref[origpage:178]{p.~178}) to prove the
 convergence of $A(a,b)$.  Since, in view of \eqref{eq:31},
 \[
-  [\sigma(\mu;x,y)]_n\le1,
+  [\sigma(\mu;x,y)]\le1,
 \]
 and hence, for every $\mu$ and arbitrary $x_1,x_2,\ldots$ and
 $y_1,y_2,\ldots$,
@@ -2002,9 +2033,9 @@ system of values of the infinitely many variables $x_1,x_2,\ldots$ and
 $y_1,y_2,\ldots$, the bilinear form $\sigma(\mu;x,y)$ represents a continuous
 function of $\mu$, and it follows in turn that
 \[
-  \int_{(s)}\frac{d\sigma(\mu)}{1-\lambda/\mu}
+  \int_{(s)}\frac{d\sigma(\mu)}{1-\frac{\lambda}{\mu}}
   =\mathop{L}\limits_{n=\infty}
-   \left[\int_{(s)}\frac{d\sigma(\mu)}{1-\lambda/\mu}\right]_n.
+   \left[\int_{(s)}\frac{d\sigma(\mu)}{1-\frac{\lambda}{\mu}}\right]_n.
 \]
 The last two limit equations prove our assertion, i.e. extend the validity of
 the partial-fraction representation of $\mathsf K(\lambda;x)$ to arbitrary values of
@@ -2012,12 +2043,12 @@ the infinitely many variables.
 
 The partial-fraction representation of $\mathsf K(\lambda;x)$ just proved to hold in
 general shows at the same time that the value of the resolvent
-\originalpage{189}$\mathsf K(\lambda;x)$, for any system of the infinitely
+\originalpage{189}$\mathsf K(\lambda,x)$, for any system of the infinitely
 many variables $x_1,x_2,\ldots$, is a regular analytic function of $\lambda$
 outside the spectrum.
 
 If, in $\mathsf K(\lambda;x,y)$, we substitute generally for $x_p$ the expression
-$\partial K(x,y)/\partial y_p$, there results the convolution
+$\frac{\partial K(x,y)}{\partial y_p}$, there results the convolution
 \[
   K(x,\mathord{\cdot})\mathsf K(\lambda;\mathord{\cdot},y),
 \]
@@ -2060,8 +2091,8 @@ partial-fraction representation
 \begin{equation}
 \tag{60}\label{eq:60}
   \mathsf K(\lambda,x)
-  =\sum_{(p,\infty)}\frac{E_p}{1-\lambda/\lambda_p}
-   +\int_{(s)}\frac{d\sigma(\mu)}{1-\lambda/\mu}.
+  =\sum_{(p,\infty)}\frac{E_p}{1-\frac{\lambda}{\lambda_p}}
+   +\int_{(s)}\frac{d\sigma(\mu)}{1-\frac{\lambda}{\mu}}.
 \end{equation}
 Here the sum is to be \originalpage{190}extended over the entire point
 spectrum of $K$, i.e. over all eigenvalues, possibly including the eigenvalue
@@ -2086,7 +2117,6 @@ In particular, the equations
        +\int_{(s)}\frac{d\sigma(\mu)}{\mu}
 \end{equation}
 hold.
-
 The resolvent $\mathsf K(\lambda,x)$ is connected with $K(x)$ by the relation
 \begin{equation}
 \tag{63}\label{eq:63}
@@ -2309,12 +2339,14 @@ It therefore follows from \eqref{eq:71}, \eqref{eq:72}, and
   E_p(x,\mathord{\cdot})\mathsf K(\lambda;y,\mathord{\cdot})
   =\frac{\lambda_p}{\lambda_p-\lambda}E_p(x,y).
 \end{equation}
+
 If in this equation we again put $\lambda=\lambda_p+i\nu'$, then
 multiplication by $\lambda_p-\lambda$ and application of \eqref{eq:68} give
 \begin{equation}
 \tag{74}\label{eq:74}
   E_p(x,\mathord{\cdot})E_p(\mathord{\cdot},y)=E_p(x,y).
 \end{equation}
+
 If, however, in \eqref{eq:73} we first replace $p$ by an index $q$ different
 from $p$ and then proceed in the same way, we obtain
 \begin{equation}
@@ -2333,9 +2365,11 @@ $\lambda$,
 \begin{equation}
 \tag{76}\label{eq:76}
   E_p(x,\mathord{\cdot})
-  \int_{(s)}\frac{d\sigma(\mu;\mathord{\cdot},y)}{1-\lambda/\mu}=0;
+  \int_{(s)}\frac{d\sigma(\mu;\mathord{\cdot},y)}{1-\frac{\lambda}{\mu}}=0;
 \end{equation}
 the same equation also holds, when applicable, for the eigenform $E_\infty$.
+
+\sourcedivider
 
 In the discussion that follows, by an \textbf{elementary form} we understand in
 general a bounded quadratic form $E$ whose point spectrum in the finite plane
@@ -2403,7 +2437,6 @@ Then \eqref{eq:77} gives
   L_1(\mathord{\cdot})L_1(\mathord{\cdot})&=1.
 \end{aligned}
 \]
-
 Consequently, if we form
 \begin{equation}
 \tag{78}\label{eq:78}
@@ -2465,6 +2498,8 @@ form satisfies relation \eqref{eq:77}.
 Moreover, among elementary forms, only $(x,x)$ has no eigenvalue at
 $\lambda=\infty$.
 
+\sourcedivider
+
 We now apply the preceding results to the eigenforms of the quadratic form
 $K(x)$.  If we regard all the eigenforms $E_p$, or $E_p,E_\infty$, of $K(x)$,
 which are elementary forms by \eqref{eq:74}, as represented by sums of
@@ -2478,10 +2513,7 @@ First form
 \]
 it satisfies relation \eqref{eq:77} and is therefore an elementary form in
 the variables $x_1,x_2,\ldots$.  If we put it in the form
-\[
-  \xi_1^2+\xi_2^2+\cdots,
-\]
-where $\xi_1,\xi_2,\ldots$ likewise denote an orthogonal system of linear
+$\xi_1^2+\xi_2^2+\cdots$, where $\xi_1,\xi_2,\ldots$ likewise denote an orthogonal system of linear
 forms which are also orthogonal to $x'_1,x'_2,\ldots$, then
 \[
   (x,x)={x'_1}^{\,2}+{x'_2}^{\,2}+\cdots+\xi_1^2+\xi_2^2+\cdots,
@@ -2493,12 +2525,10 @@ $x_1,x_2,\ldots$.
 Since equation \eqref{eq:76} certainly holds for all values of $\lambda$ in
 a sufficiently small neighborhood of $\lambda=0$, and since every continuous
 function $w(\mu)$ on the interval $s$, which does not contain $0$, can be
-uniformly approximated by linear aggregates of the functions\translatornote{The original edition prints $1-\lambda/\mu$ at this point; equation
+uniformly approximated by linear aggregates of the functions\translatornote{The original edition prints $1-\frac{\lambda}{\mu}$ at this point; equation
 \eqref{eq:76} and the ensuing approximation argument require the reciprocal
 shown here.}
-\[
-  \frac{1}{1-\lambda/\mu},
-\]
+$\frac{1}{1-\frac{\lambda}{\mu}}$,
 we conclude that, for every continuous function $w(\mu)$,
 \[
   E_p(x,\mathord{\cdot})
@@ -2509,7 +2539,6 @@ and consequently, for every $\mu$,
 \tag{80}\label{eq:80}
   E_p(x,\mathord{\cdot})\sigma(\mu;\mathord{\cdot},y)=0.
 \end{equation}
-
 If in this equation we imagine the variables
 $x'_1,x'_2,\ldots,\xi_1,\xi_2,\ldots$ introduced in place of
 $x_1,x_2,\ldots$, then \eqref{eq:80}, in view of the covariance of
@@ -2520,8 +2549,8 @@ variables $x'_1,x'_2,\ldots$; we denote it by $\zeta(\mu;\xi)$.  Formula
 \begin{equation}
 \tag{81}\label{eq:81}
   \mathsf K(\lambda,x)
-  =\sum_{(k=1,2,\ldots)}\frac{{x'_k}^{\,2}}{1-k_k\lambda}
-   +\int_{(s)}\frac{d\zeta(\mu;\xi)}{1-\lambda/\mu},
+  =\sum_{(h=1,2,\ldots)}\frac{{x'_h}^{\,2}}{1-k_h\lambda}
+   +\int_{(s)}\frac{d\zeta(\mu;\xi)}{1-\frac{\lambda}{\mu}},
 \end{equation}
 where $k_1,k_2,\ldots$ denote the corresponding reciprocal eigenvalues,
 after they have been arranged in a simply infinite sequence.
@@ -2532,30 +2561,29 @@ we substitute in \eqref{eq:70} \originalpage{197}the expression
 \[
 \begin{aligned}
   &(\lambda-\mu)
-  \int_{(s)}\frac{d\zeta(\rho;\xi,\mathord{\cdot})}{1-\lambda/\rho}
-  \int_{(s)}\frac{d\zeta(\rho;\eta,\mathord{\cdot})}{1-\mu/\rho}\\
+  \int_{(s)}\frac{d\zeta(\rho;\xi,\mathord{\cdot})}{1-\frac{\lambda}{\rho}}
+  \int_s\frac{d\zeta(\rho;\eta,\mathord{\cdot})}{1-\frac{\mu}{\rho}}\\
   &\qquad
-  =\lambda\int_{(s)}\frac{d\zeta(\rho;\xi,\eta)}{1-\lambda/\rho}
-   -\mu\int_{(s)}\frac{d\zeta(\rho;\xi,\eta)}{1-\mu/\rho}.
+  =\lambda\int_{(s)}\frac{d\zeta(\rho;\xi,\eta)}{1-\frac{\lambda}{\rho}}
+   -\mu\int_{(s)}\frac{d\zeta(\rho;\xi,\eta)}{1-\frac{\mu}{\rho}}.
 \end{aligned}
 \]
 In view of the identity
 \[
   \frac{
-    \dfrac{\lambda}{1-\lambda/\rho}
-    -\dfrac{\mu}{1-\mu/\rho}
+    \dfrac{\lambda}{1-\frac{\lambda}{\rho}}
+    -\dfrac{\mu}{1-\frac{\mu}{\rho}}
   }{\lambda-\mu}
-  =\frac{1}{1-\lambda/\rho}\,\frac{1}{1-\mu/\rho},
+  =\frac{1}{1-\frac{\lambda}{\rho}}\,\frac{1}{1-\frac{\mu}{\rho}},
 \]
 it follows that
 \[
-  \int_{(s)}\frac{d\zeta(\rho;\xi,\mathord{\cdot})}{1-\lambda/\rho}
-   \int_{(s)}\frac{d\zeta(\rho;\eta,\mathord{\cdot})}{1-\mu/\rho}
+  \int_{(s)}\frac{d\zeta(\rho;\xi,\mathord{\cdot})}{1-\frac{\lambda}{\rho}}
+   \int_{(s)}\frac{d\zeta(\rho;\eta,\mathord{\cdot})}{1-\frac{\mu}{\rho}}
    =\int_{(s)}
-    \frac{1}{1-\lambda/\rho}\,\frac{1}{1-\mu/\rho}
+    \frac{1}{1-\frac{\lambda}{\rho}}\,\frac{1}{1-\frac{\mu}{\rho}}
     \,d\zeta(\rho;\xi,\eta).
 \]
-
 Since this equation is to hold for all values of $\lambda,\mu$, we conclude,
 as above, that for arbitrary continuous functions $u(\rho),v(\rho)$,
 \[
@@ -2569,6 +2597,7 @@ For $u(\rho)=v(\rho)$ and $\xi=\eta$, this relation takes the form
   =\int_{(s)}u(\rho)\,d\zeta(\rho;\xi,\mathord{\cdot})
    \int_{(s)}u(\rho)\,d\zeta(\rho;\xi,\mathord{\cdot}).
 \]
+
 Furthermore, \eqref{eq:81} with $\lambda=0$ gives
 \[
   (\xi,\xi)=\int_{(s)}d\zeta(\mu;\xi).
@@ -2586,9 +2615,7 @@ representation \eqref{eq:62}.  For the mode of reasoning just indicated,
 starting from the properties of the spectral form,
 \originalpage{198}shows that the resolvent is represented by \eqref{eq:60},
 and hence, because of its unique determination, that
-\[
-  \int_{(s)}\frac{d\sigma(\mu)}{1-\lambda/\mu}
-\]
+$\int_{(s)}\frac{d\sigma(\mu)}{1-\frac{\lambda}{\mu}}$
 is uniquely determined for every $\lambda$, and therefore so is the spectral
 form itself.
 
@@ -2623,7 +2650,6 @@ $\lambda_p-\lambda$ and taking the limit $\nu'\to0$, it follows from
   E_p(x,y)-\lambda_pK(x,\mathord{\cdot})
   E_p(\mathord{\cdot},y)=0.
 \]
-
 If we represent $E_p$ as a sum of squares of an orthogonal system,
 \[
   E_p=\sum_{(h)}\bigl(L_{ph}(x)\bigr)^2,
@@ -2659,7 +2685,6 @@ $l$; the latter relation then takes the form
 \[
   \lambda\int_{(s)}\frac{d\sigma(\mu;\xi,l)}{\mu}=(\xi,l).
 \]
-
 From this we subtract the relation
 \[
   \int_{(s)}d\sigma(\mu;\xi,l)=(\xi,l)
@@ -2670,10 +2695,7 @@ and obtain
   d\sigma(\mu;\xi,l)=0,
 \]
 which would likewise be satisfied identically in $\xi_1,\xi_2,\ldots$.
-Taking
-\[
-  u(\mu)=1-\frac{\lambda}{\mu}
-\]
+Taking $u(\mu)=1-\frac{\lambda}{\mu}$
 in \eqref{eq:82}, we infer that
 \[
   \int_{(s)}\left(1-\frac{\lambda}{\mu}\right)^2
@@ -2703,10 +2725,12 @@ is solvable if and only if $\lambda=\infty$ is an eigenvalue of $K$.  If
 $\lambda=\infty$ is not an eigenvalue, and this equation is therefore not
 solvable, the quadratic form shall be called \textbf{closed}.
 
+\sourcedivider
+
 \originalpage{200}%
-In the remainder of this \hyperref[sec:XI]{Section XI} we shall concern
+\emph{In the remainder of this \hyperref[sec:XI]{Section XI} we shall concern
 ourselves in greater detail with two particular cases of
-\hyperref[thm:III]{Theorem III}.
+\hyperref[thm:III]{Theorem III}.}
 
 We call a function $F(x_1,x_2,\ldots)$ of infinitely many variables
 $x_1,x_2,\ldots$ \textbf{completely continuous} at a fixed system of their
@@ -2946,7 +2970,7 @@ squares, then, because
   \left(\frac{\partial K(x,y)}{\partial y_1}\right)^2
   +\left(\frac{\partial K(x,y)}{\partial y_2}\right)^2+\cdots,\\
   \left(\frac{\partial K(x,y)}{\partial y_p}\right)^2
-  &\le k_{p1}^2+k_{p2}^2+\cdots.
+  &\le k_{p1}^2+k_{p2}^2+\cdots,
 \end{aligned}
 \]
 we necessarily have\originalpage{204}
@@ -2954,21 +2978,20 @@ we necessarily have\originalpage{204}
   \lvert K(x)\rvert
   \le\sqrt{\sum_{(p,q)}k_{pq}^{\,2}}.
 \]
-
 Applying this fact to the quadratic form
 \[
-  K(x)-K_n(x)=\sum_{(p,q)}^{(n)}k_{pq}x_p x_q,
+  K(x)-K_n(x)=\sideset{}{^{(n)}}{\sum}_{(p,q)}k_{pq}x_p x_q,
 \]
 where on the right $(p,q)$ runs through all pairs of integral values except
 those for which both $p\le n$ and $q\le n$, we find
 \[
   \lvert K(x)-K_n(x)\rvert
-  \le\sqrt{\sum_{(p,q)}^{(n)}k_{pq}^{\,2}}.
+  \le\sqrt{\sideset{}{^{(n)}}{\sum}_{(p,q)}k_{pq}^{\,2}}.
 \]
 Since
 \[
   \mathop{L}\limits_{n=\infty}
-  \sqrt{\sum_{(p,q)}^{(n)}k_{pq}^{\,2}}=0,
+  \sqrt{\sideset{}{^{(n)}}{\sum}_{(p,q)}k_{pq}^{\,2}}=0,
 \]
 the required complete continuity of $K(x)$ follows.
 
@@ -3062,24 +3085,24 @@ A quadratic form $K$ satisfying one of the assumptions made in
 transformation \eqref{eq:83}, into a sum of squares.
 \end{theorem}
 
-The counterpart to the case treated in \hyperref[thm:V]{Theorems V}--
+\emph{The counterpart to the case treated in \hyperref[thm:V]{Theorems V}--
 \hyperref[thm:VII]{VII} is the assumption that $K$ has no point spectrum,
-but only an interval spectrum. In order to consider only the simplest, yet
+but only an interval spectrum.} In order to consider only the simplest, yet
 typical, case, we further make the assumptions
 \originalpage{206}%
-that the interval spectrum $(s)$ consists of a finite number of intervals,
+that the interval spectrum $s$ consists of a finite number of intervals,
 that the coefficients of the spectral form $\sigma(\mu,x)$ are continuously
 differentiable with respect to $\mu$, and finally, when
 \[
   \frac{d\sigma(\mu,x)}{d\mu}=\psi(\mu,x)
-  =\sum_{p,q=1,2,\ldots}\psi_{pq}(\mu)x_px_q,
+  =\sum_{(p,q=1,2,\ldots)}\psi_{pq}(\mu)x_px_q,
 \]
-that $\psi_{11}(\mu)$ is nowhere zero within $(s)$ and, on putting, for
+that $\psi_{11}(\mu)$ is nowhere zero within $s$ and, on putting, for
 brevity,
 \[
   \psi_1(\mu)=\frac{\psi_{11}(\mu)}{\sqrt{\psi_{11}(\mu)}},
   \qquad
-  \psi_2(\mu)=\frac{\psi_{12}(\mu)}{\sqrt{\psi_{11}(\mu)}},\ldots,
+  \psi_2=\frac{\psi_{12}(\mu)}{\sqrt{\psi_{11}(\mu)}},\ldots,
 \]
 the functions $\psi_1(\mu),\psi_2(\mu),\ldots$ are linearly independent in
 the following sense: no nontrivial linear relation among the integrals
@@ -3102,14 +3125,14 @@ and replace $u(\mu)$ by
 we obtain
 \begin{equation}
   \int_{(s)}\bigl(u(\mu)\bigr)^2\,d\mu
-  =\sum_{p=1,2,\ldots}
+  =\sum_{(p=1,2,\ldots)}
   \left\{\int_{(s)}u(\mu)\psi_p(\mu)\,d\mu\right\}^{\!2}.
   \tag{85}\label{eq:85}
 \end{equation}
 Consequently, for arbitrary functions $u(\mu)$ and $v(\mu)$,
 \begin{equation}
   \int_{(s)}u(\mu)v(\mu)\,d\mu
-  =\sum_{p=1}^{\infty}
+  =\sum_{(p=1,2,\ldots)}
   \int_{(s)}u(\mu)\psi_p(\mu)\,d\mu
   \int_{(s)}v(\mu)\psi_p(\mu)\,d\mu.
   \tag{86}\label{eq:86}
@@ -3121,7 +3144,7 @@ For
 we thus obtain
 \begin{equation}
   \int_{(s)}u(\mu)\psi_q(\mu)\,d\mu
-  =\sum_{p=1}^{\infty}
+  =\sum_{(p=1,2,\ldots)}
   \int_{(s)}\psi_p(\mu)\psi_q(\mu)\,d\mu
   \int_{(s)}\psi_p(\mu)u(\mu)\,d\mu.
   \tag{87}\label{eq:87}
@@ -3147,7 +3170,6 @@ or
   \leq \psi(\mu,\xi).
   \tag{89}\label{eq:89}
 \end{equation}
-
 On the other hand, by \eqref{eq:88},
 \[
   \int_{(s)}
@@ -3166,26 +3188,25 @@ it follows that
     -\bigl(\psi_1\xi_1+\psi_2\xi_2+\cdots\bigr)^2
   \right\}\,d\mu=0.
 \]
-
 But the expression under the integral sign is nowhere negative, by
 \eqref{eq:89}; hence
 \[
   \psi(\mu,\xi)
-  =\bigl(\psi_1(\mu)\xi_1+\psi_2(\mu)\xi_2+\cdots\bigr)^2.
+  =\bigl(\psi_1\xi_1+\psi_2\xi_2+\cdots\bigr)^2.
 \]
 
-Thus, under the assumptions made, the characteristic property of the
+Thus, under the assumptions made, \emph{the characteristic property of the
 spectral form $\sigma(\mu,\xi)$ consists in the fact that its derivative with
 respect to $\mu$ is the square of a linear form whose coefficients satisfy
-the orthogonality relations \eqref{eq:85} and \eqref{eq:88}. Conversely,
+the orthogonality relations \eqref{eq:85} and \eqref{eq:88}}. Conversely,
 since a form of this kind satisfies all the characteristic properties of a
-spectral form, it is now easy to construct a quadratic form $K$ having any
-prescribed interval spectrum $(s)$: we choose a complete orthogonal system of functions
-$\psi_1(\mu),\psi_2(\mu),\ldots$ satisfying the relations \eqref{eq:85} and
+spectral form, it is now easy to construct a quadratic form $K$ whose
+spectrum consists of a number of prescribed intervals: we choose a complete orthogonal system of functions
+$\psi_1,\psi_2,\ldots$ satisfying the relations \eqref{eq:85} and
 \eqref{eq:88}---which can easily be done---and put
 \[
   K(\xi)=\int_{(s)}
-  \frac{\bigl(\psi_1(\mu)\xi_1+\psi_2(\mu)\xi_2+\cdots\bigr)^2}{\mu}
+  \frac{\bigl(\psi_1\xi_1+\psi_2\xi_2+\cdots\bigr)^2}{\mu}
   \,d\mu.
 \]
 
@@ -3205,7 +3226,7 @@ Here
   \psi_p(\mu)=\sqrt{\frac{2}{\pi}}\,
   \frac{\cos t}{\sqrt{\sin t}}\sin pt,
 \]
-where $t$ denotes the value of $\arccos(1/\mu)$ lying between $0$ and $\pi$.
+where $t$ denotes the value of $\arccos\frac{1}{\mu}$ lying between $0$ and $\pi$.
 Direct calculation then verifies
 \begin{gather*}
   \int_{\substack{(-\infty\cdots-1)\\(+1\cdots+\infty)}}
@@ -3216,7 +3237,6 @@ Direct calculation then verifies
   \frac{\bigl(\psi_1(\mu)x_1+\psi_2(\mu)x_2+\cdots\bigr)^2}{\mu}
   \,d\mu.
 \end{gather*}
-
 In confirmation of \hyperref[thm:IV]{Theorem IV}, we note that the equations
 \[
 \begin{array}{@{}>{\displaystyle}r@{\;}c@{\;}>{\displaystyle}l@{}}
@@ -3260,8 +3280,8 @@ The two forms \eqref{eq:90} and \eqref{eq:91} can be transformed into one
 another by an orthogonal substitution, as is immediately seen from their
 spectral forms.
 
-If we drop the assumption of linear independence made
-above, the derivative of the spectral form is not the square of a single
+If we drop the assumption made above that the functions
+$\psi_1(\mu),\psi_2(\mu),\ldots$ are linearly independent, the derivative of the spectral form is not the square of a single
 linear form, but rather a sum of squares of linear forms of the corresponding kind.
 
 \section*{XII. Simultaneous System of Quadratic Forms,
@@ -3322,7 +3342,6 @@ find
   K(x)=k_1{x'_1}^{2}+k_2{x'_2}^{2}+\cdots,
 \]
 where $k_1,k_2,\ldots$ are all positive quantities converging to zero.
-
 We further denote by $V'(x')$ the quadratic form in the variables
 $x'_1,x'_2,\ldots$ which arises from $V(x)$ through that orthogonal
 transformation, and finally by $V'(\sqrt{k}\,\xi)$ the quadratic form in the
@@ -3337,16 +3356,12 @@ $E_1(x')$ and $E_2(x')$; as such, they satisfy the inequalities
 \[
   E_1(x')\leq(x',x'),\qquad E_2(x')\leq(x',x').
 \]
-
 Substituting $\sqrt{k_1}\xi_1,\sqrt{k_2}\xi_2,\ldots$ again for
 $x'_1,x'_2,\ldots$, these inequalities become
-\[
-  E_1(\sqrt{k}\,\xi)\leq k_1\xi_1^2+k_2\xi_2^2+\cdots,
-\]
-\[
+\begin{gather*}
+  E_1(\sqrt{k}\,\xi)\leq k_1\xi_1^2+k_2\xi_2^2+\cdots,\\
   E_2(\sqrt{k}\,\xi)\leq k_1\xi_1^2+k_2\xi_2^2+\cdots.
-\]
-
+\end{gather*}
 If these elementary forms were not completely continuous in the variables
 $\xi_1,\xi_2,\ldots$, there would have to exist systems of values
 $\alpha_1^{(n)},\alpha_2^{(n)},\ldots$ for which
@@ -3379,7 +3394,6 @@ $V'(\sqrt{k}\,\xi)$ assumes the form
 \]
 where $\varkappa_1,\varkappa_2,\ldots$ are certain real quantities
 converging to zero.
-
 Let the linear forms in $x'_1,x'_2,\ldots$ which arise
 from the forms $\xi'_p(\xi)$ when
 $\sqrt{k_1}x'_1,\sqrt{k_2}x'_2,\ldots$ are substituted for
@@ -3408,14 +3422,12 @@ and consequently
   V'(\sqrt{k}\,\xi,\mathord{\cdot})
   =\varkappa_p\xi'_p(\xi).
 \]
-
 From this formula we infer in the same way
 \[
   \xi'_p(\sqrt{k}\,\mathord{\cdot})V'(\mathord{\cdot},\mathord{\cdot})
   \xi'_q(\sqrt{k}\,\mathord{\cdot})
   =\varkappa_p\xi'_p(\mathord{\cdot})\xi'_q(\mathord{\cdot}).
 \]
-
 If we now return to the variables $x_1,x_2,\ldots$, and denote generally by
 $\varLambda_p(x)$ the linear form in $x_1,x_2,\ldots$ which thereby arises from
 $\xi'_p(\sqrt{k}\,x')$, we obtain
@@ -3505,7 +3517,6 @@ and form the equations
   \hdotsfor{3}
 \end{array}
 \]
-
 The values of $\xi_1,\xi_2,\ldots$ obtained by solving these equations would
 give a contradiction, since, when inserted into the identity set up above,
 \[
@@ -3527,12 +3538,12 @@ identical in $x'_1,x'_2,\ldots$,
   +\cdots,
 \]
 where
-$\xi'_1(x'/\sqrt{k}),\xi'_2(x'/\sqrt{k}),\ldots$ denote the linear forms
+$\xi'_1\!\left(\frac{x'}{\sqrt{k}}\right),\xi'_2\!\left(\frac{x'}{\sqrt{k}}\right),\ldots$ denote the linear forms
 in $x'_1,x'_2,\ldots$ which arise from
 $\xi'_1(\xi),\xi'_2(\xi),\ldots$ upon substituting
-$x'_1/\sqrt{k_1},x'_2/\sqrt{k_2},\ldots$ for
+$\frac{x'_1}{\sqrt{k_1}},\frac{x'_2}{\sqrt{k_2}},\ldots$ for
 $\xi_1,\xi_2,\ldots$. Since, however, the linear forms
-$\xi'_1(x'/\sqrt{k}),\xi'_2(x'/\sqrt{k}),\ldots$ do not necessarily become
+$\xi'_1\!\left(\frac{x'}{\sqrt{k}}\right),\xi'_2\!\left(\frac{x'}{\sqrt{k}}\right),\ldots$ do not necessarily become
 bounded linear forms in $x'_1,x'_2,\ldots$, the above identity has meaning
 only as an identity of truncations, and the procedure used in the first case
 requires the following modification.
@@ -3550,7 +3561,6 @@ negative (respectively, positive). We then put
     &=&\alpha_{e1}x'_1+\alpha_{e2}x'_2+\cdots.
 \end{array}
 \]
-
 Further, we think of the equations
 \[
   x_1(x')=a_1,\ldots,x_{e+1}(x')=a_{e+1},\quad
@@ -3566,7 +3576,6 @@ x'_1&=&o_{11}a_1+\cdots+o_{1,e+1}a_{e+1},\\
   \hdotsfor{3}
 \end{array}
 \]
-
 Finally, for each $n$ we determine $e+1$ quantities
 $a_1^{(n)},\ldots,a_{e+1}^{(n)}$ such that, after these values of
 $x'_1,x'_2,\ldots$ have been inserted, the $e+1$ equations
@@ -3584,7 +3593,7 @@ are satisfied for
 \]
 
 We now select integers $n=n_h$ such that the limits of
-$a_1^{(n_h)},\ldots,a_{e+1}^{(n_h)}$ exist as $h\to\infty$, and insert the
+$a_1^{(n_h)},\ldots,a_{e+1}^{(n_h)}$ exist as $h$ tends to infinity, and insert the
 quantities $x'_1,\ldots,x'_{n_h}$ determined by these values
 $a_1^{(n_h)},\ldots,a_{e+1}^{(n_h)}$ into the $n_h$th truncation of the above
 identity
@@ -3597,7 +3606,7 @@ identity
 We then see that the left-hand side of this identity, since it represents a
 bounded form in the variables $x'_1,x'_2,\ldots$ and, as such, is continuous
 in these variables by \hyperref[origpage:178]{p.~178}, tends to the value
-$-1$ as $h\to\infty$, whereas the right-hand side is always $\geq0$.
+$-1$ as $h$ tends to infinity, whereas the right-hand side is always $\geq0$.
 
 Both cases have thus been recognized as impossible, and we may therefore
 assume from the outset that each $\varkappa_p$ has the same sign as
@@ -3639,20 +3648,17 @@ variables $\xi'_1,\xi'_2,\ldots$ in such a way that
 \]
 where $\varkappa_1,\varkappa_2,\ldots$ are certain quantities, each positive,
 negative, or zero, which, if infinitely many occur, converge to zero.
-
 Finally, forming as before the expressions $\xi'_p(\sqrt{k}\,x')$, and denoting
 generally by $\varLambda_p(x)$ the linear form
 which arises from $\xi'_p(\sqrt{k}\,x')$ when the original variables
 $x_1,x_2,\ldots$ are reintroduced in place of the variables
 $x'_1,x'_2,\ldots$, we obtain, as before,
-\[
-  K(x)=\varLambda_1^2(x)+\varLambda_2^2(x)+\cdots,
-\]
-\[
+\begin{gather*}
+  K(x)=\varLambda_1^2(x)+\varLambda_2^2(x)+\cdots,\\
   \varLambda_p(\mathord{\cdot})V(\mathord{\cdot},\mathord{\cdot})
   \varLambda_q(\mathord{\cdot})
   =0\quad(p\ne q),\qquad\text{or }=\varkappa_p\quad(p=q).
-\]
+\end{gather*}
 \end{proof}
 
 We state this result, which supplements \hyperref[thm:VIII]{Theorem VIII},
@@ -3683,9 +3689,7 @@ representation
 \]
 \end{theoremVIIIstar}
 
-\begin{center}
-  \rule{0.22\linewidth}{0.4pt}
-\end{center}
+\sourcedivider
 
 \originalpage{216}%
 \begin{definition}
@@ -3693,7 +3697,7 @@ By a \textbf{\upshape Hermitian form} in the infinitely many variables
 $x_1,x_2,\ldots$ and $y_1,y_2,\ldots$ we understand a bilinear form in these
 variables of the shape
 \[
-  H(x,y)=\sum_{p,q}h_{pq}x_py_q,
+  H(x,y)=\sum_{(p,q)}h_{pq}x_py_q,
 \]
 whose coefficients $h_{pq}$ are complex quantities satisfying the condition
 \[
@@ -3722,9 +3726,7 @@ $-i$. The proof of this fact can be conducted analogously to the proof,
 given below, of the more special \hyperref[thm:IX]{Theorem IX}.
 \end{definition}
 
-\begin{center}
-  \rule{0.22\linewidth}{0.4pt}
-\end{center}
+\sourcedivider
 
 \begin{definition}
 If we assume the coefficients of the Hermitian form to be purely imaginary
@@ -3732,7 +3734,7 @@ and then suppress the factor $i$, the skew-symmetric form results. By a
 \textbf{\upshape skew-symmetric form} we therefore understand a bilinear form in the
 variables $x_1,x_2,\ldots,y_1,y_2,\ldots$ of the shape
 \[
-  S(x,y)=\sum_{p,q}s_{pq}x_py_q,
+  S(x,y)=\sum_{(p,q)}s_{pq}x_py_q,
 \]
 whose coefficients are real quantities satisfying the conditions
 \[
@@ -3769,13 +3771,15 @@ We regard $2S(x,y)$ as a quadratic form in the infinitely many variables
 $x_1,y_1,x_2,y_2,\ldots$. From \hyperref[thm:V]{Theorem V} we then infer the
 existence of quantities $k_1,k_2,\ldots$ and corresponding linear forms
 $L_1(x,y),L_2(x,y),\ldots$ in those variables, such that
-\begin{align*}
-  2S(x,y)&=k_1\bigl(L_1(x,y)\bigr)^2
-          +k_2\bigl(L_2(x,y)\bigr)^2+\cdots,\\
-  (x,x)+(y,y)&=\bigl(L_1(x,y)\bigr)^2
+\[
+  2S(x,y)=k_1\bigl(L_1(x,y)\bigr)^2
+          +k_2\bigl(L_2(x,y)\bigr)^2+\cdots
+\]
+and
+\[
+  (x,x)+(y,y)=\bigl(L_1(x,y)\bigr)^2
               +\bigl(L_2(x,y)\bigr)^2+\cdots.
-\end{align*}
-
+\]
 In view of the properties of the skew-symmetric form
 \begin{align*}
   S(x,y)&=-S(y,x),\\
@@ -3804,6 +3808,7 @@ and to the representation of $(x,x)+(y,y)$ the terms
   \bigl(L_p(x,y)\bigr)^2+\bigl(L_p(y,x)\bigr)^2
   +\bigl(L_p(-x,y)\bigr)^2+\bigl(L_p(y,-x)\bigr)^2.
 \]
+
 If we now put
 \[
   L_p(x,y)=\frac{1}{\sqrt2}\bigl(O_p(x)+O'_p(y)\bigr),
@@ -3811,11 +3816,10 @@ If we now put
 where $O_p(x)$ is a linear form in $x_1,x_2,\ldots$ and $O'_p(y)$ a linear
 form in $y_1,y_2,\ldots$, the above representations become
 \begin{align*}
-  S(x,y)&=\sum_p k_p\bigl(O_p(x)O'_p(y)-O'_p(x)O_p(y)\bigr),\\
-  (x,x)+(y,y)&=\sum_p\left\{
+  S(x,y)&=\sum k_p\bigl(O_p(x)O'_p(y)-O'_p(x)O_p(y)\bigr),\\
+  (x,x)+(y,y)&=\sum
     \bigl(O_p(x)\bigr)^2+\bigl(O'_p(x)\bigr)^2
-    +\bigl(O_p(y)\bigr)^2+\bigl(O'_p(y)\bigr)^2
-  \right\},
+    +\bigl(O_p(y)\bigr)^2+\bigl(O'_p(y)\bigr)^2,
 \end{align*}
 \originalpage{218}%
 and, since $L_1(x,y),L_2(x,y),\ldots$ are mutually orthogonal, the
@@ -3834,9 +3838,7 @@ $\lambda=\frac{i}{k_1},\frac{i}{k_2},\ldots$. For these purely imaginary eigenva
 equations have a solution not identically zero, and the number of linearly
 independent solutions is always finite.
 
-\begin{center}
-  \rule{0.22\linewidth}{0.4pt}
-\end{center}
+\sourcedivider
 
 Turning finally to the theory of bilinear forms, we first note the
 following facts without difficulty.
@@ -3886,7 +3888,7 @@ second kind with a nonsymmetric kernel. It reads:
 \begin{theorem}\label{thm:X}
 If
 \[
-  A(x,y)=\sum_{p,q}a_{pq}x_py_q
+  A(x,y)=\sum_{(p,q)}a_{pq}x_py_q
 \]
 is a completely continuous bilinear form in the infinitely many variables
 $x_1,x_2,\ldots$ and $y_1,y_2,\ldots$, then certainly either the infinitely many
@@ -3923,7 +3925,6 @@ b_{11}x_1+\cdots+b_{1n}x_n&=&b_1,\\
   b_{n1}x_1+\cdots+b_{nn}x_n&=&b_n.
 \end{array}
 \]
-
 If $\beta_1,\ldots,\beta_n$ denote the solutions of these equations, then
 certainly
 \begin{align*}
@@ -3942,7 +3943,6 @@ and consequently
  +(b_{1n}b_1+\cdots+b_{nn}b_n)^2
  \right\}}.
 \end{multline*}
-
 Let $m$ now be the minimum of the quadratic form
 \[
   (b_{11}x_1+\cdots+b_{1n}x_n)^2+\cdots
@@ -4000,7 +4000,8 @@ remain below a finite quantity $M$ independent of $n$.
 
 As regards the minima $m_n$, two cases must be distinguished.
 
-First, suppose that $m_n>m>0$ for infinitely many indices $n$. Then, for each
+\emph{First}, suppose that, for infinitely many indices $n$, all the minima
+$m_n$ exceed a fixed positive quantity $m$. Then, for each
 such $n$, equations
 \eqref{eq:97} are soluble, and it follows from \eqref{eq:96} that the sum of
 squares of their solutions lies below the finite quantity, independent of
@@ -4031,7 +4032,7 @@ continuity of the linear forms
 they must certainly satisfy every equation of the given system
 \eqref{eq:93}.
 
-Second, let the minima $m_1,m_2,\ldots$ converge to zero; let the values of
+\emph{Second}, let the minima $m_1,m_2,\ldots$ converge to zero; let the values of
 the variables, with sum of squares $1$, at which these minima occur be
 \[
   \mu_1^{(n)},\ldots,\mu_n^{(n)}.
@@ -4049,7 +4050,6 @@ and consequently
   +2A_n(\mu^{(n)},\mu^{(n)})+1=m_n.
   \tag{99}\label{eq:99}
 \end{equation}
-
 We again select a sequence of integers $n_1,n_2,\ldots$ such that the limits
 \[
   \mu_1=\mathop{L}_{h=\infty}\mu_1^{(n_h)},\qquad
@@ -4063,13 +4063,12 @@ exist. The quantities $\mu_1,\mu_2,\ldots$ then satisfy the condition
 
 In view of \eqref{eq:92}, and because of the complete continuity of the
 quadratic form $A(x,x)$, it follows from \eqref{eq:99}, upon putting $n_h$
-in place of $n$ and passing to the limit $h\to\infty$, that
+in place of $n$ and passing to the limit $h=\infty$, that
 \begin{equation}
   A(\mathord{\cdot},\mu)A(\mathord{\cdot},\mu)
   +2A(\mu,\mu)+1=0.
   \tag{101}\label{eq:101}
 \end{equation}
-
 We now consider the quadratic form
 \begin{equation}
   \begin{aligned}
@@ -4095,7 +4094,6 @@ hence, by \eqref{eq:100},
 \[
   (\mu,\mu)=1.
 \]
-
 We now see from \eqref{eq:101} that also
 \[
   A(\mathord{\cdot},\mu)A(\mathord{\cdot},\mu)
@@ -4166,13 +4164,13 @@ where $u_1,\ldots,u_{e-1}$ are arbitrary constants; hence we see that there
 are only finitely many, namely exactly $e-1$, linearly independent solutions
 of \eqref{eq:94}.
 
-Thus, under the assumption that $A(x,y)$ is a completely continuous bilinear
+\emph{Thus, under the assumption that $A(x,y)$ is a completely continuous bilinear
 form, the system of equations \eqref{eq:93} has all the essential properties
-of a system of finitely many equations in equally many unknowns.
+of a system of finitely many equations in equally many unknowns.}
 
 In conclusion, it remains to show with what surprising elegance and
-simplicity \hyperref[thm:X]{Theorem X} can be proved, without any new
-convergence consideration, by making use of \hyperref[thm:V]{Theorems V}
+simplicity \hyperref[thm:X]{Theorem X} can be proved, \emph{without any new
+convergence consideration}, by making use of \hyperref[thm:V]{Theorems V}
 and \hyperref[thm:IX]{IX}.
 
 Indeed, from \hyperref[thm:IX]{Theorem IX} we
@@ -4182,7 +4180,7 @@ immediately derive the following fact:
 If $\varkappa_1,\varkappa_2,\ldots$ is an infinite sequence of positive
 quantities converging to $1$, and
 \[
-  S(x,y)=\sum_{p,q}s_{pq}x_py_q
+  S(x,y)=\sum_{(p,q)}s_{pq}x_py_q
 \]
 denotes a completely continuous skew-symmetric form in the infinitely many
 variables $x_1,x_2,\ldots,y_1,y_2,\ldots$, then there always exists a
@@ -4210,11 +4208,10 @@ Relation \eqref{eq:106} is equivalent to saying that the system of equations
 has the solutions
 \originalpage{224}%
 \[
-\begin{array}{@{}>{\displaystyle}r@{\;}c@{\;}>{\displaystyle}l@{}}
-x_1&=&y_1+\frac{\partial T(x,y)}{\partial x_1},\\
-  x_2&=&y_2+\frac{\partial T(x,y)}{\partial x_2},\\
-  \hdotsfor{3}
-\end{array}
+\alignedwithdots{
+x_1&=y_1+\frac{\partial T(x,y)}{\partial x_1},\\
+  x_2&=y_2+\frac{\partial T(x,y)}{\partial x_2},
+}
 \]
 \end{lemma}
 
@@ -4238,7 +4235,6 @@ x'_1+s'_{12}x'_2+s'_{13}x'_3+\cdots&=&y_1^*,\\
 \end{array}
   \tag{108}\label{eq:108}
 \end{equation}
-
 If we now apply to $S'$ the orthogonal transformation of
 \hyperref[thm:IX]{Theorem IX}, the system \eqref{eq:108} belonging to $S'$
 passes into a system of equations of the following shape:
@@ -4251,20 +4247,18 @@ passes into a system of equations of the following shape:
   \hdotsfor{3}
 \end{array}
 \]
-
 As is readily seen, this system has the solutions
 \[
-\begin{array}{@{}>{\displaystyle}r@{\;}c@{\;}>{\displaystyle}l@{}}
-\xi_1&=&\eta_1+
+\alignedwithdots{
+\xi_1&=\eta_1+
   \frac{\partial \mathsf T(\xi\xi',\eta\eta')}{\partial\xi_1},\\
-  \xi'_1&=&\eta'_1+
+  \xi'_1&=\eta'_1+
   \frac{\partial \mathsf T(\xi\xi',\eta\eta')}{\partial\xi'_1},\\
-  \xi_2&=&\eta_2+
+  \xi_2&=\eta_2+
   \frac{\partial \mathsf T(\xi\xi',\eta\eta')}{\partial\xi_2},\\
-  \xi'_2&=&\eta'_2+
-  \frac{\partial \mathsf T(\xi\xi',\eta\eta')}{\partial\xi'_2},\\
-  \hdotsfor{3}
-\end{array}
+  \xi'_2&=\eta'_2+
+  \frac{\partial \mathsf T(\xi\xi',\eta\eta')}{\partial\xi'_2},
+}
 \]
 \originalpage{225}%
 if we put
@@ -4343,11 +4337,10 @@ there is a completely continuous bilinear form $T(x,y)$ in the variables
 $x_{e+1},x_{e+2},\ldots,y_{e+1},y_{e+2},\ldots$ such that equations
 \eqref{eq:111} have the solutions
 \begin{equation}
-  \begin{array}{@{}>{\displaystyle}r@{\;}c@{\;}>{\displaystyle}l@{}}
-x_{e+1}&=&y_{e+1}+\frac{\partial T}{\partial x_{e+1}},\\
-    x_{e+2}&=&y_{e+2}+\frac{\partial T}{\partial x_{e+2}},\\
-    \hdotsfor{3}
-\end{array}
+  \alignedwithdots{
+x_{e+1}&=y_{e+1}+\frac{\partial T}{\partial x_{e+1}},\\
+    x_{e+2}&=y_{e+2}+\frac{\partial T}{\partial x_{e+2}},
+}
   \tag{113}\label{eq:113}
 \end{equation}
 If, with due regard to the values \eqref{eq:112} of
@@ -4400,9 +4393,12 @@ convergence consideration, it follows that the theory of equations of the
 form \eqref{eq:93}, and hence the theory of the completely continuous
 bilinear form in general, can likewise be founded solely upon the theory of
 the orthogonal transformation of completely continuous quadratic forms,
-without new convergence considerations--a remarkable fact which lends to
+without new convergence considerations--\emph{a remarkable fact which lends to
 the theory of completely continuous forms in infinitely many variables a
-wonderful transparency and unity.
+wonderful transparency and unity.}
+
+\sourcedivider
+
 
 
 
