@@ -1,0 +1,251 @@
+% Compile with pdfLaTeX twice. All content is contained in this one file.
+% Source: Friedrich Riesz, 1910, original printed pages 190--195.
+% The final blank scan is not part of the article.
+\RequirePackage{fix-cm}
+\documentclass[twoside,leqno]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newpxtext}
+\usepackage[fontsize=13pt]{scrextend}
+\usepackage{amsmath,amsthm}
+\usepackage{newpxmath}
+
+\linespread{1.1}
+\usepackage[
+  b5paper,
+  left=0.7cm,right=0.7cm,
+  top=0.91cm,bottom=0.91cm,
+  includehead,
+  headheight=1.2\baselineskip,
+  headsep=0.7\baselineskip
+]{geometry}
+\usepackage{fancyhdr}
+\usepackage{indentfirst}
+\usepackage{xcolor}
+\definecolor{LinkBlue}{RGB}{0,76,153}
+\usepackage[
+  colorlinks=true,
+  allcolors=LinkBlue,
+  bookmarksopen=true,
+  bookmarksnumbered=false,
+  pdftitle={On Quadratic Forms in Infinitely Many Variables},
+  pdfauthor={Friedrich Riesz},
+  pdfsubject={English translation of the 1910 article}
+]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt}
+\allowdisplaybreaks
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+
+% These unheaded theorem environments preserve the source's italic statements
+% without introducing theorem names or numbers absent from the original.
+\newtheoremstyle{sourceplain}
+  {}{}{\itshape}{\parindent}{\bfseries}{}{0pt}{}
+\theoremstyle{sourceplain}
+\newtheorem*{statement}{}
+\theoremstyle{plain}
+\newtheorem*{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\renewcommand{\proofname}{\normalfont\itshape Proof}
+
+% Keep the source's left-hand equation numbers, written as 1), 2), ... .
+% Footnotes have an indented first line, as in the source.
+\makeatletter
+\renewcommand{\tagform@}[1]{\maketag@@@{#1)}}
+\renewcommand{\eqref}[1]{%
+  \hyperref[#1]{\textup{\tagform@{\ref*{#1}}}}%
+}
+\renewcommand{\@makefnmark}{\hbox{\@textsuperscript{\normalfont\@thefnmark)}}}
+\long\def\@makefntext#1{%
+  \parindent=1.5em
+  \noindent\hspace*{\parindent}\@thefnmark)\enspace #1}
+\makeatother
+\newcounter{translatornote}
+\newcommand{\translatornote}[1]{%
+  \stepcounter{translatornote}%
+  \begingroup
+  \renewcommand{\thefootnote}{T\arabic{translatornote}}%
+  \footnote{\textit{Translator's note.} #1}%
+  \endgroup
+  \addtocounter{footnote}{-1}%
+}
+
+\begin{document}
+\setcounter{page}{1}
+\thispagestyle{empty}
+\pdfbookmark[0]{On Quadratic Forms in Infinitely Many Variables}{article}
+\begin{center}
+  {\Large\bfseries Ueber quadratische Formen von unendlich vielen Ver\"anderlichen.\par}
+  \medskip
+  {\Large\bfseries On Quadratic Forms in Infinitely Many Variables\par}
+  \medskip
+  By\par
+  \smallskip
+  {\large\textbf{Friedrich Riesz} in Budapest.\par}
+  \medskip
+  (Extract from a letter to Mr.~Hilbert.)\par
+  \smallskip
+  Presented by D.~Hilbert at the meeting of June 11, 1910.
+\end{center}
+
+% Original page 190.
+\pdfbookmark[1]{Hilbert's integral representation}{hilbert}
+In your fundamental work on quadratic forms in infinitely many variables,\footnote{\label{ref:hilbert}\textit{Grundz\"uge einer allgemeinen Theorie der linearen Integralgleichungen}, fourth communication, G\"ottinger Nachrichten, 1906, pp.~157--227.} you stated and proved a theorem on the integral representation of the resolvent, which I reproduce here in a somewhat modified form:
+
+\begin{statement}
+\phantomsection\label{thm:hilbert}%
+Let
+\[
+  K(x)=\sum_{p,q=1}^{\infty}k_{pq}x_p x_q
+  \qquad (k_{pq}=k_{qp})
+\]
+be a real bounded quadratic form in the infinitely many variables $x_1,x_2,\ldots$, whose range of values under the condition
+\[
+  (x,x)=\sum_{p=1}^{\infty}x_p^2=1
+\]
+extends from $m$ to $M$.
+
+There exists a bounded quadratic form
+\[
+  G(\mu;x)=\sum_{p,q=1}^{\infty}G_{pq}(\mu)x_p x_q
+\]
+defined for all values $m\leqq\mu\leqq M$, such that
+\begin{align*}
+  (x,x)&=\int_m^M dG(\mu;x),\\
+  K(x)&=\int_m^M \mu\,dG(\mu;x),
+\end{align*}
+% Original page 191 begins in this sentence.
+while the bounded quadratic form $K(\lambda;x)$, defined for arbitrary nonreal complex values of $\lambda$ or real values outside the interval\translatornote{The original uses $(m,M)$ for the interval from $m$ to $M$, including its endpoints.} $(m,M)$ by the integral
+\begin{equation}\label{eq:1}
+  K(\lambda;x)=\int_m^M\frac{dG(\mu;x)}{1-\dfrac{\mu}{\lambda}},
+\end{equation}
+satisfies the convolution equation
+\begin{equation}\label{eq:2}
+  K(\lambda;x,y)-\frac{1}{\lambda}K(x,.)K(\lambda;.,y)=(x,y).
+\end{equation}
+
+For each system of values $x_1,x_2,\ldots$, the form $G(\mu;x)$ represents a function of $\mu$ that increases, or at least does not decrease, as $\mu$ increases.
+
+The integrals are to be understood as Stieltjes integrals.
+\end{statement}
+
+\pdfbookmark[1]{A criterion for monotone solutions}{criterion}
+Allow me now to explain how \hyperref[thm:hilbert]{this important theorem} relates to my investigations of systems of linear integral equations with Stieltjes integrals, the results of which I recently published in two notes.\setcounter{footnote}{0}\footnote{\label{ref:riesznotes}\textit{Sur les op\'erations fonctionnelles lin\'eaires}; \textit{Sur certains syst\`emes d'\'equations fonctionnelles et l'approximation des fonctions continues}. Paris, Comptes Rendus, November 29, 1909, and March 14, 1910.} These concerned the solution of the system
+\begin{equation}\label{eq:3}
+  \int_m^M f_i(\mu)\,d\alpha(\mu)=c_i
+  \qquad (i=1,2,\ldots)
+\end{equation}
+with continuous coefficient functions $f_i(\mu)$; the unknown function $\alpha(x)$ was required to be of \emph{bounded variation, with total variation not exceeding the given value $G$}.
+\phantomsection\label{criterion:variation}%
+\emph{A necessary and sufficient condition for the existence of such a solution proved to be that the inequality}
+\[
+  \left|\sum_{i=1}^{n}\nu_i c_i\right|
+  \leqq G\times\mathop{\mathit{maximum}}\left|\sum_{i=1}^{n}\nu_i f_i(\mu)\right|
+\]
+\emph{holds for every $n$ and every system of arbitrary complex values $\nu_i$.}
+
+\phantomsection\label{case:basis}%
+I remark at once that, for the application to quadratic forms, it already suffices to use the more special version of this result, which assumes that every continuous function can be approximated uniformly by finite linear combinations of the functions $f_i(\mu)$. This special theorem asserts that a linear functional can be represented by a Stieltjes integral. Its more elementary proof is already contained in the \hyperref[ref:riesznotes]{first of the two notes}. The developments that follow also apply to the general case, however, and lead here to results closely connected with those obtained by Mr.~Carath\'eodory concerning the Picard--Landau theorem.
+
+I pose the question: Under what conditions does the system~\eqref{eq:3} admit a solution $\alpha(\mu)$ which is nowhere decreasing from $m$ to $M$ and for which
+\begin{equation}
+\alpha(M)-\alpha(m)=\int_m^M d\alpha(\mu)=1
+\label{eq:4}
+\end{equation}
+holds? The question can also be put as follows: Under what conditions does the system obtained from~\eqref{eq:3} by adjoining~\eqref{eq:4} have a solution $\alpha(x)$ whose total variation is $\leqq 1$? We can now apply \hyperref[criterion:variation]{the criterion stated above}; the necessary and sufficient condition is the inequality
+\[
+\left|\nu_0+\sum_{i=1}^{n}\nu_i c_i\right|
+\leqq \mathop{\mathit{maximum}}\left|\nu_0+\sum_{i=1}^{n}\nu_i f_i(\mu)\right|;
+\]
+this must hold for every $n$ and every system $\nu_0,\ldots,\nu_n$. If we restrict ourselves to the case of \emph{real data}, it is also sufficient to consider only real systems of values $\nu_0,\ldots,\nu_n$. If we now let $\nu_0$ vary while keeping the other quantities fixed, we find that our condition is satisfied for all values of $\nu_0$ if and only if the value
+\begin{equation}
+\sum_{i=1}^{n}\nu_i c_i
+\label{eq:5}
+\end{equation}
+lies between the minimum and maximum of
+\begin{equation}
+\sum_{i=1}^{n}\nu_i f_i(\mu)
+\label{eq:6}
+\end{equation}
+in the interval $(m,M)$. Thus we have the theorem:
+\begin{statement}
+\phantomsection\label{thm:monotone}%
+The system~\eqref{eq:3} with real data admits a solution $\alpha(\mu)$ which never decreases as $\mu$ increases and whose total increase is $1$, if and only if, for every $n$ and every system of real numbers $\nu_1,\ldots,\nu_n$, the value~\eqref{eq:5} lies between the minimum and maximum of~\eqref{eq:6} in the interval $(m,M)$.
+\end{statement}
+It should also be noted that, in \hyperref[case:basis]{the special case mentioned above}, where every continuous function can be approximated uniformly by finite linear combinations of $1,f_1(x),f_2(x),\ldots$, the solution $\alpha(\mu)$ is \emph{completely determined} by the initial condition $\alpha(m)=0$ and the intermediate conditions $2\alpha(\mu)=\alpha(\mu-0)+\alpha(\mu+0)$.
+
+% Source printed page 193 (scan page 4).
+\pdfbookmark[1]{Application to quadratic forms}{application}
+We now apply the special case $f_i(\mu)=\mu^i$ of \hyperref[thm:monotone]{the theorem just established} to the system\translatornote{The original omits the differential $d$ before $G$ in equation~\eqref{eq:7}. It has been supplied here, in accordance with the Stieltjes-integral formulation and the subsequent use of this equation.}
+\begin{equation}
+\int_m^M \mu^i\,dG(\mu;x)=K^{(i)}(x)
+\qquad(i=1,2,\ldots);
+\label{eq:7}
+\end{equation}
+here $K^{(i)}(x)$ denotes the forms obtained from $K^{(1)}(x)\equiv K(x)$ by successive convolution with itself. According to \hyperref[thm:monotone]{our theorem}, the necessary and sufficient condition for this system to admit, for every system of values $x_1,x_2,\ldots$ for which $(x,x)=1$, a solution which never decreases as $\mu$ increases and whose total increase is $1$, is that \emph{the range of values of the form}
+\begin{equation}
+\sum_{i=1}^{n}\nu_i K^{(i)}(x)
+\label{eq:8}
+\end{equation}
+\emph{for $(x,x)=1$ lie between the minimum and maximum of the polynomial}
+\begin{equation}
+A(\mu)=\sum_{i=1}^{n}\nu_i\mu^i
+\label{eq:9}
+\end{equation}
+\emph{in the interval $(m,M)$.}
+
+\phantomsection\label{fact:range}%
+But this condition \emph{is satisfied for every bounded quadratic form}; and this is the only fact we need from the theory of quadratic forms that goes beyond purely formal considerations. For quadratic forms in finitely many variables it can be justified in various ways; for example, it follows immediately from their decomposition into squares. It is carried over to bounded forms in infinitely many variables by an easy passage to the limit.
+
+This brings me almost to the goal. The condition is satisfied; hence, for every system of values $x_1,x_2,\ldots$, there is a uniquely determined monotone solution of the system~\eqref{eq:7}, which also satisfies the requirements $G(m;x)=0$, $G(M;x)=(x,x)$, $2G(\mu;x)=G(\mu-0;x)+G(\mu+0;x)$ for $m<\mu<M$. For every value of $\mu$ between $m$ and $M$, $G(\mu;x)$ represents a bounded quadratic form in the $x_p$. For $G(\mu;x)$ is nonnegative and $\leqq(x,x)$, and the following identity holds:
+\[
+G(\mu;x+y)+G(\mu;x-y)=2G(\mu;x)+2G(\mu;y).
+\]
+Indeed, since the analogous identity holds for every quadratic form, and thus for $(x,x)$ and the $K^{(i)}(x)$, it follows from~\eqref{eq:7}, on taking account of the boundary and intermediate conditions imposed on $G(\mu;x)$, that the function of $\mu$
+\[
+\alpha(\mu;x;y)=G(\mu;x+y)+G(\mu;x-y)-2G(\mu;x)-2G(\mu;y)
+\]
+is the uniquely determined solution of the \emph{complete homogeneous} system
+% Source printed page 194 (scan page 5), continuation of the same paragraph.
+\[
+\int_m^M \mu^i\,d\alpha(\mu;x;y)=0
+\qquad(i=0,1,2,\ldots)
+\]
+with initial condition $\alpha(m;x;y)=0$ and intermediate conditions $2\alpha(\mu;x;y)=\alpha(\mu-0;x;y)+\alpha(\mu+0;x;y)$. But this implies $\alpha(\mu;x;y)\equiv0$.
+
+Finally, the integral~\eqref{eq:1} defines a bounded quadratic form in the $x_p$ for every value of $\lambda$ not belonging to the interval $(m,M)$. For sufficiently large values of $|\lambda|$, namely $|\lambda|>|M|$ and $|\lambda|>|m|$, $K(\lambda;x)$ can be expanded in a series in negative powers of $\lambda$,
+\[
+K(\lambda;x)=\sum_{i=0}^{\infty}\lambda^{-i}\int_m^M\mu^i\,dG(\mu;x)
+=(x,x)+\sum_{i=1}^{\infty}\lambda^{-i}K^{(i)}(x),
+\]
+which converges uniformly for all $(x,x)\leqq1$ and all $|\lambda|>|M|+\varepsilon$ and $|\lambda|>|m|+\varepsilon$. Convolution with $(x,x)-\frac{1}{\lambda}K(x)$ then gives the identity~\eqref{eq:2} for these values of $\lambda$; it is extended to the remaining values of $\lambda$ not belonging to the interval $(m,M)$ by analytic continuation. In place of the power-series expansion of $\frac{1}{1-\frac{\mu}{\lambda}}$, one could also use other approximations by polynomials in $\frac{\mu}{\lambda}$, in which case all the values of $\lambda$ under consideration play the same role. The convergence and interchangeability of the limiting processes that occur here follow very simply from the inequality
+\[
+\int_m^M f(\mu)\,d\alpha(\mu)
+\leqq\mathop{\mathit{maximum}}|f(\mu)|\times\text{\itshape total variation of }\alpha(\mu)
+\]
+and \hyperref[fact:range]{the fact discussed above} that the range of values of the form~\eqref{eq:8} lies between the minimum and maximum of the polynomial~\eqref{eq:9}.
+
+\pdfbookmark[1]{The structure of the spectrum}{spectrum}
+\emph{The structure of the spectrum can readily be read off from the form $G(\mu;x)$.} It extends from $m$ to $M$, with the exception of those values of $\mu$ in whose neighborhood $G(\mu;x)$ is constant for all systems of values $x_1,x_2,\ldots$. The points of jump discontinuity of $G(\mu;x)$ constitute the \textbf{point spectrum}; the jumps
+\begin{gather*}
+G(m+0;x)-G(m;x),\quad G(\mu+0;x)-G(\mu-0;x),\\
+G(M;x)-G(M-0;x)
+\end{gather*}
+give the corresponding \textbf{eigenforms}. If the form $\pi(\mu;x)$ is defined as the sum of the jumps from $m$ to $\mu$, the continuous remainder $G(\mu;x)-\pi(\mu;x)$ corresponds to your spectral form.
+
+% Original page 195.
+Each value $\mu$ in $(m,M)$ that does not belong to the spectrum can be omitted, together with a sufficiently small neighborhood, from the domains of integration in~\eqref{eq:1} and~\eqref{eq:7}; the defining equation \eqref{eq:1} for $K(\lambda;x)$ and the convolution equation \eqref{eq:2} then hold for these values as well.
+
+I believe I may remark that the foregoing developments afford some insight into the nature of the difficulties that stand in the way of a similar treatment of more general types of bilinear forms.
+\end{document}
