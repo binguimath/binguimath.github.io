@@ -74,6 +74,10 @@ Since I have been very interested in the history of functional analysis, I had C
 
 > The Hilbert space $l^2$ was introduced. The spectral theorem for bounded symmetric bilinear forms was proved. The Hilbert--Schmidt theorem was proved.
 
+- 1910 F.Riesz. Ueber quadratische Formen von unendlich vielen Veränderlichen. (On Quadratic Forms in Infinitely Many Variables.) [tex](https://binguimath.github.io/Pages/Classical/1910%20Riesz_On%20Quadratic%20Forms%20in%20Infinitely%20Many%20Variables_GPT.tex)
+[pdf](https://binguimath.github.io/Pages/Classical/1910%20Riesz_On%20Quadratic%20Forms%20in%20Infinitely%20Many%20Variables_GPT.pdf)
+
+
 
 - 1913 F.Riesz. Les systèmes d'équations linéaires à une infinité d'inconnues. (Linear Systems of Equations
 with Infinitely Many Unknowns.) [tex](https://binguimath.github.io/Pages/Classical/1913%20F.Riesz_Linear%20systems%20of%20equations%20with%20infinitely%20many%20unknowns_GPT.tex)
