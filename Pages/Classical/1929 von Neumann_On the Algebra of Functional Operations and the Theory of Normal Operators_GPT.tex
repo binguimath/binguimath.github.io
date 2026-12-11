@@ -114,6 +114,10 @@
   \AddToHookNext{cmd/trivlist/after}{\setlength{\itemindent}{\parindent}}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{definition}{Definition}
+% A definition can end within the source paragraph. This amsthm variant
+% shares the definition counter and heading, but leaves the paragraph open
+% when its scope ends, so subsequent prose is outside the definition.
+\newenvironment{runindefinition}{\definition}{\unskip}
 \newcommand{\DefinitionAnchorSeries}{1}
 \providecommand*{\theHdefinition}{}
 \renewcommand*{\theHdefinition}{\DefinitionAnchorSeries.\arabic{definition}}
@@ -1741,13 +1745,13 @@ Let \(E_0\) project onto its orthogonal complement (cf.\ \Eref,
 \ErefText{Definition~12}). The manifold thus consists exactly of the
 vectors \(f\) with \(E_0f=0\).
 
-\begin{definition}\label{def:principal-unit}
+\begin{runindefinition}\label{def:principal-unit}
 Let \(\mathcal M\) be any subset of \(\mathcal B\). We call \(E_0\),
 the projection just constructed, the \textbf{principal unit} of
 \(\mathcal M\). It is characterized by the fact that \(E_0f=0\) exactly when both
 \(Af=0\) and \(A^*f=0\) for every \(A\in\mathcal M\).
+\end{runindefinition}
 We first prove the following.
-\end{definition}
 
 \begin{theorem}\label{thm:3}
 Every \(A\in\mathcal M\), and indeed every
@@ -2645,6 +2649,7 @@ by \(R,S,\ldots\) to distinguish them from \(A,B,\ldots\) in
 \(\mathcal B\). We first define the basic operations.
 
 \begin{definition}\label{def:5-operations}
+\setlength{\parindent}{\FirstLineIndent} % Both source paragraphs have first-line indents.
 The operator \(aR\) has the same domain as \(R\), with value
 \(a\cdot Rf\) at \(f\). The operator \(R\pm S\) has value \(Rf\pm Sf\)
 exactly where both \(Rf\) and \(Sf\) are defined. The product \(RS\)
@@ -2662,7 +2667,6 @@ distinction applies to addition and subtraction.
 
 Thus the operations \(+,-,\cdot\) are less straightforward for
 unbounded operators than for bounded ones.}
-\end{definition}
 
 The operators \(R,A\) \textbf{commute} if \(RA\) extends \(AR\).
 The assumption \(A\in\mathcal B\) is essential here. Whenever \(Rf\)
@@ -2676,6 +2680,7 @@ reduces to the ordinary condition \(RA=AR\). We could hardly impose
 with \(0\) (cf.\ \NoteRef{21} and \NoteRef{58}). The asymmetry between
 \(R\) and \(A\) in our definition shows that any attempt to define
 commutation directly for arbitrary \(R,S\) must encounter difficulties.}
+\end{definition}
 
 % [Source p. 405 / PDF 36]
 We can now extend \DefinitionRef{3} to sets \(\mathcal M\) of arbitrary
