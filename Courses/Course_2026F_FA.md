@@ -117,7 +117,7 @@ Von Neumann 关于量子力学的数学理解的系统诠释。注意本书和 1
 
 ## Schedule
 
-课程安排与26年春季的泛函分析课程大致相当。想要提前了解计划进度的同学可查看该课的[课程主页](https://binguimath.github.io/Courses/Course_2026S_FA.html)。
+<!---  课程安排与26年春季的泛函分析课程大致相当。想要提前了解计划进度的同学可查看该课的[课程主页](https://binguimath.github.io/Courses/Course_2026S_FA.html)。  --->
 
 注意：以下Schedule中提到的定义与定理编号皆参照2026.12.30版的讲义。之后的讲义版本可能有编号变动。
 
